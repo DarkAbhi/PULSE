@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -239,9 +238,6 @@ private fun FitnessStatCard(
             Modifier.heightIn(min = 188.dp),
             verticalArrangement = Arrangement.spacedBy(PulseTokens.small),
         ) {
-            Surface(shape = PulseTokens.controlShape, color = colors.primarySoft) {
-                StatGlyph(metric.id, Modifier.padding(PulseTokens.small).size(24.dp))
-            }
             PulseText(
                 if (metric.id == "preference") stringResource(R.string.pulse_fitness_most_common_workout_time) else metric.label,
                 style = PulseTextStyle.BodySmallStrong,

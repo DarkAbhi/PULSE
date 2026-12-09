@@ -9,8 +9,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -18,7 +22,11 @@ import androidx.compose.ui.text.style.TextAlign
 import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.PulseTokens
 
-/** Opens halfway by default, or sizes to its content when [fitContent] is set. */
+/**
+ * Opens halfway by default, or sizes to its content when [fitContent] is set.
+ * While [dismissEnabled] is false, swipes, scrim taps and back presses keep the sheet open,
+ * for example while a form inside it is saving.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PulseBottomSheet(
@@ -29,13 +37,20 @@ fun PulseBottomSheet(
     fitContent: Boolean = false,
     titleTextAlign: TextAlign = TextAlign.Center,
     titleStyle: PulseTextStyle = PulseTextStyle.Title5,
+    dismissEnabled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = fullScreen || fitContent)
+    val canDismiss by rememberUpdatedState(dismissEnabled)
+    val sheetState =
+        rememberModalBottomSheetState(
+            skipPartiallyExpanded = fullScreen || fitContent,
+            confirmValueChange = { it != SheetValue.Hidden || canDismiss },
+        )
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         sheetState = sheetState,
+        properties = ModalBottomSheetProperties(shouldDismissOnBackPress = dismissEnabled),
         sheetMaxWidth = PulseTokens.bottomSheetMaxWidth,
         containerColor = PulseTheme.colors.surface,
         contentColor = PulseTheme.colors.textPrimary,

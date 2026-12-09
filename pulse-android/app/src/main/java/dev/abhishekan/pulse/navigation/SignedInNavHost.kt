@@ -123,7 +123,11 @@ internal fun SignedInNavHost(
             }
         }
         composable(AppDestination.Quests.route) {
-            QuestRoute(onBack = { nav.popBackStack() }, onWorkoutDays = { selectTab(AppDestination.Fitness) })
+            QuestRoute(
+                onBack = { nav.popBackStack() },
+                onWorkoutDays = { selectTab(AppDestination.Fitness) },
+                onMealPlan = { selectTab(AppDestination.MealPlan) },
+            )
         }
         composable(AppDestination.MealPlan.route) {
             MealPlanRoute()

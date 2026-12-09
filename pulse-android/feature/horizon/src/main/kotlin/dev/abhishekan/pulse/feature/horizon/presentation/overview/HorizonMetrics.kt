@@ -26,8 +26,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import dev.abhishekan.pulse.core.domain.model.HorizonOverview
 import dev.abhishekan.pulse.core.ui.PulseBrandColors
 import dev.abhishekan.pulse.core.ui.PulseTheme
@@ -164,7 +162,7 @@ private fun HorizonMetricCard(
                 PulseText(
                     title,
                     Modifier.weight(1f),
-                    style = typography.caption.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.05.em),
+                    style = typography.overline,
                     color = if (titleColor == Color.Unspecified) foreground else titleColor,
                 )
                 action()
@@ -196,7 +194,7 @@ private fun MetricBadge(
             .widthIn(max = 116.dp)
             .background(background, PulseTheme.shapes.pill)
             .padding(horizontal = 12.dp, vertical = 4.dp),
-        style = PulseTheme.typography.caption.copy(fontWeight = FontWeight.Bold, lineHeight = 15.sp),
+        style = PulseTheme.typography.caption.copy(fontWeight = FontWeight.Bold),
         color = foreground,
     )
 }

@@ -69,29 +69,29 @@ export default function CategoryDialog({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {(errorMsg || error) && (
-            <div role="alert" className="rounded-xl bg-destructive/10 p-3 text-xs font-semibold text-destructive">
+            <div role="alert" className="rounded-xl bg-destructive/10 p-3 text-label-sm font-semibold text-destructive">
               {errorMsg || error}
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">Category Name</label>
+            <label className="text-label-sm font-semibold text-muted-foreground">Category Name</label>
             <input
               type="text"
               required
               maxLength={100}
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm text-foreground"
+              className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
             />
           </div>
 
-          <label className="block space-y-1 text-xs font-semibold text-muted-foreground">
+          <label className="block space-y-1 text-label-sm font-semibold text-muted-foreground">
             Parent Category
             <PulseSelect
               value={parentId ?? ""}
               onChange={(e) => setParentId(e.target.value ? Number(e.target.value) : null)}
-              className="w-full px-3 py-2.5 text-sm text-foreground"
+              className="w-full px-3 py-2.5 text-body-sm text-foreground"
             >
               <option value="">None (Top-level category)</option>
               {categories.filter(c => c.parent_id == null && c.allows_subcategories).map(c => (
@@ -101,7 +101,7 @@ export default function CategoryDialog({
           </label>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">Badge Color</label>
+            <label className="text-label-sm font-semibold text-muted-foreground">Badge Color</label>
             <div className="flex items-center gap-3">
               <input
                 type="color"
@@ -109,7 +109,7 @@ export default function CategoryDialog({
                 onChange={(e) => setCatColor(e.target.value)}
                 className="h-10 w-16 cursor-pointer rounded-lg bg-secondary p-1"
               />
-              <span className="text-sm text-muted-foreground">{catColor}</span>
+              <span className="text-body-sm text-muted-foreground">{catColor}</span>
             </div>
           </div>
 

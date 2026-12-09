@@ -165,7 +165,7 @@ export default function FinancialHorizonClient({
         {appBar}
         <header>
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <h1 className="flex items-center gap-3 text-3xl leading-tight font-extrabold tracking-tight sm:gap-4 sm:text-5xl">
+            <h1 className="flex items-center gap-3 text-headline-md sm:gap-4 sm:text-display-lg">
               <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent text-action sm:size-14">
                 <Compass aria-hidden="true" className="size-6 sm:size-7" />
               </span>
@@ -189,13 +189,13 @@ export default function FinancialHorizonClient({
         </header>
 
         {initialLoadError && (
-          <p className="rounded-xl bg-warning-soft p-4 text-sm text-warning" role="status">
+          <p className="rounded-xl bg-warning-soft p-4 text-body-sm text-warning" role="status">
             Some transaction or purchase data couldn’t load. Refresh this page for up-to-date totals.
           </p>
         )}
         {errorMsg && !(activeTab === "fixed" && (obligations.isAddingDeduction || obligations.editingDeductionId !== null)) && (
           <div
-            className="rounded-2xl bg-destructive/10 p-4 text-sm text-destructive flex items-center justify-between shadow-xs"
+            className="rounded-2xl bg-destructive/10 p-4 text-body-sm text-destructive flex items-center justify-between shadow-xs"
             role="alert"
           >
             <span>{errorMsg}</span>

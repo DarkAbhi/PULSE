@@ -168,7 +168,7 @@ export default function SubscriptionDialog({
 
         {/* Error alert */}
         {error && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+          <div className="mt-4 flex items-center gap-2 rounded-xl bg-destructive/10 p-3 text-body-sm text-destructive">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -178,7 +178,7 @@ export default function SubscriptionDialog({
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {/* Subscription Name */}
           <div>
-            <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+            <label className="block text-label-caps text-foreground uppercase mb-1.5">
               Subscription Name *
             </label>
             <input
@@ -186,7 +186,7 @@ export default function SubscriptionDialog({
               placeholder="e.g. Netflix, Spotify, AWS, Gym"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl bg-secondary px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground"
+              className="w-full rounded-xl bg-secondary px-3.5 py-2.5 text-body-sm text-foreground placeholder:text-muted-foreground"
               required
             />
           </div>
@@ -194,7 +194,7 @@ export default function SubscriptionDialog({
           {/* Amount & Billing Cycle */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+              <label className="block text-label-caps text-foreground uppercase mb-1.5">
                 Amount ({currencySymbol(currency)}) *
               </label>
               <input
@@ -203,18 +203,18 @@ export default function SubscriptionDialog({
                 placeholder="0.00"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full rounded-xl bg-secondary px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground"
+                className="w-full rounded-xl bg-secondary px-3.5 py-2.5 text-body-sm text-foreground placeholder:text-muted-foreground"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+              <label className="block text-label-caps text-foreground uppercase mb-1.5">
                 Billing Cycle *
               </label>
               <PulseSelect
                 value={billingCycle}
                 onChange={(e) => setBillingCycle(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
               >
                 <option value="monthly">Monthly</option>
                 <option value="yearly">Yearly (Annual)</option>
@@ -226,7 +226,7 @@ export default function SubscriptionDialog({
           <div className="grid grid-cols-2 gap-3">
             {billingCycle === "monthly" ? (
               <div>
-                <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label className="block text-label-caps text-foreground uppercase mb-1.5">
                   Billing Day of Month (1 - 31) *
                 </label>
                 <input
@@ -236,13 +236,13 @@ export default function SubscriptionDialog({
                   placeholder="1 - 31"
                   value={billingDay}
                   onChange={(e) => setBillingDay(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                  className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
                   required
                 />
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+                <label className="block text-label-caps text-foreground uppercase mb-1.5">
                   Annual Renewal Date *
                 </label>
                 <div className="relative">
@@ -250,7 +250,7 @@ export default function SubscriptionDialog({
                     type="date"
                     value={renewalDate}
                     onChange={(e) => setRenewalDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                    className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
                     required
                   />
                 </div>
@@ -258,13 +258,13 @@ export default function SubscriptionDialog({
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+              <label className="block text-label-caps text-foreground uppercase mb-1.5">
                 Status *
               </label>
               <PulseSelect
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
               >
                 <option value="active">Active</option>
                 <option value="paused">Paused</option>
@@ -276,27 +276,27 @@ export default function SubscriptionDialog({
           {/* Category & Budget */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+              <label className="block text-label-caps text-foreground uppercase mb-1.5">
                 Category
               </label>
               <PulseSelect
                 aria-label="Category"
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
               >
                 <option value="">None (Uncategorized)</option>
                 <CategoryOptions categories={categories} />
               </PulseSelect>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+              <label className="block text-label-caps text-foreground uppercase mb-1.5">
                 Link to Budget
               </label>
               <PulseSelect
                 value={budgetId}
                 onChange={(e) => setBudgetId(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
               >
                 <option value="">None (No Budget)</option>
                 {budgets.map((b) => (
@@ -310,7 +310,7 @@ export default function SubscriptionDialog({
 
           {/* Notes */}
           <div>
-            <label className="block text-xs font-semibold text-foreground uppercase tracking-wider mb-1.5">
+            <label className="block text-label-caps text-foreground uppercase mb-1.5">
               Notes / Renewal Link (Optional)
             </label>
             <textarea
@@ -318,7 +318,7 @@ export default function SubscriptionDialog({
               placeholder="e.g. Shared plan with family, renewal URL, payment card used"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-xl bg-secondary px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground resize-none"
+              className="w-full rounded-xl bg-secondary px-3.5 py-2.5 text-body-sm text-foreground placeholder:text-muted-foreground resize-none"
             />
           </div>
 

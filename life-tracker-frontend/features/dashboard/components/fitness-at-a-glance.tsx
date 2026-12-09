@@ -27,7 +27,7 @@ type Ring = {
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const rowClass = "flex min-h-27 items-center gap-4 p-5";
 const iconClass = "grid size-14 shrink-0 place-items-center rounded-[18px]";
-const valueClass = "text-[clamp(1.6rem,2.6vw,2rem)] leading-[1.1] tracking-[-.04em] tabular-nums";
+const valueClass = "text-headline-sm lg:text-headline-md tabular-nums";
 const unitClass = "ml-1 text-[.5em] font-bold tracking-normal text-muted-foreground";
 const labelClass = "mt-0.5 font-semibold text-muted-foreground";
 
@@ -35,7 +35,7 @@ function FitnessSection({ children, busy }: { children: ReactNode; busy?: boolea
   return (
     <section aria-labelledby="dashboard-fitness-heading" aria-busy={busy} className="grid gap-5">
       <header className="flex min-h-11 items-center justify-between gap-4">
-        <h2 id="dashboard-fitness-heading" className="text-[clamp(1.4rem,2.4vw,1.8rem)] leading-[1.15] font-extrabold tracking-[-.035em]">
+        <h2 id="dashboard-fitness-heading" className="text-headline-sm">
           Today at a glance
         </h2>
         <Link
@@ -69,7 +69,7 @@ function MetricCard({ icon, color, label, value, progress }: {
       </span>
       <dl className="flex min-w-0 flex-1 flex-col">
         <dt className={`order-1 ${labelClass}`}>{label}</dt>
-        <dd className={`${valueClass} ${value == null ? "font-semibold text-muted-foreground" : "font-extrabold"}`}>
+        <dd className={`${valueClass} ${value == null ? "font-semibold text-muted-foreground" : "font-bold"}`}>
           {value ?? <><span aria-hidden="true">—</span><span className="sr-only">No data</span></>}
         </dd>
         {progress && <dd className="order-2 mt-2">{progress}</dd>}
@@ -119,7 +119,7 @@ function ActivityCard({ rings }: { rings: Ring[] }) {
       <ActivityBreakdown
         className={`${rowClass} w-full rounded-card text-left`}
         breakdown={(
-          <dl className="grid gap-2 rounded-card border border-border bg-card p-4 text-sm shadow-lg">
+          <dl className="grid gap-2 rounded-card border border-border bg-card p-4 text-body-sm shadow-lg">
             {rings.map(({ label, value, goal, unit, color }) => (
               <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <dt className="flex items-center gap-2 font-semibold">
@@ -136,7 +136,7 @@ function ActivityCard({ rings }: { rings: Ring[] }) {
       >
         <ActivityRings rings={rings} />
         <span className="min-w-0">
-          <span className="block text-2xl leading-[1.1] font-extrabold tracking-[-.04em]">Activity</span>
+          <span className="block text-headline-sm">Activity</span>
           <span className={`block ${labelClass}`}>
             {!hasActivity ? "No data" : goals.length ? `${achieved} of 3 rings closed` : "No goals set"}
           </span>

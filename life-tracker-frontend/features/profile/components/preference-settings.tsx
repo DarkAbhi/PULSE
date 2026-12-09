@@ -79,8 +79,8 @@ export default function PreferenceSettings({
       <div className="min-w-0">
         <p className={labelClass}>{title}</p>
         <p className={settingValueClass}>{displayValue}</p>
-        {detail && <p className="text-[0.88rem] text-muted-foreground">{detail}</p>}
-        <p role="status" className="text-sm text-success">{message}</p>
+        {detail && <p className="text-body-sm text-muted-foreground">{detail}</p>}
+        <p role="status" className="text-body-sm text-success">{message}</p>
       </div>
       <PulseButton
         ref={trigger}
@@ -100,7 +100,7 @@ export default function PreferenceSettings({
           </PulseDialogHeader>
           <form className="mt-5 space-y-4" onSubmit={submit}>
             <div>
-              <label htmlFor={`${id}-search`} className="text-sm font-medium">Search {plural}</label>
+              <label htmlFor={`${id}-search`} className="text-body-sm font-medium">Search {plural}</label>
               <input
                 autoFocus
                 id={`${id}-search`}
@@ -129,9 +129,9 @@ export default function PreferenceSettings({
                   </span>
                 </PulseChoiceControl>
               ))}
-              {!matches.length && <p className="text-[0.88rem] text-muted-foreground">No matching {plural}.</p>}
+              {!matches.length && <p className="text-body-sm text-muted-foreground">No matching {plural}.</p>}
             </div>
-            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+            {error && <p role="alert" className="text-body-sm text-destructive">{error}</p>}
             <PulseDialogActions>
               <PulseDialogAction type="button" variant="secondary" disabled={pending} onClick={close}>Cancel</PulseDialogAction>
               <PulseDialogAction type="submit" disabled={pending || draft === value || !matches.some(choice => choice.value === draft)}>

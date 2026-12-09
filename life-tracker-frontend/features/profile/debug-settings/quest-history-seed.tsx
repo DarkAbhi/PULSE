@@ -34,8 +34,8 @@ export default function QuestHistorySeed() {
   return (
     <PulseCard as="section" aria-labelledby="quest-history" padding="md" className="grid gap-4">
       <header className="space-y-2">
-        <h2 id="quest-history" className="text-xl font-bold">Quest history</h2>
-        <p className="max-w-prose text-sm leading-6 text-muted-foreground">
+        <h2 id="quest-history" className="text-title-lg font-bold">Quest history</h2>
+        <p className="max-w-prose text-body-sm leading-6 text-muted-foreground">
           Fill unused dates in the past year with sample workouts, meals, activity rings, steps, and sleep for your account.
           Quest completions and rewards come from those records.
         </p>
@@ -43,8 +43,8 @@ export default function QuestHistorySeed() {
       <PulseButton type="button" variant="primary" size="lg" className="justify-self-start" onClick={seedHistory} disabled={pending}>
         {pending ? "Seeding…" : "Seed history"}
       </PulseButton>
-      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      <div role="status" className={pending || result ? "text-sm" : "sr-only"}>
+      {error && <p role="alert" className="text-body-sm text-destructive">{error}</p>}
+      <div role="status" className={pending || result ? "text-body-sm" : "sr-only"}>
         {pending && "Seeding quest history…"}
         {result && (
           <>

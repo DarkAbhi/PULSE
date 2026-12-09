@@ -91,21 +91,21 @@ export default function LinkSubscriptionPaymentDialog({
       >
         Log payment for {subscription.name}
       </PulseDialogHeader>
-      <label className="mt-5 block text-xs font-semibold text-muted-foreground" htmlFor="payment-transaction-search">Search transactions</label>
+      <label className="mt-5 block text-label-sm font-semibold text-muted-foreground" htmlFor="payment-transaction-search">Search transactions</label>
       <input
         id="payment-transaction-search"
         type="search"
         value={search}
         onChange={(event) => { setSearch(event.target.value); setPage(1); setSelectedId(null); }}
         placeholder="Search by name or notes"
-        className="mt-1 w-full px-3.5 py-2.5 text-sm text-foreground"
+        className="mt-1 w-full px-3.5 py-2.5 text-body-sm text-foreground"
       />
-      {error && <p className="mt-3 text-sm text-destructive" role="alert">{error}</p>}
+      {error && <p className="mt-3 text-body-sm text-destructive" role="alert">{error}</p>}
       <div className="mt-4 max-h-72 space-y-2 overflow-y-auto" aria-busy={loading}>
-        {loading ? <p className="text-sm text-muted-foreground">Loading transactions…</p> : transactions.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{transactionCount === 0 ? "No transactions yet. Create one to log this payment." : "No matching transactions found."}</p>
+        {loading ? <p className="text-body-sm text-muted-foreground">Loading transactions…</p> : transactions.length === 0 ? (
+          <p className="text-body-sm text-muted-foreground">{transactionCount === 0 ? "No transactions yet. Create one to log this payment." : "No matching transactions found."}</p>
         ) : transactions.map((transaction) => (
-          <label key={transaction.id} className={`flex items-center gap-3 rounded-xl bg-secondary/50 p-3 text-sm has-checked:bg-accent ${transaction.subscription_id ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-secondary"}`}>
+          <label key={transaction.id} className={`flex items-center gap-3 rounded-xl bg-secondary/50 p-3 text-body-sm has-checked:bg-accent ${transaction.subscription_id ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-secondary"}`}>
             <input
               type="radio"
               name="payment-transaction"
@@ -114,12 +114,12 @@ export default function LinkSubscriptionPaymentDialog({
               disabled={!!transaction.subscription_id || saving}
               onChange={() => setSelectedId(transaction.id)}
             />
-            <span className="min-w-0 flex-1 truncate">{transaction.name}<span className="block text-xs text-muted-foreground">{formatInstant(transaction.transaction_date, timeZone, { dateStyle: "medium" })} · {transaction.category_name}{transaction.subscription_id ? " · Already linked" : ""}</span></span>
+            <span className="min-w-0 flex-1 truncate">{transaction.name}<span className="block text-caption text-muted-foreground">{formatInstant(transaction.transaction_date, timeZone, { dateStyle: "medium" })} · {transaction.category_name}{transaction.subscription_id ? " · Already linked" : ""}</span></span>
             <span className="font-semibold">{formatMoney(transaction.amount, currency)}</span>
           </label>
         ))}
       </div>
-      {totalPages > 1 && <div className="mt-3 flex items-center justify-between text-sm">
+      {totalPages > 1 && <div className="mt-3 flex items-center justify-between text-body-sm">
         <PulseButton variant="secondary" size="sm" disabled={page === 1 || loading} onClick={() => { setPage(page - 1); setSelectedId(null); }}>Previous</PulseButton>
         <span>Page {page} of {totalPages}</span>
         <PulseButton variant="secondary" size="sm" disabled={page === totalPages || loading} onClick={() => { setPage(page + 1); setSelectedId(null); }}>Next</PulseButton>

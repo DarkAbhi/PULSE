@@ -66,16 +66,34 @@ colors:
     info: "#ADC3FF"
     info-container: "#263054"
 typography:
-  display:
+  display-xl:
+    fontFamily: Bricolage Grotesque
+    fontSize: 64px
+    fontWeight: "700"
+    lineHeight: 68px
+    letterSpacing: -0.035em
+  display-lg:
     fontFamily: Bricolage Grotesque
     fontSize: 48px
     fontWeight: "700"
-    lineHeight: 1.05
+    lineHeight: 52px
+    letterSpacing: -0.035em
+  display-md:
+    fontFamily: Bricolage Grotesque
+    fontSize: 40px
+    fontWeight: "700"
+    lineHeight: 44px
     letterSpacing: -0.035em
   headline-lg:
     fontFamily: Bricolage Grotesque
     fontSize: 36px
     fontWeight: "700"
+    lineHeight: 40px
+    letterSpacing: -0.025em
+  editorial:
+    fontFamily: Bricolage Grotesque
+    fontSize: 32px
+    fontWeight: "600"
     lineHeight: 40px
     letterSpacing: -0.025em
   headline-md:
@@ -90,11 +108,21 @@ typography:
     fontWeight: "700"
     lineHeight: 32px
     letterSpacing: -0.025em
+  title-xl:
+    fontFamily: Bricolage Grotesque
+    fontSize: 22px
+    fontWeight: "600"
+    lineHeight: 28px
   title-lg:
     fontFamily: Bricolage Grotesque
     fontSize: 20px
     fontWeight: "600"
     lineHeight: 28px
+  title-md:
+    fontFamily: Bricolage Grotesque
+    fontSize: 18px
+    fontWeight: "600"
+    lineHeight: 24px
   body-md:
     fontFamily: Bricolage Grotesque
     fontSize: 16px
@@ -103,6 +131,11 @@ typography:
   body-sm:
     fontFamily: Bricolage Grotesque
     fontSize: 14px
+    fontWeight: "400"
+    lineHeight: 20px
+  body-xs:
+    fontFamily: Bricolage Grotesque
+    fontSize: 13px
     fontWeight: "400"
     lineHeight: 20px
   label-md:
@@ -118,10 +151,13 @@ typography:
   label-caps:
     fontFamily: Bricolage Grotesque
     fontSize: 13px
-    lineHeight: 1.4
-  code-sm:
+    fontWeight: "600"
+    lineHeight: 18px
+    letterSpacing: 0.04em
+  caption:
     fontFamily: Bricolage Grotesque
     fontSize: 12px
+    fontWeight: "400"
     lineHeight: 16px
 rounded:
   sm: 4px
@@ -237,7 +273,31 @@ Pair status text with its corresponding soft background and a readable label suc
 
 ## Typography
 
-Use Bricolage Grotesque throughout the interface, including technical strings such as API keys. Standard feature headings use the page heading scale, with a larger desktop size where space allows. The dashboard greeting scales from 48px to 72px with the viewport. The font is loaded in `@app/layout.tsx`.
+Use Bricolage Grotesque throughout the interface, including technical strings such as API keys. The font is loaded in `@app/layout.tsx`.
+
+Web and Android share one type scale. Every piece of text uses one of the roles below; do not use Tailwind's default sizes (`text-sm`, `text-2xl`), arbitrary sizes (`text-[1.05rem]`, `clamp(...)`) or ad-hoc tracking and line height. On the web each role is a Tailwind utility defined in `@app/globals.css` (`text-headline-md`) that sets size, line height, weight and tracking together. On Android each role is a `PulseTypography` style, usually reached through `PulseText(style = PulseTextStyle.…)`.
+
+| Role | Web | Android | Size / line height | Weight | Typical use |
+|---|---|---|---|---|---|
+| display-xl | `text-display-xl` | `displayXL` | 64/68 | 700 | Hero numbers, wide-layout greeting |
+| display-lg | `text-display-lg` | `displayLarge` | 48/52 | 700 | Greeting on phones, large desktop titles |
+| display-md | `text-display-md` | `displayMedium` (`Metric`) | 40/44 | 700 | Key metrics |
+| headline-lg | `text-headline-lg` | `heading1` (`Display`) | 36/40 | 700 | Screen titles |
+| editorial | `text-editorial` | `editorial` | 32/40 | 600 | Editorial headlines |
+| headline-md | `text-headline-md` | `heading2` | 30/36 | 700 | Section titles, stat values |
+| headline-sm | `text-headline-sm` | `heading3` | 24/32 | 700 | Card and dashboard section titles |
+| title-xl | `text-title-xl` | `title1` (`Title`) | 22/28 | 600 | Dialog and app bar titles |
+| title-lg | `text-title-lg` | `title2` | 20/28 | 600 | Sub-titles |
+| title-md | `text-title-md` | `title3` | 18/24 | 600 | List item and form section titles |
+| body-md | `text-body-md` | `body1` (`Body`) | 16/24 | 400 | Body copy, text inputs |
+| body-sm | `text-body-sm` | `body2` | 14/20 | 400 | Secondary copy, descriptions |
+| body-xs | `text-body-xs` | `body3` | 13/20 | 400 | Dense supporting copy |
+| label-md | `text-label-md` | `label1` (`Label`) | 14/20 | 600 | Buttons, tabs, field labels |
+| label-sm | `text-label-sm` | `label2` | 12/16 | 500 | Chips, small labels |
+| label-caps | `text-label-caps uppercase` | `overline` | 13/18, +0.04em | 600 | Short uppercase metadata |
+| caption | `text-caption` | `caption` | 12/16 | 400 | Timestamps, footnotes |
+
+Display and headline roles carry negative tracking (−0.035em and −0.025em); the other roles use none. Weight can be raised to bold (`font-bold`, `FontWeight.Bold`) for emphasis, but never above 700: the Android font only ships 400–700. Phones use the role directly. Wider web layouts may step up one or two roles with a breakpoint (`text-headline-sm lg:text-headline-md`) instead of fluid `clamp()` sizes. The one exception is a value that is scaled to fit its container, such as the garage fuel-efficiency number on Android.
 
 Give the most useful number visual priority, with its unit beside it. Use tabular numerals when comparing amounts, dates, or measurements. Use uppercase labels sparingly for short metadata.
 

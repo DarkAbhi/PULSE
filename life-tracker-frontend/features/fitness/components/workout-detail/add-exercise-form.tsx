@@ -177,7 +177,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
       {!exercise && <button type="submit" hidden disabled={isPending || searching} />}
       <div>
         <label
-          className="mb-2 block text-sm font-medium text-muted-foreground"
+          className="mb-2 block text-body-sm font-medium text-muted-foreground"
           htmlFor={fieldID}
         >
           Exercise name
@@ -196,7 +196,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
         />
       </div>
 
-      <div className="space-y-3 text-sm">
+      <div className="space-y-3 text-body-sm">
         <div role="status" className="text-muted-foreground">
           {searching && <p>Searching the exercise catalog…</p>}
           {searchError && <p>{searchError}</p>}
@@ -222,7 +222,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
                 />
                 <span className="min-w-0 break-words">
                   <span className="block font-medium text-foreground">{candidate.name}</span>
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-caption text-muted-foreground">
                     {[candidate.equipment ?? "Equipment unspecified", ...candidate.data.primaryMuscles].join(" · ")}
                   </span>
                 </span>
@@ -235,7 +235,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
               />
               <span>
                 <span className="block font-medium text-foreground">Use my own exercise</span>
-                <span className="block text-xs text-muted-foreground">
+                <span className="block text-caption text-muted-foreground">
                   Save the name above as a custom exercise.
                 </span>
               </span>
@@ -261,7 +261,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
       </div>
 
       <fieldset className="min-w-0 space-y-3">
-        <legend className="mb-3 font-extrabold text-foreground">Sets</legend>
+        <legend className="mb-3 font-bold text-foreground">Sets</legend>
         <div className={`${setEditorRowClass} ${workoutLabelClass}`} aria-hidden="true">
           <span>Set</span><span>Reps</span><span>Weight (kg), optional</span>
         </div>
@@ -309,7 +309,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
       </fieldset>
 
       {error && (
-        <p className="text-sm text-destructive" role="alert">
+        <p className="text-body-sm text-destructive" role="alert">
           {error}
         </p>
       )}

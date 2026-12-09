@@ -22,25 +22,25 @@ export default function OverviewTab({ currency, uncommittedPool }: OverviewTabPr
           <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
         </HorizonIconTile>
         <div>
-          <h2 id="horizon-projections-title" className="text-(length:--finance-section-heading) font-extrabold leading-tight tracking-tight">
+          <h2 id="horizon-projections-title" className="text-(length:--finance-section-heading) font-bold leading-tight tracking-tight">
             Future Horizon Projections
           </h2>
-          <p className="text-sm text-muted-foreground">Estimated cash you could set aside</p>
+          <p className="text-body-sm text-muted-foreground">Estimated cash you could set aside</p>
         </div>
       </div>
 
       <dl className="mt-5 grid gap-3 sm:grid-cols-3">
         {projectionMonths.map((months) => (
           <div key={months} className="min-w-0 rounded-2xl bg-secondary p-4 sm:p-5">
-            <dt className="text-sm font-semibold text-muted-foreground">{months} months</dt>
-            <dd className="mt-1 wrap-anywhere text-2xl font-bold tracking-tight tabular-nums lg:text-3xl">
+            <dt className="text-label-md text-muted-foreground">{months} months</dt>
+            <dd className="mt-1 wrap-anywhere text-headline-sm tabular-nums lg:text-headline-md">
               {formatMoney(Math.max(0, uncommittedPool * months), currency)}
             </dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-5 flex items-start gap-2.5 border-t border-divider pt-4 text-sm">
+      <div className="mt-5 flex items-start gap-2.5 border-t border-divider pt-4 text-body-sm">
         <Icon name="info" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-action" />
         <div>
           <p className="font-semibold text-foreground">Projection assumptions</p>

@@ -147,7 +147,7 @@ export default function MealPlanClient({
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 id="meal-agenda-title" className={styles.agendaTitle}>{selectedDay.dayFull}</h2>
-                <div className={`${styles.muted} mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm sm:text-base`}>
+                <div className={`${styles.muted} mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-body-sm sm:text-body-md`}>
                   <time dateTime={selectedDate}>{selectedDay.monthDay} {selectedDay.date.getUTCFullYear()}</time>
                   {isToday && <span className={styles.todayBadge}>Today</span>}
                   <span role="status">
@@ -173,7 +173,7 @@ export default function MealPlanClient({
 
             {weekError && (
               <div className="flex flex-wrap items-center gap-3">
-                <p role="alert" className="text-sm text-destructive">We couldn’t load meals for this week.</p>
+                <p role="alert" className="text-body-sm text-destructive">We couldn’t load meals for this week.</p>
                 <PulseButton type="button" variant="secondary" onClick={retryWeek}>Retry</PulseButton>
               </div>
             )}
@@ -198,7 +198,7 @@ export default function MealPlanClient({
                     addDisabled={isLoadingWeek || weekError}
                   >
                     {items.length ? renderMeals(items) : !isLoadingWeek && !weekError && (
-                      <p className={`${styles.muted} py-1 text-sm`}>Nothing planned</p>
+                      <p className={`${styles.muted} py-1 text-body-sm`}>Nothing planned</p>
                     )}
                   </MealSlotCard>
                 );

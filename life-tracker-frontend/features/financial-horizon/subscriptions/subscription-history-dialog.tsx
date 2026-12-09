@@ -26,22 +26,22 @@ export default function SubscriptionHistoryDialog({ subscription, transactions, 
 
         <div className="mt-4 max-h-96 overflow-y-auto space-y-2 pr-1">
           {isLoading ? (
-            <div className="py-8 text-center text-xs text-muted-foreground">
+            <div className="py-8 text-center text-caption text-muted-foreground">
               Loading linked transactions...
             </div>
           ) : transactions.length === 0 ? (
-            <div className="py-8 text-center text-xs text-muted-foreground">
+            <div className="py-8 text-center text-caption text-muted-foreground">
               No linked transactions recorded for this subscription yet.
             </div>
           ) : (
             transactions.map((tx) => (
               <div
                 key={tx.id}
-                className="flex items-center justify-between rounded-xl bg-background p-3 text-sm"
+                className="flex items-center justify-between rounded-xl bg-background p-3 text-body-sm"
               >
                 <div>
                   <span className="font-semibold text-foreground">{tx.name}</span>
-                  <span className="block text-xs text-muted-foreground">
+                  <span className="block text-caption text-muted-foreground">
                     {formatInstant(tx.transaction_date, timeZone, {
                       year: "numeric",
                       month: "short",

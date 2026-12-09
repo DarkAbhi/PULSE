@@ -17,10 +17,10 @@ import type { GymVisit } from "@/features/fitness/types/fitness-types";
 
 const numberFormat = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
-const weekdayClass = "block text-[clamp(1.4rem,3vw,2.2rem)] leading-[1.1] font-extrabold tracking-[-0.03em]";
-const tagClass = "flex items-center gap-2 rounded-full border-[1.5px] px-3.5 py-[5px] text-[0.9rem] font-bold [&_svg]:size-4";
+const weekdayClass = "block text-headline-md";
+const tagClass = "flex items-center gap-2 rounded-full border-[1.5px] px-3.5 py-[5px] text-label-md font-bold [&_svg]:size-4";
 const exerciseNoticeClass = "grid justify-items-center gap-3.5 rounded-card border-[1.5px] border-dashed border-divider px-6 py-9 text-center";
-const sectionDescriptionClass = "mt-1 text-control text-muted-foreground";
+const sectionDescriptionClass = "mt-1 text-body-sm text-muted-foreground";
 
 function WorkoutSummary({ visit, timeZone, error }: {
   visit: GymVisit | null;
@@ -67,10 +67,10 @@ function WorkoutSummary({ visit, timeZone, error }: {
       </div>
       {date ? (
         <h1 className="flex items-center gap-[clamp(14px,2.4vw,24px)]">
-          <span className="text-[clamp(4rem,10vw,7rem)] leading-[0.85] font-extrabold tracking-[-0.06em] tabular-nums">{day}</span>
+          <span className="text-display-xl tabular-nums">{day}</span>
           <span>
             <span className={weekdayClass}>{weekday}</span>
-            <span className="mt-1 block text-[clamp(1.05rem,2vw,1.4rem)] font-semibold opacity-90">{monthYear}</span>
+            <span className="mt-1 block text-title-md opacity-90">{monthYear}</span>
           </span>
         </h1>
       ) : <h1 className={weekdayClass}>Workout</h1>}
@@ -78,10 +78,10 @@ function WorkoutSummary({ visit, timeZone, error }: {
         <dl className="grid grid-cols-4 rounded-[22px] border border-white/22 bg-white/14 max-[701px]:grid-cols-2">
           {metrics.map(({ label, Icon, value, unit }) => (
             <div key={label} className="border-white/22 px-[18px] py-3.5 not-first:border-s max-[701px]:nth-3:border-s-0 max-[701px]:nth-[n+3]:border-t">
-              <dt className="flex items-center gap-1.5 text-caption font-bold tracking-[0.06em] uppercase opacity-85">
+              <dt className="flex items-center gap-1.5 text-label-caps uppercase opacity-85">
                 <Icon size={14} className="shrink-0" aria-hidden="true" />{label}
               </dt>
-              <dd className="mt-1 text-[clamp(1.15rem,2vw,1.5rem)] font-extrabold tracking-[-0.02em] tabular-nums">
+              <dd className="mt-1 text-title-lg font-bold tabular-nums">
                 {value ?? <span aria-label="Not available">—</span>}
                 {value !== null && unit && <small className="ms-1 text-[0.6em] font-semibold tracking-normal opacity-85">{unit}</small>}
               </dd>
@@ -118,7 +118,7 @@ export async function WorkoutDetailScreen({ visitId: visitID }: { visitId: strin
           <section className="grid min-w-0 gap-5" aria-labelledby="exercises-heading">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-divider pb-5">
               <div>
-                <h2 id="exercises-heading" tabIndex={-1} className="flex items-center gap-2.5 text-[clamp(1.3rem,2.2vw,1.65rem)] leading-[1.2] font-extrabold tracking-[-0.03em]">
+                <h2 id="exercises-heading" tabIndex={-1} className="flex items-center gap-2.5 text-headline-sm">
                   <List size={26} className="shrink-0 text-brand" aria-hidden="true" />Exercises
                 </h2>
                 {!error && (
@@ -147,7 +147,7 @@ export async function WorkoutDetailScreen({ visitId: visitID }: { visitId: strin
 
         <PulseCard as="section" padding="md" className="flex flex-wrap items-center justify-between gap-4" aria-labelledby="delete-workout-heading">
           <div>
-            <h2 id="delete-workout-heading" className="text-[1.15rem] font-extrabold text-destructive">Delete workout</h2>
+            <h2 id="delete-workout-heading" className="text-title-md text-destructive">Delete workout</h2>
             <p className={sectionDescriptionClass}>Permanently removes this workout and all of its exercises and sets.</p>
           </div>
           <DeleteVisitButton visitID={visitID} />

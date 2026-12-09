@@ -87,7 +87,7 @@ export default function AddMealDialog({
 
         {error && (
           <div
-            className="mb-4 rounded-lg bg-destructive/10 p-3 text-xs text-destructive"
+            className="mb-4 rounded-lg bg-destructive/10 p-3 text-caption text-destructive"
             role="alert"
           >
             {error}
@@ -123,7 +123,7 @@ export default function AddMealDialog({
 
         {customMeal ? (
           <div className="mb-4 space-y-1.5">
-            <label htmlFor="meal-name-input" className="block text-sm font-semibold">Meal name</label>
+            <label htmlFor="meal-name-input" className="block text-label-md">Meal name</label>
             <input
               id="meal-name-input"
               type="text"
@@ -131,12 +131,12 @@ export default function AddMealDialog({
               value={mealName}
               onChange={(e) => setMealName(e.target.value)}
               placeholder="e.g. Scrambled eggs on toast"
-              className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
+              className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground"
             />
           </div>
         ) : selectedRecipe && (
           <div className="mb-4 flex items-center justify-between gap-2">
-            <h3 className="text-base font-extrabold wrap-anywhere">{selectedRecipe.name}</h3>
+            <h3 className="text-body-md font-bold wrap-anywhere">{selectedRecipe.name}</h3>
             <PulseButton type="button" size="sm" variant="secondary" autoFocus disabled={isPending} onClick={() => setSelectedRecipe(null)}>
               Change
             </PulseButton>
@@ -147,7 +147,7 @@ export default function AddMealDialog({
           <div className="flex items-center justify-between">
             <label
               htmlFor="meal-time-select"
-              className="block text-sm font-semibold text-foreground"
+              className="block text-label-md text-foreground"
             >
               Meal time
             </label>
@@ -158,7 +158,7 @@ export default function AddMealDialog({
             onChange={(e) =>
               setSelectedMealTimeID(e.target.value ? parseInt(e.target.value, 10) : null)
             }
-            className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-sm text-foreground"
+            className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-sm text-foreground"
           >
             {mealTimes.length === 0 && <option value="">No meal times available</option>}
             {mealTimes.map((mt) => (

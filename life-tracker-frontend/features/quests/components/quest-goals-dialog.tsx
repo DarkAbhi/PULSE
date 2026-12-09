@@ -31,7 +31,7 @@ export default function QuestGoalsDialog({
       panelClassName="bg-(--quest-panel)! text-(--quest-text)! max-sm:px-5.5! sheet:w-[min(600px,calc(100vw-1.5rem))] sheet:max-w-none"
     >
       <header>
-        <h2 id={title} className="text-[clamp(1.6rem,3vw,1.9rem)] leading-[1.1] font-extrabold tracking-[-0.035em]">
+        <h2 id={title} className="text-title-xl">
           Quest goals
         </h2>
         <p className="mt-1.5 text-(--quest-muted)">
@@ -77,14 +77,14 @@ export default function QuestGoalsDialog({
           </div>
         </fieldset>
 
-        {error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
+        {error && <p role="alert" className="mt-3 text-body-sm text-destructive">{error}</p>}
         <PulseDialogActions className="gap-3!">
           <PulseDialogAction type="button" variant="secondary" onClick={dismiss} disabled={pending}
-            className="min-h-13.5! border-(--quest-border)! font-extrabold! text-(--quest-text)!">
+            className="min-h-13.5! border-(--quest-border)! font-bold! text-(--quest-text)!">
             Cancel
           </PulseDialogAction>
           <PulseDialogAction disabled={pending}
-            className="min-h-13.5! font-extrabold! [--button-fill:linear-gradient(90deg,var(--quest-accent),#b22bd8)] [--button-foreground:white] dark:[--button-fill:var(--quest-text)] dark:[--button-foreground:var(--quest-canvas)]">
+            className="min-h-13.5! font-bold! [--button-fill:linear-gradient(90deg,var(--quest-accent),#b22bd8)] [--button-foreground:white] dark:[--button-fill:var(--quest-text)] dark:[--button-foreground:var(--quest-canvas)]">
             {pending ? "Saving…" : "Save goals"}
           </PulseDialogAction>
         </PulseDialogActions>
@@ -106,10 +106,10 @@ function GoalToggle({ name, title, value, icon, children }: {
     <div className="relative grid min-h-19 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 rounded-[20px] border-[1.5px] border-transparent bg-(--quest-inset) px-4 py-3 transition-colors hover:border-(--quest-border) has-checked:border-(--quest-accent)/55 has-checked:bg-(--quest-accent)/8 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--quest-accent) motion-reduce:transition-none">
       <span className="grid size-11 place-items-center rounded-xl bg-(--quest-panel) text-(--quest-blue)">{icon}</span>
       <div>
-        <label htmlFor={id} className="font-extrabold tracking-tight after:absolute after:inset-0 after:cursor-pointer">
+        <label htmlFor={id} className="font-bold tracking-tight after:absolute after:inset-0 after:cursor-pointer">
           {title}
         </label>
-        <div id={`${id}-description`} className="mt-0.5 text-sm leading-snug text-(--quest-muted)">{children}</div>
+        <div id={`${id}-description`} className="mt-0.5 text-body-sm leading-snug text-(--quest-muted)">{children}</div>
       </div>
       <input id={id} type="checkbox" name={name} checked={checked} onChange={event => setChecked(event.target.checked)}
         aria-describedby={`${id}-description`} className="peer sr-only" />
@@ -139,7 +139,7 @@ function TargetField({ label, name, value, max, icon }: TargetFieldProps) {
 
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="mb-2 flex items-center gap-2 text-sm font-bold">
+      <label htmlFor={id} className="mb-2 flex items-center gap-2 text-label-md font-bold">
         <span className="text-(--quest-blue)">{icon}</span>
         {label}
       </label>
@@ -156,7 +156,7 @@ function TargetField({ label, name, value, max, icon }: TargetFieldProps) {
         className="h-13 w-full rounded-2xl border-[1.5px] border-(--quest-border) bg-transparent px-4 font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--quest-accent) aria-invalid:border-destructive" />
       {isSleep && <span id={`${id}-format`} className="sr-only">{sleepGoalHint}</span>}
       <p id={`${id}-hint`} aria-live="polite"
-        className={`mt-1.5 text-xs font-semibold ${invalid ? "text-destructive" : isOff ? "text-(--quest-muted)" : "text-(--quest-green)"}`}>
+        className={`mt-1.5 text-label-sm font-semibold ${invalid ? "text-destructive" : isOff ? "text-(--quest-muted)" : "text-(--quest-green)"}`}>
         {hint}
       </p>
     </div>

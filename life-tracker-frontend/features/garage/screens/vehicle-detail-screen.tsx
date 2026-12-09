@@ -23,7 +23,7 @@ import FuelTypeDot from "@/features/garage/components/fuel-type-dot";
 import { formatVehicleLabel, getVehicleIcon } from "@/features/garage/utils/vehicle-presentation";
 import { detail } from "@/features/garage/styles/vehicle-detail-classes";
 
-const vehicleTag = "inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/20 px-3.5 py-1.5 text-sm font-bold";
+const vehicleTag = "inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/20 px-3.5 py-1.5 text-label-md font-bold";
 const fuelItems = "grid grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)_minmax(0,1fr)] items-center gap-2.5 max-sheet:grid-cols-2 max-sheet:[&>:first-child]:col-span-full";
 
 const vehicleTabs = [
@@ -55,10 +55,10 @@ export async function VehicleDetailScreen({ vehicleId: id, query }: { vehicleId:
         <div className={frame.content}>
           <TopAppBar backHref="/garage" backLabel="Back to Garage" />
           <PulseCard padding="lg" className="mt-5 text-center">
-            <h1 className="text-xl font-semibold text-foreground">
+            <h1 className="text-title-lg text-foreground">
               Vehicle not found
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 text-body-sm text-muted-foreground">
               This vehicle may have been deleted or does not exist.
             </p>
           </PulseCard>
@@ -114,7 +114,7 @@ export async function VehicleDetailScreen({ vehicleId: id, query }: { vehicleId:
           <div className="relative flex items-center gap-3.5 max-sm:flex-wrap sm:gap-5">
             <span className="grid size-garage-hero-icon flex-none place-items-center rounded-garage-hero-icon border border-white/40 bg-white/20" aria-hidden="true"><VehicleIcon className="size-1/2" strokeWidth={1.8} /></span>
             <div className="min-w-0 flex-1 max-sm:basis-[calc(100%-5.5rem)]">
-              <h1 id="vehicle-title" className="text-garage-vehicle-title font-extrabold tracking-tight wrap-anywhere">{data.vehicle_name}</h1>
+              <h1 id="vehicle-title" className="text-headline-lg lg:text-display-lg wrap-anywhere">{data.vehicle_name}</h1>
               <div className="mt-2.5 flex flex-wrap gap-2 capitalize">
                 {data.kind !== "unknown" && <span className={vehicleTag}>{data.kind}</span>}
                 {data.fuel_types.map((fuel) => (
@@ -134,12 +134,12 @@ export async function VehicleDetailScreen({ vehicleId: id, query }: { vehicleId:
             {specs.map(({ label, value, capitalize }) => (
               <div key={label} className="border-white/20 px-2.5 py-3.5 sm:px-4 [&:not(:first-child)]:border-s max-sheet:[&:nth-child(3)]:border-s-0 max-sheet:[&:nth-child(n+3)]:border-t">
                 <dt className={detail.specLabel}>{label}</dt>
-                <dd className={`mt-0.5 text-base sm:text-section font-extrabold wrap-anywhere ${capitalize && value ? "capitalize" : ""}`}>{value || "Not selected"}</dd>
+                <dd className={`mt-0.5 text-body-md sm:text-title-md font-bold wrap-anywhere ${capitalize && value ? "capitalize" : ""}`}>{value || "Not selected"}</dd>
               </div>
             ))}
           </dl>
           {data.kind === "unknown" && (
-            <p className="relative text-sm">Use Edit vehicle to choose a vehicle type or link a catalog model.</p>
+            <p className="relative text-body-sm">Use Edit vehicle to choose a vehicle type or link a catalog model.</p>
           )}
         </section>
 
@@ -197,7 +197,7 @@ export async function VehicleDetailScreen({ vehicleId: id, query }: { vehicleId:
           <PulseCard as="section" aria-labelledby="reminders-heading" className={`${detail.card} flex flex-wrap items-center justify-between gap-4`}>
             <div>
               <h2 id="reminders-heading" className={`${detail.subheading} flex items-center gap-2`}><Bell className="size-5" aria-hidden="true" /> Reminders</h2>
-              <p className="text-muted-foreground mt-1 text-sm">Set intervals for engine oil, tire pressure and general service.</p>
+              <p className="text-muted-foreground mt-1 text-body-sm">Set intervals for engine oil, tire pressure and general service.</p>
             </div>
             <Link className={detail.secondaryLink} href={`${detailHref}/reminders`}>Reminder settings</Link>
           </PulseCard>
@@ -206,7 +206,7 @@ export async function VehicleDetailScreen({ vehicleId: id, query }: { vehicleId:
         <PulseCard as="section" aria-labelledby="delete-vehicle-heading" className={`${detail.card} flex flex-wrap items-center justify-between gap-4`}>
           <div>
             <h2 id="delete-vehicle-heading" className={`${detail.subheading} text-destructive`}>Delete vehicle</h2>
-            <p className="text-muted-foreground mt-1 text-sm">Permanently removes this vehicle and its fuel, air fill and maintenance history.</p>
+            <p className="text-muted-foreground mt-1 text-body-sm">Permanently removes this vehicle and its fuel, air fill and maintenance history.</p>
           </div>
           <DeleteVehicleButton vehicleId={id} vehicleName={data.vehicle_name} />
         </PulseCard>
@@ -235,15 +235,15 @@ function FuelHistory({ fills, vehicleId, currency, timeZone }: { fills: FuelFill
               <li key={fill.id} className={`${detail.row} ${detail.stackedRow}`}>
                 <div className={detail.stackAcross}>
                   <p className="font-bold">{fill.station_name || <time dateTime={fill.filled_at}>{formatInstant(fill.filled_at, timeZone)}</time>}</p>
-                  {fill.station_name && <p className="text-sm text-muted-foreground"><time dateTime={fill.filled_at}>{formatInstant(fill.filled_at, timeZone)}</time></p>}
+                  {fill.station_name && <p className="text-body-sm text-muted-foreground"><time dateTime={fill.filled_at}>{formatInstant(fill.filled_at, timeZone)}</time></p>}
                 </div>
                 <div className="tabular-nums"><CellLabel>Odometer</CellLabel>{fill.odometer_km.toLocaleString("en-IN")} km</div>
                 <div className={`${detail.stackAcross} flex flex-col gap-3`} role="group" aria-label="Fuel items">
                   {fill.items.map((item, index) => (
                     <div className={fuelItems} key={index}>
-                      <div><p className="font-semibold capitalize">{item.fuel_type}</p><p className="text-muted-foreground text-xs capitalize">{item.fill_type}</p></div>
+                      <div><p className="font-semibold capitalize">{item.fuel_type}</p><p className="text-muted-foreground text-caption capitalize">{item.fill_type}</p></div>
                       <div className="tabular-nums"><CellLabel>Quantity</CellLabel>{item.quantity} L</div>
-                      <div className="font-extrabold tabular-nums"><CellLabel>Amount</CellLabel>{formatMoney(item.total_cost, currency)}</div>
+                      <div className="font-bold tabular-nums"><CellLabel>Amount</CellLabel>{formatMoney(item.total_cost, currency)}</div>
                     </div>
                   ))}
                 </div>
@@ -267,7 +267,7 @@ function AirFillHistory({ fills, vehicleId, timeZone }: { fills: AirFill[]; vehi
     <PulseCard as="section" aria-labelledby="air-fill-history-heading" className={`${detail.recordList} [--history-columns:minmax(0,1.25fr)_minmax(0,1fr)_auto] [--history-actions:44px]`}>
       <h3 id="air-fill-history-heading" className={`${detail.subheading} px-garage-detail pt-garage-detail pb-3`}>Air fill history</h3>
       {fills.length === 0 ? (
-        <p className="text-muted-foreground px-garage-detail pb-garage-detail text-sm">Record an air fill to start your history.</p>
+        <p className="text-muted-foreground px-garage-detail pb-garage-detail text-body-sm">Record an air fill to start your history.</p>
       ) : (
         <>
           <div className={detail.rowHeader} aria-hidden="true"><span>Date</span><span>Odometer</span><span className={detail.rowActions} /></div>

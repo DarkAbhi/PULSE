@@ -53,13 +53,13 @@ export default function TirePressureCard({
         <div className="grid grid-cols-2 gap-5 max-sheet:grid-cols-1">
           {pressureRows.map(({ label, readings }) => (
             <div key={label} className="border-divider [&+div]:border-s [&+div]:ps-5 max-sheet:[&+div]:border-s-0 max-sheet:[&+div]:border-t max-sheet:[&+div]:ps-0 max-sheet:[&+div]:pt-5">
-              <h4 className="mb-3 text-base font-extrabold">{label}</h4>
+              <h4 className="mb-3 text-body-md font-bold">{label}</h4>
               <dl className="grid grid-cols-2 gap-3">
                 {readings.map(({ position, pressure }) => (
                   <div key={position} className="rounded-2xl bg-muted p-2.5 sm:p-4">
                     <dt className={detail.label}>{position}</dt>
                     <dd className={`${detail.metric} mt-1 tabular-nums`}>
-                      {pressure == null ? <span className="text-sm text-muted-foreground font-semibold">Not set</span> : <>{pressure}<small className={detail.metricUnit}>PSI</small></>}
+                      {pressure == null ? <span className="text-label-md text-muted-foreground">Not set</span> : <>{pressure}<small className={detail.metricUnit}>PSI</small></>}
                     </dd>
                   </div>
                 ))}
@@ -86,13 +86,13 @@ export default function TirePressureCard({
             });
           }}>
             <div>
-              <label htmlFor={odometerId} className="text-muted-foreground mb-1.5 block text-sm font-bold">Odometer (km, optional)</label>
+              <label htmlFor={odometerId} className="text-muted-foreground mb-1.5 block text-label-md font-bold">Odometer (km, optional)</label>
               <input id={odometerId} type="number" min="0" max="99999999999.9" step="0.1" value={odometer} onChange={(event) => setOdometer(event.target.value)} className={`${detail.field} rounded-control px-3.5`} />
             </div>
             <PulseButton variant="primary" size="lg" labelStyle="strong" className="justify-self-start" type="submit" disabled={pending}>
               <CircleDot className="size-4" aria-hidden="true" /> {pending ? "Saving…" : "Record air fill"}
             </PulseButton>
-            {error && <p role="alert" className="text-destructive text-sm">{error}</p>}
+            {error && <p role="alert" className="text-destructive text-body-sm">{error}</p>}
           </form>
         </PulseCard>
         {children}

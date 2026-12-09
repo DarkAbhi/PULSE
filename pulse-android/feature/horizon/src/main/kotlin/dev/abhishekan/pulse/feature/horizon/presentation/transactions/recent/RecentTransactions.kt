@@ -30,9 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import dev.abhishekan.pulse.core.ui.LocalPulseContentPadding
 import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.PulseTokens
@@ -53,7 +51,7 @@ internal fun RecentTransactionsHeading(width: PulseWindowSize) {
         Modifier.semantics { heading() },
         style =
             if (width == PulseWindowSize.Compact) {
-                PulseTheme.typography.heading2.copy(fontSize = 29.sp)
+                PulseTheme.typography.heading2
             } else {
                 PulseTheme.typography.heading1
             },
@@ -166,16 +164,16 @@ private fun FirstTransactionPrompt(
             Modifier.semantics { heading() },
             style =
                 if (wide) {
-                    typography.heading1.copy(fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                    typography.heading1
                 } else {
-                    typography.heading3.copy(fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                    typography.heading3
                 },
             color = colors.textPrimary,
         )
         PulseText(
             stringResource(R.string.pulse_horizon_log_first_transaction),
             Modifier.padding(top = if (wide) 20.dp else 14.dp),
-            style = typography.body1.copy(fontSize = if (wide) 18.sp else 16.5.sp, lineHeight = if (wide) 28.sp else 25.sp),
+            style = typography.body1,
             color = colors.textSecondary,
         )
     }

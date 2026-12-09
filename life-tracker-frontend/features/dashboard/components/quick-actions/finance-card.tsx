@@ -32,10 +32,10 @@ export default async function FinanceCard({ horizon }: { horizon: Promise<Horizo
         </svg>
       }
       footer={balance && (
-        <p className="max-w-full text-3xl leading-none font-extrabold tracking-tighter tabular-nums wrap-anywhere @xs:text-4xl @md:text-5xl dashboard-compact:text-3xl">
+        <p className="max-w-full text-headline-md tabular-nums wrap-anywhere @xs:text-headline-lg @md:text-display-lg dashboard-compact:text-headline-md">
           {balance.map(({ type, value }, index) =>
             type === "decimal" || type === "fraction"
-              ? <span key={index} className="text-sm font-semibold tracking-normal opacity-80 @xs:text-base @md:text-xl dashboard-compact:text-sm">{value}</span>
+              ? <span key={index} className="text-label-md opacity-80 @xs:text-title-md @md:text-title-lg dashboard-compact:text-label-md">{value}</span>
               : value,
           )}
         </p>

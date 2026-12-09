@@ -54,7 +54,7 @@ export function FitnessSummary({ last, streak, today, workoutDates }: {
               date.setUTCDate(date.getUTCDate() + index - 6);
               const hasWorkout = workoutDates.has(date.toISOString().slice(0, 10));
               return (
-                <li key={index} className={`${styles.streakDay} grid size-7 place-items-center rounded-full text-xs font-bold sm:size-8`} data-workout={hasWorkout}>
+                <li key={index} className={`${styles.streakDay} grid size-7 place-items-center rounded-full text-label-sm font-bold sm:size-8`} data-workout={hasWorkout}>
                   <span aria-hidden="true">{weekdays[(date.getUTCDay() + 6) % 7][0]}</span>
                   <span className="sr-only">{dayFormatter.format(date)}, {hasWorkout ? "workout logged" : "no workout logged"}</span>
                 </li>
@@ -88,9 +88,9 @@ export function FitnessStats({ cards }: { cards: FitnessStat[] }) {
                 </span>
               )}
               <div className="min-w-0">
-                <h3 className={`${styles.muted} text-sm font-semibold`}>{card.label}</h3>
-                <p className="mt-0.5 text-xl font-extrabold tracking-tight tabular-nums wrap-anywhere sm:text-2xl">{card.value}</p>
-                <p className={`${styles.muted} mt-0.5 text-xs`}>{card.subtitle}{card.tooltip && ` · ${card.tooltip}`}</p>
+                <h3 className={`${styles.muted} text-label-md`}>{card.label}</h3>
+                <p className="mt-0.5 text-title-lg font-bold tabular-nums wrap-anywhere sm:text-headline-sm">{card.value}</p>
+                <p className={`${styles.muted} mt-0.5 text-caption`}>{card.subtitle}{card.tooltip && ` · ${card.tooltip}`}</p>
               </div>
             </PulseCard>
           );

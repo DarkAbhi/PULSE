@@ -103,33 +103,33 @@ export default function MaintenanceRecordModal({ vehicleId, record }: { vehicleI
         <fieldset className="mt-5 min-w-0">
           <legend className="font-semibold">Record details</legend>
           <div className="mt-3 grid min-w-0 gap-x-4 gap-y-4 sm:grid-cols-2">
-            <label className="min-w-0 text-sm font-medium sm:col-span-2">
+            <label className="min-w-0 text-body-sm font-medium sm:col-span-2">
               Title
               <input className={maintenanceField} maxLength={160} required placeholder="e.g. Annual service" value={title} onChange={(e) => setTitle(e.target.value)} />
             </label>
-            <label className="min-w-0 text-sm font-medium">
+            <label className="min-w-0 text-body-sm font-medium">
               Category
               <PulseSelect className={maintenanceField} value={category} onChange={(e) => setCategory(e.target.value as Category)}>
                 {categories.map((item) => <option key={item} value={item}>{item[0].toUpperCase() + item.slice(1)}</option>)}
               </PulseSelect>
             </label>
-            <label className="min-w-0 text-sm font-medium">
+            <label className="min-w-0 text-body-sm font-medium">
               Date
               <input className={maintenanceField} type="date" required value={occurredAt} onChange={(e) => setOccurredAt(e.target.value)} />
             </label>
-            <label className="min-w-0 text-sm font-medium">
+            <label className="min-w-0 text-body-sm font-medium">
               Amount <span className={optionalClass}>({currencySymbol(currency)})</span>
               <input className={maintenanceField} min="0" required step="0.01" type="number" value={amount} onChange={(e) => setAmount(e.target.value)} />
             </label>
-            <label className="min-w-0 text-sm font-medium">
+            <label className="min-w-0 text-body-sm font-medium">
               Odometer <span className={optionalClass}>(km, optional)</span>
               <input className={maintenanceField} min="0" step="0.1" type="number" value={odometer} onChange={(e) => setOdometer(e.target.value)} />
             </label>
-            <label className="min-w-0 text-sm font-medium sm:col-span-2">
+            <label className="min-w-0 text-body-sm font-medium sm:col-span-2">
               Service centre or provider <span className={optionalClass}>(optional)</span>
               <input className={maintenanceField} maxLength={160} value={provider} onChange={(e) => setProvider(e.target.value)} />
             </label>
-            <label className="min-w-0 text-sm font-medium sm:col-span-2">
+            <label className="min-w-0 text-body-sm font-medium sm:col-span-2">
               Notes <span className={optionalClass}>(optional)</span>
               <textarea className={maintenanceField} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
             </label>
@@ -144,7 +144,7 @@ export default function MaintenanceRecordModal({ vehicleId, record }: { vehicleI
               <Paperclip className="size-4 text-action" aria-hidden="true" /> Receipts and service bills
             </h3>
             {record && (
-              <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-action focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring hover:bg-accent has-disabled:cursor-not-allowed has-disabled:opacity-50">
+              <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-label-md text-action focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring hover:bg-accent has-disabled:cursor-not-allowed has-disabled:opacity-50">
                 <Upload className="size-4" aria-hidden="true" />
                 {isUploading ? "Uploading…" : "Upload file"}
                 <input className="sr-only" disabled={isUploading} type="file" onChange={(event) => {
@@ -155,16 +155,16 @@ export default function MaintenanceRecordModal({ vehicleId, record }: { vehicleI
               </label>
             )}
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-body-sm text-muted-foreground">
             {record ? "Files are private. Maximum 10 MB per file." : "Save the record, then open it in edit mode to attach a file."}
           </p>
           {record && attachments.length > 0 && (
             <ul className="mt-3 divide-y divide-divider border-t border-divider">
               {attachments.map((attachment) => (
-                <li className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm" key={attachment.id}>
+                <li className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-body-sm" key={attachment.id}>
                   <div className="min-w-0">
                     <a className="break-all font-medium text-action hover:underline" href={`${apiBaseURL}/api/vehicles/${vehicleId}/maintenance-records/${record.id}/attachments/${attachment.id}`}>{attachment.file_name}</a>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-caption text-muted-foreground">
                       <time dateTime={attachment.created_at}>{formatInstant(attachment.created_at, timeZone, { dateStyle: "medium", timeStyle: "medium" })}</time>
                       <span className="ml-2">{Math.max(1, Math.round(attachment.size_bytes / 1024))} KB</span>
                     </p>
@@ -177,7 +177,7 @@ export default function MaintenanceRecordModal({ vehicleId, record }: { vehicleI
         </section>
 
         <PulseDialogActions className="grid-cols-2">
-          {error && <p className="text-sm text-destructive col-span-2" role="alert">{error}</p>}
+          {error && <p className="text-body-sm text-destructive col-span-2" role="alert">{error}</p>}
           <PulseDialogAction variant="secondary" disabled={isPending} onClick={close} type="button">Cancel</PulseDialogAction>
           <PulseDialogAction disabled={isPending} type="submit">{isPending ? "Saving…" : record ? "Save changes" : "Save record"}</PulseDialogAction>
         </PulseDialogActions>

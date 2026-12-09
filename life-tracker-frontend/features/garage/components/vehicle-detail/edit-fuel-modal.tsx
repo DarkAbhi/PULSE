@@ -111,7 +111,7 @@ export default function EditFuelModal({ vehicleId, fill }: EditFuelModalProps) {
           className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl bg-destructive/10 p-4 text-destructive shadow-xl backdrop-blur-md motion-safe:transition-opacity duration-300"
           role="alert"
         >
-          <span className="text-sm font-medium">{toastError}</span>
+          <span className="text-body-sm font-medium">{toastError}</span>
           <PulseIconButton variant="danger" size="sm"
             onClick={() => setToastError("")}
             type="button"

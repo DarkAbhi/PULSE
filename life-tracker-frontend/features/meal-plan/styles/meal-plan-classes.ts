@@ -2,17 +2,15 @@ export const mealPlanStyles = {
   layout: "mt-3 grid gap-4",
   muted: "text-muted-foreground",
   agendaTitle:
-    "font-extrabold leading-none tracking-[-.04em] " +
-    "text-[clamp(1.6rem,3vw,2.4rem)]",
+    "text-headline-md lg:text-headline-lg",
   weekRange:
-    "font-extrabold leading-none tracking-[-.04em] " +
-    "text-[clamp(1.4rem,2.4vw,2rem)]",
+    "text-headline-sm lg:text-headline-md",
   primaryAction: "[--button-fill:var(--meal-action-gradient)] [--button-foreground:white]",
   weekArrow: "[--secondary:var(--meal-calendar-inset)]",
   slotAdd: "mt-auto w-full border-2 border-dashed border-(--meal-calendar-outline) [--action:var(--foreground)]",
   todayBadge:
     "bg-(image:--meal-action-gradient) text-white " +
-    "flex-none py-1 px-2.5 rounded-full text-xs font-bold",
+    "flex-none py-1 px-2.5 rounded-full text-label-sm font-bold",
   addMeal: "shadow-(--meal-action-shadow)",
   calendar: "p-[clamp(12px,2.2vw,28px)]",
   slotCard: "flex min-w-0 flex-col gap-4 p-4 sm:p-5",
@@ -24,9 +22,9 @@ export const mealPlanStyles = {
     "sm:min-h-23 sm:py-2.5 " +
     "group/meal-day",
   dayLabel:
-    "text-muted-foreground text-[clamp(.68rem,1.2vw,.85rem)] font-semibold " +
+    "text-muted-foreground text-label-sm font-semibold " +
     "group-aria-pressed/meal-day:text-white",
-  dayNumber: "text-[clamp(1.25rem,2.3vw,1.8rem)] font-extrabold tabular-nums leading-none",
+  dayNumber: "text-title-lg font-bold tabular-nums lg:text-headline-sm",
   dots: "flex gap-[clamp(1px,.35vw,4px)] mt-auto",
   dot:
     "w-[clamp(4px,.65vw,7px)] aspect-square rounded-full bg-(--meal-calendar-outline) " +

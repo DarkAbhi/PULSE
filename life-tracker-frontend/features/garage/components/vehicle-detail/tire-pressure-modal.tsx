@@ -108,16 +108,16 @@ export default function TirePressureModal({
         <div className="mt-6 space-y-4">
           {/* Solo Riding */}
           <PulseCard size="compact" elevation="flat" padding="sm">
-            <h3 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h3 className="flex items-center gap-1.5 text-label-md text-foreground">
               <User className="h-4 w-4 text-action" /> Solo riding
             </h3>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-muted-foreground" htmlFor="front-pressure-solo">
+                <label className="block text-label-sm text-muted-foreground" htmlFor="front-pressure-solo">
                   Front tire (PSI)
                 </label>
                 <input
-                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-sm transition"
+                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-body-sm transition"
                   id="front-pressure-solo"
                   max="150"
                   min="0"
@@ -129,11 +129,11 @@ export default function TirePressureModal({
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-muted-foreground" htmlFor="rear-pressure-solo">
+                <label className="block text-label-sm text-muted-foreground" htmlFor="rear-pressure-solo">
                   Rear tire (PSI)
                 </label>
                 <input
-                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-sm transition"
+                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-body-sm transition"
                   id="rear-pressure-solo"
                   max="150"
                   min="0"
@@ -149,16 +149,16 @@ export default function TirePressureModal({
 
           {/* With Pillion */}
           <PulseCard size="compact" elevation="flat" padding="sm">
-            <h3 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <h3 className="flex items-center gap-1.5 text-label-md text-foreground">
               <Users className="h-4 w-4 text-action" /> With pillion
             </h3>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-muted-foreground" htmlFor="front-pressure-pillion">
+                <label className="block text-label-sm text-muted-foreground" htmlFor="front-pressure-pillion">
                   Front tire (PSI)
                 </label>
                 <input
-                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-sm transition"
+                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-body-sm transition"
                   id="front-pressure-pillion"
                   max="150"
                   min="0"
@@ -170,11 +170,11 @@ export default function TirePressureModal({
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-muted-foreground" htmlFor="rear-pressure-pillion">
+                <label className="block text-label-sm text-muted-foreground" htmlFor="rear-pressure-pillion">
                   Rear tire (PSI)
                 </label>
                 <input
-                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-sm transition"
+                  className="mt-1 w-full rounded-lg bg-secondary px-3 py-2 text-body-sm transition"
                   id="rear-pressure-pillion"
                   max="150"
                   min="0"
@@ -190,7 +190,7 @@ export default function TirePressureModal({
         </div>
 
         {error && (
-          <p className="mt-4 text-sm font-medium text-destructive" role="alert">
+          <p className="mt-4 text-body-sm font-medium text-destructive" role="alert">
             {error}
           </p>
         )}

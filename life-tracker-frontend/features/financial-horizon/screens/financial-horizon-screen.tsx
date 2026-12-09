@@ -14,8 +14,8 @@ export async function FinancialHorizonScreen() {
       <main id="main-content" tabIndex={-1} className={frame.page}>
         <div className={frame.content}>
           {appBar}
-          <h1 className="mt-6 text-3xl font-bold">Financial Horizon</h1>
-          <p className="mt-8 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive" role="alert">
+          <h1 className="mt-6 text-headline-md">Financial Horizon</h1>
+          <p className="mt-8 rounded-2xl bg-destructive/10 p-4 text-body-sm text-destructive" role="alert">
             We couldn&apos;t load your financial horizon. Please try again.
           </p>
         </div>

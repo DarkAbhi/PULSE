@@ -75,7 +75,7 @@ function CatalogSelect({
   }, [label, kind, make, search, retry]);
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium" htmlFor={`${id}-search`}>
+      <label className="block text-body-sm font-medium" htmlFor={`${id}-search`}>
         Search {label.toLowerCase()}s
       </label>
       <input
@@ -87,7 +87,7 @@ function CatalogSelect({
         onChange={(e) => setSearch(e.target.value)}
         placeholder={`Search ${label.toLowerCase()}s…`}
       />
-      <label className="block text-sm font-medium" htmlFor={id}>
+      <label className="block text-body-sm font-medium" htmlFor={id}>
         {label}
       </label>
       <PulseSelect
@@ -110,7 +110,7 @@ function CatalogSelect({
           </option>
         ))}
       </PulseSelect>
-      <p className="text-sm text-muted-foreground" role="status">
+      <p className="text-body-sm text-muted-foreground" role="status">
         {loading
           ? "Loading…"
           : !error && options.length === 0
@@ -120,7 +120,7 @@ function CatalogSelect({
               : ""}
       </p>
       {error && (
-        <div role="alert" className="text-sm text-destructive">
+        <div role="alert" className="text-body-sm text-destructive">
           {error}{" "}
           <button
             type="button"
@@ -197,7 +197,7 @@ export default function VehicleEditor({
         variant="secondary"
         size="lg"
         labelStyle="strong"
-        className={`[--btn-cancel-bg:white] [--btn-cancel-text:var(--on-hero-action)] [--btn-cancel-hover:var(--on-hero-hover)] focus-visible:outline-white ${vehicle ? "" : "sm:min-h-12 lg:min-h-14 lg:px-6 lg:text-base xl:min-h-16"} ${triggerClassName ?? ""}`}
+        className={`[--btn-cancel-bg:white] [--btn-cancel-text:var(--on-hero-action)] [--btn-cancel-hover:var(--on-hero-hover)] focus-visible:outline-white ${vehicle ? "" : "sm:min-h-12 lg:min-h-14 lg:px-6 lg:text-body-md xl:min-h-16"} ${triggerClassName ?? ""}`}
         icon={vehicle ? <PencilLine className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
         type="button"
         aria-haspopup="dialog"
@@ -220,9 +220,9 @@ export default function VehicleEditor({
           </PulseDialogHeader>
           <form className="mt-6 space-y-6" onSubmit={submit}>
             <fieldset className="grid min-w-0 gap-2 sm:grid-cols-2">
-              <legend className="mb-2 text-sm font-semibold">Entry method</legend>
+              <legend className="mb-2 text-label-md">Entry method</legend>
               {["catalog", "manual"].map((option) => (
-                <label key={option} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium has-checked:bg-accent has-checked:text-accent-foreground">
+                <label key={option} className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-body-sm font-medium has-checked:bg-accent has-checked:text-accent-foreground">
                   <input
                     type="radio"
                     className="shrink-0 accent-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -247,10 +247,10 @@ export default function VehicleEditor({
               ))}
             </fieldset>
             <fieldset className="min-w-0 space-y-4">
-              <legend className="mb-2 text-base font-semibold">Vehicle details</legend>
+              <legend className="mb-2 text-body-md font-semibold">Vehicle details</legend>
               <div className="space-y-2">
                 <label
-                  className="block text-sm font-medium"
+                  className="block text-body-sm font-medium"
                   htmlFor={`${uid}-kind`}
                 >
                   Vehicle type
@@ -312,7 +312,7 @@ export default function VehicleEditor({
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label
-                      className="block text-sm font-medium"
+                      className="block text-body-sm font-medium"
                       htmlFor={`${uid}-make`}
                     >
                       Make (optional)
@@ -327,7 +327,7 @@ export default function VehicleEditor({
                   </div>
                   <div className="space-y-2">
                     <label
-                      className="block text-sm font-medium"
+                      className="block text-body-sm font-medium"
                       htmlFor={`${uid}-model`}
                     >
                       Model (optional)
@@ -344,7 +344,7 @@ export default function VehicleEditor({
               )}
               <div className="space-y-2">
                 <label
-                  className="block text-sm font-medium"
+                  className="block text-body-sm font-medium"
                   htmlFor={`${uid}-name`}
                 >
                   Vehicle name
@@ -361,9 +361,9 @@ export default function VehicleEditor({
               </div>
             </fieldset>
             <fieldset className="min-w-0 space-y-3">
-              <legend className="mb-2 w-full border-t border-divider pt-4 text-base font-semibold">Fuel setup</legend>
+              <legend className="mb-2 w-full border-t border-divider pt-4 text-body-md font-semibold">Fuel setup</legend>
               <label
-                className="block text-sm font-medium"
+                className="block text-body-sm font-medium"
                 htmlFor={`${uid}-fuel`}
               >
                 Fuel type
@@ -385,7 +385,7 @@ export default function VehicleEditor({
                   </option>
                 ))}
               </PulseSelect>
-              <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg bg-secondary px-3 text-sm">
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg bg-secondary px-3 text-body-sm">
                 <input
                   type="checkbox"
                   className="size-4 accent-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -397,7 +397,7 @@ export default function VehicleEditor({
               {dual && (
                 <>
                   <label
-                    className="block text-sm font-medium"
+                    className="block text-body-sm font-medium"
                     htmlFor={`${uid}-second`}
                   >
                     Second fuel type
@@ -422,7 +422,7 @@ export default function VehicleEditor({
               )}
             </fieldset>
             {error && (
-              <p role="alert" className="rounded-lg bg-destructive-soft p-3 text-sm text-destructive">
+              <p role="alert" className="rounded-lg bg-destructive-soft p-3 text-body-sm text-destructive">
                 {error}
               </p>
             )}

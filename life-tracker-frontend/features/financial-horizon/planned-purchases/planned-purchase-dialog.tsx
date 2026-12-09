@@ -75,27 +75,27 @@ export default function PlannedPurchaseDialog({
         </PulseDialogHeader>
 
         {errorMsg && (
-          <div className="mt-4 rounded-xl bg-destructive/10 p-3 text-xs text-destructive">
+          <div className="mt-4 rounded-xl bg-destructive/10 p-3 text-caption text-destructive">
             {errorMsg}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">Item Name *</label>
+            <label className="text-label-sm font-semibold text-muted-foreground">Item Name *</label>
             <input
               type="text"
               required
               placeholder="e.g. Noise Cancelling Headphones"
               value={purchaseName}
               onChange={(e) => setPurchaseName(e.target.value)}
-              className="w-full px-3.5 py-2 text-sm text-foreground"
+              className="w-full px-3.5 py-2 text-body-sm text-foreground"
               autoFocus
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">Price ({currencySymbol(currency)}) *</label>
+            <label className="text-label-sm font-semibold text-muted-foreground">Price ({currencySymbol(currency)}) *</label>
             <input
               type="number"
               step="0.01"
@@ -104,18 +104,18 @@ export default function PlannedPurchaseDialog({
               placeholder="0.00"
               value={purchasePrice}
               onChange={(e) => setPurchasePrice(e.target.value)}
-              className="w-full px-3.5 py-2 text-sm text-foreground"
+              className="w-full px-3.5 py-2 text-body-sm text-foreground"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">Product URL (Optional)</label>
+            <label className="text-label-sm font-semibold text-muted-foreground">Product URL (Optional)</label>
             <input
               type="url"
               placeholder="https://..."
               value={purchaseURL}
               onChange={(e) => setPurchaseURL(e.target.value)}
-              className="w-full px-3.5 py-2 text-sm text-foreground"
+              className="w-full px-3.5 py-2 text-body-sm text-foreground"
             />
           </div>
 

@@ -201,7 +201,7 @@ private fun EfficiencyValue(
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
         PulseText(label, style = PulseTextStyle.Caption)
-        PulseText(value, style = PulseTheme.typography.displayMedium.copy(fontSize = 32.sp, lineHeight = 36.sp))
+        PulseText(value, style = PulseTextStyle.Heading2)
     }
 }
 

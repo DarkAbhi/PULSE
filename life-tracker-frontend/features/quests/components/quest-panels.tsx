@@ -8,7 +8,7 @@ import QuestSettingsButton from "@/features/quests/components/quest-settings";
 import type { Quest, QuestDay, QuestOverview } from "@/features/quests/types/quest-types";
 
 const panel = "flex min-w-0 flex-col gap-[18px] rounded-[28px] bg-(--quest-panel) p-4 shadow-(--quest-shadow) sm:p-6";
-const panelTitle = "text-[clamp(1.2rem,2vw,1.45rem)] leading-tight font-extrabold tracking-tight";
+const panelTitle = "text-headline-md";
 const number = new Intl.NumberFormat("en");
 const shortDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
 const fullDate = new Intl.DateTimeFormat("en", { dateStyle: "full", timeZone: "UTC" });
@@ -27,7 +27,7 @@ function PanelHeading({ id, icon: Icon, children, subtitle }: {
       </span>
       <div>
         <h2 id={id} className={panelTitle}>{children}</h2>
-        <p className="mt-0.5 text-sm text-(--quest-muted)">{subtitle}</p>
+        <p className="mt-0.5 text-body-sm text-(--quest-muted)">{subtitle}</p>
       </div>
     </div>
   );
@@ -38,8 +38,8 @@ export function StreakCard({ streak }: { streak: number }) {
     <section aria-labelledby="quest-streak" className="flex min-h-[210px] items-stretch justify-between gap-2 rounded-[28px] bg-linear-[135deg,#ffe9a0,#ffc83d_55%,#ff9b3d] p-4 text-[#3a2a00] shadow-[0_20px_40px_-22px_#ff9b3de6] sm:p-6 min-[701px]:max-[1050px]:col-span-2">
       <div className="flex flex-col justify-between gap-3.5">
         <div>
-          <h2 id="quest-streak" className="text-base font-bold">Current streak</h2>
-          <p className="mt-1 text-[clamp(2.6rem,5vw,4rem)] leading-none font-extrabold tracking-[-0.05em] tabular-nums">
+          <h2 id="quest-streak" className="text-body-md font-bold">Current streak</h2>
+          <p className="mt-1 text-headline-lg lg:text-display-lg tabular-nums">
             {number.format(streak)} {streak === 1 ? "day" : "days"}
           </p>
         </div>
@@ -107,8 +107,8 @@ export function QuestWeek({ overview }: { overview: QuestOverview }) {
           const isToday = day.date === today;
           return (
             <li key={day.date} aria-current={isToday ? "date" : undefined} className="flex min-w-0 flex-col items-center gap-2 text-center">
-              <span className="text-sm font-bold text-(--quest-muted)" aria-hidden="true">{weekday.format(date)}</span>
-              <span className={`relative grid aspect-square w-full max-w-15 place-items-center rounded-xl pb-1 text-base font-extrabold tabular-nums sm:rounded-[18px] ${isToday
+              <span className="text-label-md font-bold text-(--quest-muted)" aria-hidden="true">{weekday.format(date)}</span>
+              <span className={`relative grid aspect-square w-full max-w-15 place-items-center rounded-xl pb-1 text-body-md font-bold tabular-nums sm:rounded-[18px] ${isToday
                 ? "bg-(image:--quest-gradient) text-white shadow-[0_12px_22px_-12px_#5b2ce0e6]"
                 : day.date < today ? "bg-(--quest-chip) text-(--quest-muted)" : "bg-(--quest-chip)"}`}
                 title={`${dayLabel[day.status]}${day.total ? ` · ${day.completed}/${day.total}` : ""}`}>
@@ -131,7 +131,7 @@ export function TodayXP({ progress }: { progress: QuestOverview["progress"] }) {
   return (
     <section aria-labelledby="quest-xp" className={panel}>
       <div className="flex items-center gap-[18px]">
-        <div className="relative grid size-[92px] shrink-0 place-items-center text-center font-extrabold text-white drop-shadow-[0_12px_16px_#5b2ce073]">
+        <div className="relative grid size-[92px] shrink-0 place-items-center text-center font-bold text-white drop-shadow-[0_12px_16px_#5b2ce073]">
           <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full">
             <defs>
               <linearGradient id="quest-level-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -144,13 +144,13 @@ export function TodayXP({ progress }: { progress: QuestOverview["progress"] }) {
           </svg>
           <span className="relative leading-none">
             <span className="sr-only">Level </span>
-            <span aria-hidden="true" className="block text-xs font-bold">Lv</span>
-            <strong className="text-3xl tracking-tight tabular-nums">{level}</strong>
+            <span aria-hidden="true" className="block text-label-sm font-bold">Lv</span>
+            <strong className="text-headline-md tabular-nums">{level}</strong>
           </span>
         </div>
         <div className="min-w-0">
           <h2 id="quest-xp" className="font-semibold text-(--quest-muted)">Today’s XP</h2>
-          <p className="text-[clamp(2.2rem,4vw,3rem)] leading-none font-extrabold tracking-tight tabular-nums">
+          <p className="text-headline-lg tabular-nums">
             {number.format(today_xp)} <span className="inline-block text-[0.45em] font-bold tracking-normal text-(--quest-muted)">/ {number.format(today_xp_target)} XP</span>
           </p>
         </div>
@@ -164,7 +164,7 @@ export function TodayXP({ progress }: { progress: QuestOverview["progress"] }) {
           </div>
           {[20, 40, 60, 80, 100].map(checkpoint => (
             <span key={checkpoint} aria-hidden="true" style={{ left: `${checkpoint}%` }}
-              className="absolute top-0.5 grid -translate-x-1/2 justify-items-center gap-1 text-xs font-bold text-(--quest-muted) tabular-nums">
+              className="absolute top-0.5 grid -translate-x-1/2 justify-items-center gap-1 text-label-sm font-bold text-(--quest-muted) tabular-nums">
               <span className={`size-[22px] rounded-lg border-2 ${percent >= checkpoint
                 ? "border-transparent bg-(image:--quest-gradient)" : "border-(--quest-border) bg-(--quest-panel)"}`} />
               {number.format(Math.round(today_xp_target * checkpoint / 100))}
@@ -202,10 +202,10 @@ function QuestRow({ quest }: { quest: Quest }) {
         <Icon className={`size-5 ${quest.completed ? "stroke-3" : ""}`} aria-hidden="true" />
       </span>
       <div>
-        <h3 className="font-extrabold leading-tight tracking-tight">{title}</h3>
-        <p className="mt-0.5 text-sm text-(--quest-muted)">{description(quest)}</p>
+        <h3 className="font-bold leading-tight tracking-tight">{title}</h3>
+        <p className="mt-0.5 text-body-sm text-(--quest-muted)">{description(quest)}</p>
       </div>
-      <div className="col-start-2 row-start-2 flex items-center gap-3.5 text-sm font-extrabold whitespace-nowrap tabular-nums min-[701px]:col-start-3 min-[701px]:row-start-1 min-[701px]:text-base">
+      <div className="col-start-2 row-start-2 flex items-center gap-3.5 text-label-md font-bold whitespace-nowrap tabular-nums min-[701px]:col-start-3 min-[701px]:row-start-1 min-[701px]:text-body-md">
         <span className="inline-flex items-center gap-1.5"><Zap className="size-5 fill-current text-(--quest-gold)" aria-hidden="true" />{quest.xp} XP</span>
         <span className="inline-flex items-center gap-1.5"><Heart className="size-5 fill-current text-(--quest-pink)" aria-hidden="true" />{quest.hearts}<span className="sr-only"> hearts</span></span>
       </div>
@@ -226,7 +226,7 @@ export function DailyQuests({ overview }: { overview: QuestOverview }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <PanelHeading id="daily-quests" icon={Target} subtitle="Quests reset at midnight in your time zone.">Today’s quests</PanelHeading>
         {today_quests.length > 0 && (
-          <span className="rounded-full bg-(--quest-chip) px-3.5 py-1.5 text-sm font-bold tabular-nums">
+          <span className="rounded-full bg-(--quest-chip) px-3.5 py-1.5 text-label-md font-bold tabular-nums">
             {progress.today_complete} / {today_quests.length} completed
           </span>
         )}
@@ -239,14 +239,14 @@ export function DailyQuests({ overview }: { overview: QuestOverview }) {
         </ul>
       ) : (
         <div className="grid justify-items-start gap-3 rounded-[20px] bg-(--quest-inset) p-4">
-          <p className="text-sm text-(--quest-muted)">
+          <p className="text-body-sm text-(--quest-muted)">
             {configured ? "No quests scheduled today." : "Set your goals to start earning XP and hearts from the activity you track in Pulse."}
           </p>
           {!configured && <QuestSettingsButton {...overview} />}
         </div>
       )}
       {configured && settings.gym_workout && !has_workout_days && (
-        <p className="text-sm text-(--quest-muted)">
+        <p className="text-body-sm text-(--quest-muted)">
           <Link href="/fitness" className="font-semibold text-(--quest-blue) underline underline-offset-2">Add workout days</Link> to schedule the Gym workout quest.
         </p>
       )}
@@ -269,14 +269,14 @@ export function StreakMedals({ bestStreak }: { bestStreak: number }) {
           const earned = bestStreak >= milestone;
           const isNext = milestone === next;
           return (
-            <li key={milestone} className={`flex min-h-[108px] min-w-0 flex-col items-center justify-center gap-2 rounded-[20px] border px-1.5 py-3 text-center text-sm font-bold ${earned
+            <li key={milestone} className={`flex min-h-[108px] min-w-0 flex-col items-center justify-center gap-2 rounded-[20px] border px-1.5 py-3 text-center text-label-md font-bold ${earned
               ? "border-transparent bg-linear-[160deg,#ffe9a0,#ffc83d] text-[#3a2a00]"
               : `bg-(--quest-inset) ${isNext ? "border-(--quest-accent)" : "border-transparent"}`}`}>
               <span className={`grid size-10 place-items-center rounded-full ${earned ? "bg-white/60 text-[#9a5a00]" : "bg-(--quest-chip) text-(--quest-muted)"}`}>
                 <Award className="size-5" aria-hidden="true" />
               </span>
               <span>{milestone} days<span className="sr-only"> {earned ? "milestone earned" : "milestone locked"}</span></span>
-              {isNext && <span className="-mt-1 text-xs font-semibold text-(--quest-blue)">Next</span>}
+              {isNext && <span className="-mt-1 text-label-sm font-semibold text-(--quest-blue)">Next</span>}
             </li>
           );
         })}
@@ -299,10 +299,10 @@ export function QuestProgress({ overview }: { overview: QuestOverview }) {
       <dl className="grid flex-1 grid-cols-2 gap-2.5 min-[701px]:grid-cols-4">
         {stats.map(({ label, value, icon: Icon, color }) => (
           <div key={label} className="flex min-h-[124px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] bg-(--quest-inset) px-1.5 py-3.5 text-center">
-            <dt className="order-last text-sm leading-tight font-semibold text-(--quest-muted)">{label}</dt>
+            <dt className="order-last text-label-md leading-tight text-(--quest-muted)">{label}</dt>
             <dd className="flex min-w-0 flex-col items-center gap-1.5">
               <Icon className={`size-5 ${color}`} aria-hidden="true" />
-              <span className="max-w-full break-words text-lg leading-tight font-extrabold tracking-tight tabular-nums sm:text-2xl">{value}</span>
+              <span className="max-w-full break-words text-title-md font-bold tabular-nums sm:text-headline-sm">{value}</span>
             </dd>
           </div>
         ))}

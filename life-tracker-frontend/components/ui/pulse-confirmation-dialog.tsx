@@ -35,10 +35,10 @@ export default function PulseConfirmationDialog({
   return (
     <PulseDialog labelledBy={titleId} onDismiss={isLoading ? undefined : onClose}>
       <PulseDialogHeader id={titleId}>{title}</PulseDialogHeader>
-      <div className="mt-4 text-sm leading-6 text-muted-foreground">{description}</div>
+      <div className="mt-4 text-body-sm leading-6 text-muted-foreground">{description}</div>
 
       {error && (
-        <p className="mt-3 text-sm text-destructive" role="alert">
+        <p className="mt-3 text-body-sm text-destructive" role="alert">
           {error}
         </p>
       )}

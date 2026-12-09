@@ -107,7 +107,7 @@ export default function NotificationDropdown({
           {unreadCount > 0 && (
             <span
               aria-hidden="true"
-              className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"
+              className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-caption font-bold text-primary-foreground"
             >
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
@@ -130,7 +130,7 @@ export default function NotificationDropdown({
             <div>
               <p className="font-semibold text-foreground">Notifications</p>
               {unreadCount > 0 && (
-                <p className="mt-0.5 text-xs text-muted-foreground">
+                <p className="mt-0.5 text-caption text-muted-foreground">
                   {unreadCount} unread
                 </p>
               )}
@@ -147,7 +147,7 @@ export default function NotificationDropdown({
           {/* Body */}
           <div className="max-h-[380px] overflow-y-auto overscroll-contain px-3 py-2">
             {error && (
-              <p className="mb-3 rounded-xl bg-destructive/10 px-4 py-3 text-xs text-destructive" role="alert">
+              <p className="mb-3 rounded-xl bg-destructive/10 px-4 py-3 text-caption text-destructive" role="alert">
                 {error}
               </p>
             )}
@@ -155,7 +155,7 @@ export default function NotificationDropdown({
             {notifications.length === 0 ? (
               <div className="py-8 text-center">
                 <p className="font-semibold text-foreground">You&apos;re all caught up.</p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-body-sm text-muted-foreground">
                   No new notifications right now.
                 </p>
               </div>
@@ -170,18 +170,18 @@ export default function NotificationDropdown({
                       <div className="flex items-start justify-between gap-3">
                         <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-action" />
                         <div className="min-w-0 flex-1">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-action">
+                          <p className="text-label-caps uppercase text-action">
                             {n.source}
                           </p>
-                          <p className="mt-0.5 text-sm font-semibold text-foreground leading-snug">
+                          <p className="mt-0.5 text-label-md text-foreground leading-snug">
                             {n.title}
                           </p>
                           {n.body && (
-                            <p className="mt-1 text-xs leading-5 text-muted-foreground line-clamp-2">
+                            <p className="mt-1 text-caption leading-5 text-muted-foreground line-clamp-2">
                               {n.body}
                             </p>
                           )}
-                          <p className="mt-2 text-[10px] text-muted-foreground/70">
+                          <p className="mt-2 text-caption text-muted-foreground/70">
                             <LocalDate
                               dateString={n.created_at}
                               options={{
@@ -215,7 +215,7 @@ export default function NotificationDropdown({
             <Link
               href="/notifications"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary/10 px-4 py-2.5 text-sm font-semibold text-action transition hover:bg-primary/20"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary/10 px-4 py-2.5 text-label-md text-action transition hover:bg-primary/20"
             >
               View all notifications
               <ArrowRight className="h-4 w-4" />

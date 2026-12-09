@@ -25,7 +25,7 @@ async function ProfileDebugLink() {
   return (
     <Link
       href="/profile/debug-settings"
-      className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-semibold text-(--on-hero-action) transition-colors hover:bg-(--on-hero-hover) motion-reduce:transition-none min-[562px]:ms-auto"
+      className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 py-3 text-label-md text-(--on-hero-action) transition-colors hover:bg-(--on-hero-hover) motion-reduce:transition-none min-[562px]:ms-auto"
     >
       <Wrench className="size-5" aria-hidden="true" />
       Debug settings
@@ -50,7 +50,7 @@ export async function ProfileScreen() {
             <UserRound className="size-[52%] stroke-[1.6]" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-[clamp(2.2rem,5vw,3.6rem)] leading-none font-extrabold tracking-[-0.045em] wrap-anywhere">{name || username}</h1>
+            <h1 className="text-headline-lg lg:text-display-lg wrap-anywhere">{name || username}</h1>
             <span className="mt-2.5 inline-block rounded-full border-[1.5px] border-white/40 bg-white/20 px-3.5 py-[5px] font-bold wrap-anywhere">@{username}</span>
           </div>
           <Suspense fallback={null}>

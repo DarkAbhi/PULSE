@@ -45,7 +45,7 @@ function PreviewSection({ title, children }: { title: string; children: ReactNod
 
   return (
     <PulseCard as="section" aria-labelledby={headingId} padding="md" className="grid content-start gap-4">
-      <h3 id={headingId} className="text-lg font-bold">{title}</h3>
+      <h3 id={headingId} className="text-title-md font-bold">{title}</h3>
       {children}
     </PulseCard>
   );
@@ -92,7 +92,7 @@ function ButtonsPreview() {
                   <Icon className="size-4" aria-hidden="true" />
                 </PulseIconButton>
               </div>
-              <span className="text-xs text-muted-foreground">{iconButtonLabels[variant]}</span>
+              <span className="text-caption text-muted-foreground">{iconButtonLabels[variant]}</span>
             </div>
           );
         })}
@@ -109,18 +109,18 @@ function InputsPreview() {
   return (
     <PreviewSection title="Inputs">
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Dropdown</h4>
+        <h4 className="text-label-md">Dropdown</h4>
         <label htmlFor={selectId} className="font-medium">Workout type</label>
         <PulseSelect id={selectId} defaultValue="strength" className="min-h-12 w-full rounded-lg border border-divider bg-background px-3 py-2">
           {workoutOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
         </PulseSelect>
       </div>
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Time input</h4>
+        <h4 className="text-label-md">Time input</h4>
         <PulseTimeInput label="Workout reminder" value={time} onChange={setTime} />
       </div>
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Switch</h4>
+        <h4 className="text-label-md">Switch</h4>
         <PulseSwitch checked={tracking} onChange={setTracking}>Track workouts</PulseSwitch>
       </div>
     </PreviewSection>
@@ -135,17 +135,17 @@ function SelectionPreview() {
   return (
     <PreviewSection title="Selection">
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Radio buttons</h4>
+        <h4 className="text-label-md">Radio buttons</h4>
         <PulseChoiceGroup label="Primary workout" options={workoutOptions} value={primary} onChange={setPrimary} columns />
       </div>
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Checkboxes</h4>
+        <h4 className="text-label-md">Checkboxes</h4>
         <PulseChoiceGroup label="Focus areas" options={workoutOptions} multiple value={focus} onChange={setFocus} columns />
       </div>
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Selectable chip</h4>
+        <h4 className="text-label-md">Selectable chip</h4>
         <PulseChoiceControl type="checkbox" name="sample-favorite" value="workout" checked={favorite} onCheckedChange={setFavorite} className="inline-flex justify-self-start">
-          <span className="rounded-full border border-divider px-4 py-2 text-sm font-semibold peer-checked:border-action peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-ring">Favorite workout</span>
+          <span className="rounded-full border border-divider px-4 py-2 text-label-md peer-checked:border-action peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-ring">Favorite workout</span>
         </PulseChoiceControl>
       </div>
     </PreviewSection>
@@ -171,13 +171,13 @@ function TabsPreview() {
   return (
     <PreviewSection title="Tabs">
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Primary</h4>
+        <h4 className="text-label-md">Primary</h4>
         <div className="rounded-xl bg-background p-3">
           <PulseTabs label="Sample sections" items={sectionTabs} value={section} onChange={setSection} className="sm:grid-cols-3" />
         </div>
       </div>
       <div className="grid gap-2">
-        <h4 className="text-sm font-semibold">Segmented</h4>
+        <h4 className="text-label-md">Segmented</h4>
         <PulseTabs variant="segmented" label="Sample transaction type" items={typeTabs} value={type} onChange={setType} className="justify-self-start" />
       </div>
     </PreviewSection>
@@ -196,7 +196,7 @@ function DialogsPreview() {
         <PulseButton type="button" onClick={() => setDialog("settings")}>Open dialog</PulseButton>
         <PulseButton type="button" variant="destructive" onClick={() => setDialog("confirmation")}>Open confirmation</PulseButton>
       </div>
-      <p role="status" className="text-sm text-muted-foreground">{action}</p>
+      <p role="status" className="text-body-sm text-muted-foreground">{action}</p>
       {dialog === "settings" && (
         <PulseDialog labelledBy={titleId} onDismiss={close}>
           <PulseDialogHeader id={titleId} description="Preview a dialog with a title and footer actions." icon={<Settings2 className="size-5" />}>Workout settings</PulseDialogHeader>
@@ -228,7 +228,7 @@ function AppBarPreview() {
         { label: "Unread notifications", hasUnread: true },
       ].map(({ label, hasUnread }) => (
         <div key={label} className="grid gap-2">
-          <h4 className="text-sm font-semibold">{label}</h4>
+          <h4 className="text-label-md">{label}</h4>
           <div className="rounded-xl bg-background p-3">
             <PulseAppBar
               back={{ onClick: previewAction }}
@@ -254,7 +254,7 @@ function AppBarPreview() {
 export default function ComponentLibrary() {
   return (
     <section aria-labelledby="component-library" className="grid gap-5">
-      <h2 id="component-library" className="text-xl font-bold">Component library</h2>
+      <h2 id="component-library" className="text-title-lg font-bold">Component library</h2>
       <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
         <ButtonsPreview />
         <InputsPreview />
@@ -265,14 +265,14 @@ export default function ComponentLibrary() {
             <div className="grid gap-3 rounded-xl bg-background p-3">
               <PulseCard as="article" padding="sm">
                 <h4 className="font-semibold">Today’s workout</h4>
-                <p className="text-sm text-muted-foreground">Surface · raised</p>
+                <p className="text-body-sm text-muted-foreground">Surface · raised</p>
                 <PulseCard size="compact" elevation="flat" padding="sm" className="mt-3 [--card-fill:var(--chip)]">
-                  <p className="text-sm text-muted-foreground">Compact · flat, nested</p>
+                  <p className="text-body-sm text-muted-foreground">Compact · flat, nested</p>
                 </PulseCard>
               </PulseCard>
               <PulseCard as="article" variant="tile" padding="sm" className="[--tile-start:var(--brand-indigo)] [--tile-end:var(--brand-purple)]">
                 <h4 className="font-semibold">Last workout</h4>
-                <p className="text-sm opacity-85">Tile · raised</p>
+                <p className="text-body-sm opacity-85">Tile · raised</p>
               </PulseCard>
             </div>
           </PreviewSection>

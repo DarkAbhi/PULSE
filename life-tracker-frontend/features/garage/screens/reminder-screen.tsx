@@ -18,8 +18,8 @@ export async function ReminderScreen({ vehicleId: id, kind }: { vehicleId: strin
           <Icon className="size-6 sm:size-8" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <p className="break-words text-sm font-medium text-muted-foreground">{vehicle.vehicle_name}</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-4xl">{title} reminder</h1>
+          <p className="break-words text-body-sm font-medium text-muted-foreground">{vehicle.vehicle_name}</p>
+          <h1 className="mt-1 text-headline-sm sm:text-headline-lg">{title} reminder</h1>
         </div>
       </header>
       <MaintenanceScheduleForm key={`${id}:${JSON.stringify(setting)}`} initial={setting} vehicleId={id} />

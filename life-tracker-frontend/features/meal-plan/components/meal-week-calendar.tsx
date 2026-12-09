@@ -40,7 +40,7 @@ export default function MealWeekCalendar({
         <h2 aria-live="polite" className={styles.weekRange}>
           {weekRange}
           {currentMonday.getUTCFullYear() === weekEnd.getUTCFullYear() && (
-            <span className={`${styles.muted} mt-1.5 block text-sm font-semibold tracking-normal`}>{weekEnd.getUTCFullYear()}</span>
+            <span className={`${styles.muted} mt-1.5 block text-label-md`}>{weekEnd.getUTCFullYear()}</span>
           )}
         </h2>
         <div className="flex items-center gap-2">

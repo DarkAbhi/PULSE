@@ -158,24 +158,24 @@ export default function SubscriptionsTab({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <SubscriptionMetric title="Monthly Subscription Burn" icon="flame">
           <MetricAmount value={formatMoney(totalMonthlyBurn, currency)} unit="/ month" />
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-caption text-muted-foreground">
             Normalized cost across all active subscriptions
           </p>
         </SubscriptionMetric>
 
         <SubscriptionMetric title="Annual Outlay" icon="trend">
           <MetricAmount value={formatMoney(totalYearlyOutlay, currency)} unit="/ year" />
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-caption text-muted-foreground">
             Total projected yearly commitment
           </p>
         </SubscriptionMetric>
 
         <SubscriptionMetric title="Active Subscriptions" icon="card" tone="success">
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-foreground">{activeSubs.length}</span>
-            <span className="text-xs text-muted-foreground">active ({subscriptions.length} total)</span>
+            <span className="text-headline-sm text-foreground">{activeSubs.length}</span>
+            <span className="text-caption text-muted-foreground">active ({subscriptions.length} total)</span>
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-caption text-muted-foreground">
             {subscriptions.length - activeSubs.length} paused or cancelled
           </p>
         </SubscriptionMetric>
@@ -187,11 +187,11 @@ export default function SubscriptionsTab({
                 <span className="truncate font-bold text-foreground max-w-[140px]">
                   {nearestRenewal.name}
                 </span>
-                <span className="text-xs font-bold text-foreground">
+                <span className="text-label-sm font-bold text-foreground">
                   {formatMoney(nearestRenewal.amount, currency)}
                 </span>
               </div>
-              <p className="mt-1 text-xs font-medium text-warning">
+              <p className="mt-1 text-label-sm text-warning">
                 Renews on{" "}
                 {formatInstant(nearestRenewal.next_renewal_date, timeZone, { month: "short", day: "numeric" })}{" "}
                 ({getDaysUntilRenewal(nearestRenewal.next_renewal_date)}d left)
@@ -199,7 +199,7 @@ export default function SubscriptionsTab({
             </div>
           ) : (
             <div>
-              <span className="text-sm font-semibold text-muted-foreground">
+              <span className="text-label-md text-muted-foreground">
                 No active renewals
               </span>
             </div>
@@ -254,10 +254,10 @@ export default function SubscriptionsTab({
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-muted-foreground mb-3">
             <Icon name="card" className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-bold text-foreground">
+          <h3 className="text-body-md font-bold text-foreground">
             No Subscriptions Found
           </h3>
-          <p className="mt-1 text-xs text-muted-foreground max-w-sm">
+          <p className="mt-1 text-caption text-muted-foreground max-w-sm">
             {searchQuery || cycleFilter !== "all" || statusFilter !== "all"
               ? "No subscriptions match your current filter criteria."
               : "Keep track of your recurring monthly, yearly, and software subscriptions in one place."}
@@ -287,7 +287,7 @@ export default function SubscriptionsTab({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-bold text-foreground text-base tracking-tight">
+                        <h4 className="font-bold text-foreground text-body-md">
                           {sub.name}
                         </h4>
                       </div>
@@ -304,10 +304,10 @@ export default function SubscriptionsTab({
 
                     {/* Price Tag */}
                     <div className="text-right shrink-0">
-                      <span className="text-lg font-black text-foreground">
+                      <span className="text-title-md font-bold text-foreground">
                         {formatMoney(sub.amount, currency)}
                       </span>
-                      <span className="text-xs text-muted-foreground font-medium block">
+                      <span className="text-label-sm text-muted-foreground block">
                         / {sub.billing_cycle === "yearly" ? "year" : "month"}
                       </span>
                     </div>
@@ -321,7 +321,7 @@ export default function SubscriptionsTab({
                   )}
 
                   {/* Details: Start Date & Renewal */}
-                  <div className="mt-4 space-y-2 border-t border-divider pt-3 text-xs">
+                  <div className="mt-4 space-y-2 border-t border-divider pt-3 text-caption">
                     {/* Cycle Specific Detail (Billing Day for Monthly, Renewal Date for Yearly) */}
                     <div className="flex items-center justify-between text-muted-foreground">
                       <span className="flex items-center gap-1.5">
@@ -373,7 +373,7 @@ export default function SubscriptionsTab({
 
                     {/* Notes if any */}
                     {sub.notes && (
-                      <p className="text-xs text-muted-foreground italic truncate pt-1">
+                      <p className="text-caption text-muted-foreground italic truncate pt-1">
                         "{sub.notes}"
                       </p>
                     )}
@@ -449,7 +449,7 @@ function SubscriptionMetric({
   return (
     <PulseCard padding="md" className="relative overflow-hidden">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase">{title}</span>
+        <span className="text-label-caps text-muted-foreground uppercase">{title}</span>
         <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${metricIconTones[tone]}`}>
           <Icon name={icon} aria-hidden="true" className="size-5" />
         </span>
@@ -462,8 +462,8 @@ function SubscriptionMetric({
 function MetricAmount({ value, unit }: { value: string; unit: string }) {
   return (
     <div>
-      <span className="text-2xl font-black text-foreground">{value}</span>
-      <span className="ms-1 text-xs text-muted-foreground">{unit}</span>
+      <span className="text-headline-sm text-foreground">{value}</span>
+      <span className="ms-1 text-caption text-muted-foreground">{unit}</span>
     </div>
   );
 }

@@ -10,7 +10,9 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 /*
- * Bricolage Grotesque everywhere, as on the web (DESIGN.md "Typography").
+ * Bricolage Grotesque everywhere, as on the web. This scale is shared with the web: each style
+ * matches a role in life-tracker-frontend/DESIGN.md "Typography" and a text-* utility in
+ * app/globals.css. Change both platforms together.
  * The bundled file is the variable font (opsz, wdth, wght). Browsers pick the optical
  * size from the font size automatically; Android does not, so text and display
  * families pin a representative optical size.
@@ -38,6 +40,7 @@ private val displayTracking = (-0.035).em
 
 @Immutable
 class PulseTypeScale {
+    // display-xl / display-lg / display-md
     val displayXL =
         TextStyle(
             fontFamily = displayFont,
@@ -92,7 +95,7 @@ class PulseTypeScale {
             letterSpacing = headingTracking,
         )
 
-    // title-lg is title2; title1 and title3 sit either side of it.
+    // title-xl / title-lg / title-md
     val title1 =
         TextStyle(fontFamily = interfaceFont, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
     val title2 =
@@ -100,7 +103,7 @@ class PulseTypeScale {
     val title3 =
         TextStyle(fontFamily = interfaceFont, fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
 
-    // body-md / body-sm / caption-sized body
+    // body-md / body-sm / body-xs
     val body1 =
         TextStyle(fontFamily = interfaceFont, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal, letterSpacing = 0.sp)
     val body2 =
@@ -108,7 +111,7 @@ class PulseTypeScale {
     val body3 =
         TextStyle(fontFamily = interfaceFont, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal, letterSpacing = 0.sp)
 
-    // label-md / label-sm
+    // label-md / label-sm / caption
     val label1 =
         TextStyle(fontFamily = interfaceFont, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
     val label2 =
@@ -126,7 +129,7 @@ class PulseTypeScale {
             letterSpacing = 0.04.em,
         )
 
-    // The web has no serif; editorial headlines use the display face.
+    // editorial: the web has no serif, so editorial headlines use the display face.
     val editorial =
         TextStyle(
             fontFamily = displayFont,

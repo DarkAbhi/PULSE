@@ -31,8 +31,8 @@ export default function WorkoutSchedule({ schedule, today }: { schedule: Workout
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <span aria-hidden="true" className={styles.scheduleIcon}><CalendarDays size={22} /></span>
         <div className="min-w-48 flex-1">
-          <h2 id="workout-schedule-heading" className="text-xl leading-tight font-extrabold tracking-tight sm:text-2xl">Workout schedule</h2>
-          <p className={`${styles.muted} mt-0.5 text-control`}>Plan your workouts and rest days for a repeating week.</p>
+          <h2 id="workout-schedule-heading" className="text-title-lg font-bold sm:text-headline-sm">Workout schedule</h2>
+          <p className={`${styles.muted} mt-0.5 text-body-sm`}>Plan your workouts and rest days for a repeating week.</p>
         </div>
         {schedule.length > 0 && (
           <p className={`${styles.timeChip} tabular-nums max-sm:ml-15`}>
@@ -56,16 +56,16 @@ export default function WorkoutSchedule({ schedule, today }: { schedule: Workout
                 aria-current={isToday ? "date" : undefined} data-kind={kind} onClick={() => setEditing(weekday)}
                 className={`${styles.scheduleDay} min-h-36`}>
                 <span className="flex w-full items-center justify-between gap-2">
-                  <span className={`${styles.muted} text-sm font-bold`}>{day.slice(0, 3)}</span>
+                  <span className={`${styles.muted} text-label-md font-bold`}>{day.slice(0, 3)}</span>
                   {isToday ? <span className={styles.scheduleToday}>Today</span> : (
                     <Pencil size={14} aria-hidden="true" className={`${styles.muted} opacity-0 transition-opacity group-focus-visible:opacity-100`} />
                   )}
                 </span>
                 <span aria-hidden="true" className={styles.scheduleType}><Icon size={20} /></span>
                 <span className="mt-auto block min-w-0">
-                  <span className={`block leading-tight font-extrabold tracking-tight wrap-anywhere ${kind === "none" ? styles.muted : ""}`}>{title}</span>
+                  <span className={`block leading-tight font-bold tracking-tight wrap-anywhere ${kind === "none" ? styles.muted : ""}`}>{title}</span>
                   {focus && <span className="sr-only"> · </span>}
-                  {focus && <span className={`${styles.muted} mt-0.5 block text-sm font-semibold wrap-anywhere`}>{focus}</span>}
+                  {focus && <span className={`${styles.muted} mt-0.5 block text-label-md wrap-anywhere`}>{focus}</span>}
                 </span>
               </button>
             </li>

@@ -52,7 +52,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import dev.abhishekan.pulse.core.domain.model.FitnessDates
 import dev.abhishekan.pulse.core.domain.model.WorkoutSummary
 import dev.abhishekan.pulse.core.ui.PulseTheme
@@ -138,16 +137,9 @@ internal fun FitnessCalendar(
                     },
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    val titleSize = if (compact) 24.sp else 30.sp
                     PulseText(
                         monthLabel,
-                        style =
-                            PulseTheme.typography.title1.copy(
-                                fontSize = titleSize,
-                                lineHeight = titleSize,
-                                fontWeight = FontWeight.ExtraBold,
-                                letterSpacing = (-.6).sp,
-                            ),
+                        style = if (compact) PulseTextStyle.Heading3 else PulseTextStyle.Heading2,
                     )
                     PulseText(yearLabel, style = PulseTextStyle.Label2, color = colors.muted)
                 }

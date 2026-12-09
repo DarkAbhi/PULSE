@@ -44,7 +44,7 @@ const sizes: Record<PulseButtonSize, string> = {
 export default function PulseButton(
   { children, className = "", icon, iconPosition = "start", size = "md", labelStyle = "default", variant = "primary", ...props }: PulseButtonProps,
 ) {
-  const labelSize = labelStyle === "strong" ? "text-control" : size === "sm" ? "text-xs" : "text-sm";
+  const labelSize = labelStyle === "strong" ? "text-label-md" : size === "sm" ? "text-caption" : "text-body-sm";
   const weight = labelStyle === "strong" ? "font-bold" : "font-semibold";
 
   return (

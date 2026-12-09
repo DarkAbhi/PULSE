@@ -34,7 +34,7 @@ export default function NamePromptDialog({
         </PulseDialogHeader>
         <form className="mt-6 space-y-4" onSubmit={handleSave}>
           <label
-            className="block text-sm font-medium text-muted-foreground"
+            className="block text-body-sm font-medium text-muted-foreground"
             htmlFor="display-name"
           >
             Your name
@@ -49,7 +49,7 @@ export default function NamePromptDialog({
             value={displayName}
           />
           {error && (
-            <p className="text-sm text-destructive" role="alert">
+            <p className="text-body-sm text-destructive" role="alert">
               {error}
             </p>
           )}

@@ -57,7 +57,7 @@ internal fun ProjectionCard(data: HorizonOverview) {
                     PulseText(
                         stringResource(R.string.pulse_horizon_future_projections),
                         Modifier.semantics { heading() },
-                        style = typography.title1.copy(fontWeight = FontWeight.Bold, letterSpacing = typography.heading3.letterSpacing),
+                        style = typography.title1.copy(fontWeight = FontWeight.Bold),
                     )
                     PulseText(
                         stringResource(R.string.pulse_horizon_projected_savings),

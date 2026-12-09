@@ -32,9 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import dev.abhishekan.pulse.core.domain.model.WorkoutInfo
 import dev.abhishekan.pulse.core.ui.PulseSpacing
 import dev.abhishekan.pulse.core.ui.PulseTheme
@@ -116,17 +114,7 @@ internal fun WorkoutHero(
                 horizontalArrangement = Arrangement.spacedBy(PulseSpacing.medium),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val daySize = if (wide) 104.sp else 64.sp
-                PulseText(
-                    day,
-                    style =
-                        PulseTheme.typography.displayXL.copy(
-                            fontSize = daySize,
-                            lineHeight = daySize,
-                            fontWeight = FontWeight.ExtraBold,
-                        ),
-                    color = Color.White,
-                )
+                PulseText(day, style = PulseTextStyle.DisplayXL, color = Color.White)
                 Column {
                     PulseText(weekday, style = PulseTextStyle.Heading2, color = Color.White)
                     PulseText(monthYear, style = PulseTextStyle.Title3, color = Color.White.copy(alpha = 0.90f))

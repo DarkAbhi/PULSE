@@ -162,14 +162,14 @@ export default function TransactionDialog({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {errorMsg && (
-            <div className="rounded-xl bg-destructive/10 p-3 text-xs font-semibold text-destructive">
+            <div className="rounded-xl bg-destructive/10 p-3 text-label-sm font-semibold text-destructive">
               {errorMsg}
             </div>
           )}
 
           {/* Transaction Type Segment */}
           <div className="space-y-1">
-            <p aria-hidden="true" className="text-xs font-semibold text-muted-foreground">Transaction Type</p>
+            <p aria-hidden="true" className="text-label-sm font-semibold text-muted-foreground">Transaction Type</p>
             <PulseTabs
               variant="segmented"
               label="Transaction type"
@@ -181,19 +181,19 @@ export default function TransactionDialog({
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">Transaction Title / Description</label>
+            <label className="text-label-sm font-semibold text-muted-foreground">Transaction Title / Description</label>
             <input
               type="text"
               required
               placeholder="e.g. Netflix Monthly Payment, Spotify"
               value={txName}
               onChange={(e) => setTxName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm text-foreground"
+              className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
             />
           </div>
 
           {editingTransaction?.original_narration && (
-            <details className="min-w-0 text-sm text-muted-foreground">
+            <details className="min-w-0 text-body-sm text-muted-foreground">
               <summary className="w-fit cursor-pointer rounded py-2 focus-visible:outline-2 focus-visible:outline-ring">Original statement narration</summary>
               <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{editingTransaction.original_narration}</p>
             </details>
@@ -201,7 +201,7 @@ export default function TransactionDialog({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-muted-foreground">Amount ({currencySymbol(currency)})</label>
+              <label className="text-label-sm font-semibold text-muted-foreground">Amount ({currencySymbol(currency)})</label>
               <input
                 type="number"
                 step="0.01"
@@ -210,30 +210,30 @@ export default function TransactionDialog({
                 placeholder="0.00"
                 value={txAmount}
                 onChange={(e) => setTxAmount(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-muted-foreground">Date & Time</label>
+              <label className="text-label-sm font-semibold text-muted-foreground">Date & Time</label>
               <input
                 type="datetime-local"
                 required
                 value={txDate}
                 onChange={(e) => setTxDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm text-foreground"
+                className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-muted-foreground">Category</label>
+              <label className="text-label-sm font-semibold text-muted-foreground">Category</label>
               <PulseSelect
                 aria-label="Category"
                 value={txCategoryId ?? ""}
                 onChange={(e) => setTxCategoryId(e.target.value ? parseInt(e.target.value, 10) : null)}
-                className="w-full px-3 py-2.5 text-sm text-foreground"
+                className="w-full px-3 py-2.5 text-body-sm text-foreground"
               >
                 <option value="">Uncategorized</option>
                 <CategoryOptions categories={categories} />
@@ -241,11 +241,11 @@ export default function TransactionDialog({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-muted-foreground">Link to Budget</label>
+              <label className="text-label-sm font-semibold text-muted-foreground">Link to Budget</label>
               <PulseSelect
                 value={txBudgetId ?? ""}
                 onChange={(e) => setTxBudgetId(e.target.value ? parseInt(e.target.value, 10) : null)}
-                className="w-full px-3 py-2.5 text-sm text-foreground"
+                className="w-full px-3 py-2.5 text-body-sm text-foreground"
               >
                 <option value="">-- Unlinked --</option>
                 {budgets.map((b) => (
@@ -257,11 +257,11 @@ export default function TransactionDialog({
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-muted-foreground">Link to Subscription</label>
+              <label className="text-label-sm font-semibold text-muted-foreground">Link to Subscription</label>
               <PulseSelect
                 value={txSubscriptionId ?? ""}
                 onChange={(e) => setTxSubscriptionId(e.target.value ? parseInt(e.target.value, 10) : null)}
-                className="w-full px-3 py-2.5 text-sm text-foreground"
+                className="w-full px-3 py-2.5 text-body-sm text-foreground"
               >
                 <option value="">-- Unlinked --</option>
                 {subscriptions.map((s) => (
@@ -274,19 +274,19 @@ export default function TransactionDialog({
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">Notes / Remarks (Optional)</label>
+            <label className="text-label-sm font-semibold text-muted-foreground">Notes / Remarks (Optional)</label>
             <input
               type="text"
               placeholder="e.g. Paid via UPI, invoice #1234"
               value={txNotes}
               onChange={(e) => setTxNotes(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm text-foreground"
+              className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
             />
           </div>
 
 
           {accountEditable && accounts.some(account => !account.archived_at || account.id === accountId) && (
-            <label className="block text-sm font-medium">
+            <label className="block text-body-sm font-medium">
               Financial account (optional)
               <PulseSelect
                 value={accountId ?? ""}

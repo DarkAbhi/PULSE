@@ -42,7 +42,7 @@ export default function MealPlanGate({ initialState, notifications, ...plannerPr
       <div className={`${frame.content} flex w-full flex-1 flex-col`}>
         {appBar}
         <div className="m-auto max-w-md py-6 text-center">
-          <h1 className="text-2xl font-semibold">Let's load your meal preferences.</h1>
+          <h1 className="text-headline-sm font-semibold">Let's load your meal preferences.</h1>
           <p role="alert" className="my-4 text-muted-foreground">{error || "We couldn't check your meal setup. Please try again."}</p>
           <PulseButton disabled={loading} onClick={async () => { setLoading(true); const result = await getMealOnboardingAction(); if (result.ok) setState(result.state); else setError(result.error); setLoading(false); }}>{loading ? "Loading…" : "Try again"}</PulseButton>
         </div>
@@ -55,7 +55,7 @@ export default function MealPlanGate({ initialState, notifications, ...plannerPr
     onDeleted={id => setMealTimes(current => current.filter(time => time.id !== id))}
   />;
   return <>
-    {notice && <div role="status" className="flex items-center justify-center gap-3 bg-success-soft px-4 py-2 text-sm text-success">{notice}<PulseButton size="sm" variant="ghost" aria-label="Dismiss message" onClick={() => setNotice("")}>Dismiss</PulseButton></div>}
+    {notice && <div role="status" className="flex items-center justify-center gap-3 bg-success-soft px-4 py-2 text-body-sm text-success">{notice}<PulseButton size="sm" variant="ghost" aria-label="Dismiss message" onClick={() => setNotice("")}>Dismiss</PulseButton></div>}
     <MealPlanClient appBar={appBar} {...plannerProps} initialMealTimes={mealTimes} preferences={state.preferences} onEditPreferences={() => { setNotice(""); setEditing(true); }} />
   </>;
 }

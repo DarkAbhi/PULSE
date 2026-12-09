@@ -21,7 +21,7 @@ export async function FitnessScreen() {
       <div className={frame.content}>
         <TopAppBar backHref="/dashboard" backLabel="Back to Dashboard" />
         <div className="mt-3">
-          <h1 className={overview ? "sr-only" : "mb-4 text-3xl font-bold tracking-tight sm:text-4xl"}>Fitness</h1>
+          <h1 className={overview ? "sr-only" : "mb-4 text-headline-md sm:text-headline-lg"}>Fitness</h1>
           {overview ? (
             <FitnessCalendar
               today={overview.today}
@@ -36,15 +36,15 @@ export async function FitnessScreen() {
             >
               {schedule ? <WorkoutSchedule schedule={schedule} today={overview.today} /> : (
                 <section aria-labelledby="schedule-error-heading">
-                  <h2 id="schedule-error-heading" className="mb-3 text-2xl font-extrabold tracking-tight">Workout schedule</h2>
-                  <p className="text-sm text-destructive" role="alert">We couldn't load your workout schedule. Please try again.</p>
+                  <h2 id="schedule-error-heading" className="mb-3 text-headline-sm">Workout schedule</h2>
+                  <p className="text-body-sm text-destructive" role="alert">We couldn't load your workout schedule. Please try again.</p>
                 </section>
               )}
               <RecentWorkouts recentWorkouts={overview.recent_workouts} />
               <FitnessStats cards={overview.cards.filter(({ id, value }) => id !== "last_workout" && id !== "streak" && value !== "Not available")} />
             </FitnessCalendar>
           ) : (
-            <p className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive" role="alert">
+            <p className="rounded-xl bg-destructive/10 p-4 text-body-sm text-destructive" role="alert">
               {error}
             </p>
           )}

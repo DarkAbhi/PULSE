@@ -33,12 +33,12 @@ const containers: Record<PulseTabsVariant, string> = {
 
 const tabs: Record<PulseTabsVariant, { base: string; active: string; inactive: string }> = {
   primary: {
-    base: "flex min-h-11 min-w-0 w-full items-center gap-2 rounded-full px-3 py-2 text-start text-control font-bold wrap-anywhere xl:justify-center xl:text-center",
+    base: "flex min-h-11 min-w-0 w-full items-center gap-2 rounded-full px-3 py-2 text-start text-label-md wrap-anywhere xl:justify-center xl:text-center",
     active: "[background:var(--primary-fill)] text-primary-foreground forced-colors:outline-1 forced-colors:outline-[ButtonText]",
     inactive: "text-muted-foreground hover:bg-chip hover:text-foreground",
   },
   segmented: {
-    base: "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full px-4 text-control font-bold transition motion-reduce:transition-none",
+    base: "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full px-4 text-label-md transition motion-reduce:transition-none",
     active: "bg-card text-foreground shadow-card forced-colors:outline-1 forced-colors:outline-[ButtonText]",
     inactive: "text-muted-foreground hover:bg-chip hover:text-foreground",
   },

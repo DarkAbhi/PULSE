@@ -42,7 +42,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import dev.abhishekan.pulse.core.domain.model.UserTimeZone
 import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.PulseTokens
@@ -76,11 +75,11 @@ internal fun DashboardGreeting(
             else -> 400.dp
         }
     val titleStyle =
-        with(PulseTheme.typography.heading1) {
+        with(PulseTheme.typography) {
             when {
-                dense -> copy(fontSize = 34.sp, lineHeight = 40.sp)
-                compact -> copy(fontSize = 48.sp, lineHeight = 52.sp)
-                else -> copy(fontSize = 64.sp, lineHeight = 68.sp)
+                dense -> heading1
+                compact -> displayLarge
+                else -> displayXL
             }
         }
     val darkTheme = PulseTheme.isDark

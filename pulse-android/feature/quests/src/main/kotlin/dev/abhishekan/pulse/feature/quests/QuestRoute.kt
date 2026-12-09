@@ -152,7 +152,7 @@ private fun QuestContent(
             PulseText(
                 stringResource(R.string.pulse_quests_title),
                 Modifier.semantics { heading() },
-                style = PulseTextStyle.Heading1,
+                style = PulseTextStyle.Title2,
             )
         }
         QuestRewardPill(stringResource(R.string.pulse_quests_xp, data.progress.lifetimeXp))
@@ -216,6 +216,6 @@ private fun QuestRewardPill(label: String) {
         Modifier
             .background(PulseTheme.colors.surface, PulseTheme.shapes.pill)
             .padding(horizontal = PulseTokens.medium, vertical = PulseTokens.small),
-        style = PulseTextStyle.Label,
+        style = PulseTextStyle.BodySmallStrong,
     )
 }

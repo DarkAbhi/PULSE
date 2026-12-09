@@ -81,25 +81,25 @@ export default function BudgetDialog({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {errorMsg && (
-            <div className="rounded-xl bg-destructive/10 p-3 text-label-sm font-semibold text-destructive">
+            <div className="rounded-xl bg-destructive/10 p-3 text-body-xs-strong text-destructive">
               {errorMsg}
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-label-sm font-semibold text-muted-foreground">Budget Name</label>
+            <label className="text-body-xs-strong text-muted-foreground">Budget Name</label>
             <input
               type="text"
               required
               placeholder="e.g. Housing & Utilities, Subscriptions, Shopping"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
+              className="w-full px-3.5 py-2.5 text-body-small text-foreground"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-label-sm font-semibold text-muted-foreground">
+            <label className="text-body-xs-strong text-muted-foreground">
               Monthly Allocated Amount ({currencySymbol(currency)})
             </label>
             <input
@@ -110,7 +110,7 @@ export default function BudgetDialog({
               placeholder="0.00"
               value={allocatedAmount}
               onChange={(e) => setAllocatedAmount(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-body-sm text-foreground"
+              className="w-full px-3.5 py-2.5 text-body-small text-foreground"
             />
           </div>
 

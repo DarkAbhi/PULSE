@@ -68,21 +68,21 @@ private val darkCompatibilityColors = PulseDarkColors.materialColors(true)
 private val compatibilityTypography =
     with(PulseTypography) {
         Typography(
-            displayLarge = displayXL,
-            displayMedium = displayLarge,
-            displaySmall = displayMedium,
-            headlineLarge = heading1,
-            headlineMedium = heading2,
-            headlineSmall = heading3,
-            titleLarge = title1,
-            titleMedium = title3,
-            titleSmall = label1,
-            bodyLarge = body1,
-            bodyMedium = body2,
-            bodySmall = body3,
-            labelLarge = label1,
-            labelMedium = label2,
-            labelSmall = caption,
+            displayLarge = title1,
+            displayMedium = title1,
+            displaySmall = title2,
+            headlineLarge = title2,
+            headlineMedium = title3,
+            headlineSmall = title3,
+            titleLarge = title4,
+            titleMedium = title5,
+            titleSmall = bodySmallStrong,
+            bodyLarge = bodyBase,
+            bodyMedium = bodySmall,
+            bodySmall = bodyExtraSmall,
+            labelLarge = button,
+            labelMedium = bodyExtraSmallStrong,
+            labelSmall = bodyExtraSmall,
         )
     }
 private val compatibilityShapes =

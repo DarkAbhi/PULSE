@@ -19,7 +19,7 @@ export async function QuestsScreen({ week }: { week?: string | string[] }) {
         <TopAppBar backHref="/dashboard" backLabel="Back to Dashboard" />
         <div className="mt-3 grid gap-5">
           <header className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="flex items-center gap-3.5 text-headline-lg lg:text-display-lg">
+            <h1 className="flex items-center gap-3.5 text-title-2 lg:text-title-1">
               <span className="grid size-[clamp(44px,5vw,56px)] shrink-0 place-items-center rounded-2xl bg-(image:--quest-gradient) text-white shadow-[0_14px_28px_-14px_#5b2ce0e6]">
                 <Gamepad2 className="size-3/5" aria-hidden="true" />
               </span>
@@ -27,15 +27,15 @@ export async function QuestsScreen({ week }: { week?: string | string[] }) {
             </h1>
             {overview && (
               <div className="flex flex-wrap items-center gap-2.5">
-                <div className="flex min-h-11 items-center gap-2 rounded-full bg-(--quest-panel) px-3.5 font-semibold shadow-(--quest-shadow) sm:pr-[18px]">
+                <div className="flex min-h-11 items-center gap-2 rounded-full bg-(--quest-panel) px-3.5 font-medium shadow-(--quest-shadow) sm:pr-[18px]">
                   <Zap className="size-5 fill-current text-(--quest-gold)" aria-hidden="true" />
                   <span className="text-(--quest-muted)">XP</span>
-                  <strong className="text-title-md tabular-nums">{overview.progress.lifetime_xp.toLocaleString("en")}</strong>
+                  <strong className="text-title-5 tabular-nums">{overview.progress.lifetime_xp.toLocaleString("en")}</strong>
                 </div>
-                <div className="flex min-h-11 items-center gap-2 rounded-full bg-(--quest-panel) px-3.5 font-semibold shadow-(--quest-shadow) sm:pr-[18px]">
+                <div className="flex min-h-11 items-center gap-2 rounded-full bg-(--quest-panel) px-3.5 font-medium shadow-(--quest-shadow) sm:pr-[18px]">
                   <Heart className="size-5 fill-current text-(--quest-pink)" aria-hidden="true" />
                   <span className="text-(--quest-muted)">Hearts</span>
-                  <strong className="text-title-md tabular-nums">{overview.progress.hearts.toLocaleString("en")}</strong>
+                  <strong className="text-title-5 tabular-nums">{overview.progress.hearts.toLocaleString("en")}</strong>
                 </div>
                 {overview.configured && <QuestSettingsButton {...overview} />}
               </div>

@@ -38,7 +38,7 @@ fun PulseChoiceCard(
             icon()
             PulseText(
                 label,
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
                 textAlign = TextAlign.Center,
                 color = if (enabled) PulseTheme.colors.textPrimary else PulseTheme.colors.textSecondary,
             )

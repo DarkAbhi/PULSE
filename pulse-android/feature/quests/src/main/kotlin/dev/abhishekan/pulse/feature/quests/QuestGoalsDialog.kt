@@ -47,7 +47,7 @@ internal fun QuestGoalsDialog(
     val enabled = !state.saving
     PulseDialog(
         onDismissRequest = { if (enabled) onClose() },
-        title = { PulseText(stringResource(R.string.pulse_quests_goals), style = PulseTextStyle.Title) },
+        title = { PulseText(stringResource(R.string.pulse_quests_goals), style = PulseTextStyle.Title4) },
         confirmButton = {
             PulseButton(
                 stringResource(CoreUiR.string.pulse_ui_save),

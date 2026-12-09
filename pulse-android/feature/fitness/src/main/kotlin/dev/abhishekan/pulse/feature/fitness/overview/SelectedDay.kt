@@ -50,7 +50,7 @@ internal fun SelectedDay(
     val locale = LocalConfiguration.current.locales[0]
     val dateLabel = date.format(DateTimeFormatter.ofPattern("EEE, d MMM", locale))
     val dayHeading: @Composable () -> Unit = {
-        PulseText(dateLabel, Modifier.semantics { heading() }, style = PulseTextStyle.Title3)
+        PulseText(dateLabel, Modifier.semantics { heading() }, style = PulseTextStyle.Title5)
     }
     PulseCard(
         modifier.semantics { liveRegion = LiveRegionMode.Polite },
@@ -91,7 +91,7 @@ internal fun SelectedDay(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            PulseText(stringResource(R.string.pulse_fitness_view_workout), style = PulseTextStyle.Label)
+                            PulseText(stringResource(R.string.pulse_fitness_view_workout), style = PulseTextStyle.BodySmallStrong)
                             FitnessGlyph(FitnessSymbol.Next, theme.textPrimary, 16.dp)
                         }
                     }
@@ -114,7 +114,7 @@ internal fun SelectedDay(
             val label = listOf(type.label(), plan.classification.focus).filter(String::isNotBlank).joinToString(" · ")
             PulseText(
                 stringResource(R.string.pulse_fitness_calendar_scheduled, label),
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
                 color = muted,
             )
         }

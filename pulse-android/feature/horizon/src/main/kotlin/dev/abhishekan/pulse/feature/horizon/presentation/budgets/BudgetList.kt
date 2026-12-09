@@ -102,12 +102,12 @@ internal fun BudgetCard(
                     Icon(painterResource(appearance.first), null, Modifier.size(26.dp), tint = accent)
                 }
                 Column(Modifier.weight(1f).padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    PulseText(item.name, style = PulseTextStyle.Title3)
+                    PulseText(item.name, style = PulseTextStyle.Title5)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        PulseText(currencyText(item.used).asString(), style = PulseTextStyle.Label)
+                        PulseText(currencyText(item.used).asString(), style = PulseTextStyle.BodySmallStrong)
                         PulseText(
                             stringResource(R.string.pulse_horizon_budget_allocation, currencyText(item.allocated).asString()),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                         )
                     }
                 }
@@ -119,7 +119,7 @@ internal fun BudgetCard(
                     item.usagePercent.setScale(0, RoundingMode.HALF_UP).toPlainString(),
                 ),
                 Modifier.align(Alignment.End),
-                style = PulseTextStyle.Label2,
+                style = PulseTextStyle.BodyExtraSmallStrong,
                 color = if (item.isOverBudget) colors.error else colors.textPrimary,
             )
             // The label preserves values above 100%; only the painted track is clamped.
@@ -149,12 +149,12 @@ internal fun BudgetCard(
                         if (item.isOverBudget) R.string.pulse_horizon_budget_over_by else R.string.pulse_horizon_budget_remaining,
                         currencyText(item.available.abs()).asString(),
                     ),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = if (item.isOverBudget) colors.error else colors.textSecondary,
                 )
             }
             if (currency.isBlank()) {
-                PulseText(stringResource(R.string.pulse_horizon_currency_unavailable), style = PulseTextStyle.Body2)
+                PulseText(stringResource(R.string.pulse_horizon_currency_unavailable), style = PulseTextStyle.BodySmall)
             }
         }
     }

@@ -225,7 +225,7 @@ private fun FuelTankDetails(
             if (fuel == "cng" || fuel == "electric") {
                 PulseText(
                     stringResource(R.string.pulse_garage_the_current_api_records_all_fuel_quantities_in_l),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = PulseTheme.colors.textSecondary,
                 )
             }
@@ -370,7 +370,7 @@ private fun FuelSection(
                         Icon(painterResource(icon), null, Modifier.size(20.dp), tint = colors.onPrimarySoft)
                     }
                 }
-                PulseText(title, Modifier.semantics { heading() }, style = PulseTextStyle.Title3)
+                PulseText(title, Modifier.semantics { heading() }, style = PulseTextStyle.Title5)
             }
             content()
         }
@@ -389,7 +389,7 @@ private fun FuelPickerField(
     val focus = LocalFocusManager.current
     val description = stringResource(R.string.pulse_garage_fuel_picker_description, label, value)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         PulseButton(
             value,
             {
@@ -414,7 +414,7 @@ private fun FuelFillSelector(
     val focus = LocalFocusManager.current
     Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PulseText(stringResource(R.string.pulse_garage_fuel_fill_type), Modifier.weight(1f), style = PulseTextStyle.Label)
+            PulseText(stringResource(R.string.pulse_garage_fuel_fill_type), Modifier.weight(1f), style = PulseTextStyle.BodySmallStrong)
             PulseButton(
                 stringResource(R.string.pulse_garage_fill_help),
                 {
@@ -452,7 +452,7 @@ private fun FuelFillSelector(
             confirmButton = {
                 PulseButton(stringResource(android.R.string.ok), { help = false }, style = PulseButtonStyle.Text)
             },
-            title = { PulseText(stringResource(R.string.pulse_garage_fill_help), style = PulseTextStyle.Title) },
+            title = { PulseText(stringResource(R.string.pulse_garage_fill_help), style = PulseTextStyle.Title4) },
             text = { PulseText(stringResource(message), Modifier.verticalScroll(rememberScrollState())) },
         )
     }

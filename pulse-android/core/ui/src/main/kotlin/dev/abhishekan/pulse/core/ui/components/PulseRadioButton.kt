@@ -45,7 +45,7 @@ fun PulseRadioButton(
         Spacer(Modifier.width(PulseTokens.small))
         Column(Modifier.padding(vertical = PulseTokens.small)) {
             PulseText(label)
-            supportingText?.let { PulseText(it, style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary) }
+            supportingText?.let { PulseText(it, style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary) }
         }
     }
 }

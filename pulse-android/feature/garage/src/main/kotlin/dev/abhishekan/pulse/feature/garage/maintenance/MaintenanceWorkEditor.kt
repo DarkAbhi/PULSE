@@ -29,8 +29,8 @@ internal fun MaintenanceWorkEditor(
 ) {
     val actions = draft.maintenanceActions
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        PulseText(stringResource(R.string.pulse_garage_work_performed), style = PulseTextStyle.Title2)
-        PulseText(stringResource(R.string.pulse_garage_work_hint), style = PulseTextStyle.Body2)
+        PulseText(stringResource(R.string.pulse_garage_work_performed), style = PulseTextStyle.Title4)
+        PulseText(stringResource(R.string.pulse_garage_work_hint), style = PulseTextStyle.BodySmall)
         actions.forEachIndexed { index, a ->
             fun update(value: MaintenanceAction) {
                 change(draft.withMaintenanceActions(actions.toMutableList().also { it[index] = value }))

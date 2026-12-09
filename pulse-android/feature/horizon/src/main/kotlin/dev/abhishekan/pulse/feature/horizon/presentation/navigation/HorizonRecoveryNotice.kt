@@ -26,7 +26,7 @@ internal fun HorizonRecoveryNotice(
     onAcknowledge: () -> Unit,
 ) {
     PulseCard(Modifier.fillMaxWidth()) {
-        PulseText(stringResource(R.string.pulse_horizon_review_before_another_change), style = PulseTextStyle.Title)
+        PulseText(stringResource(R.string.pulse_horizon_review_before_another_change), style = PulseTextStyle.Title4)
         PulseText(stringResource(R.string.pulse_horizon_the_server_may_have_saved_the_last_change_check))
         PulseButton(stringResource(R.string.pulse_horizon_refresh_server_records), onRefresh, style = PulseButtonStyle.Text)
         if (hasDraft) {
@@ -52,7 +52,7 @@ internal fun HorizonCategoryRecords(
     }
     section.error?.let { PulseErrorState(it.message, onRetry) }
     section.value?.let { overview ->
-        PulseText(stringResource(R.string.pulse_horizon_filter_categories), style = PulseTextStyle.Title)
+        PulseText(stringResource(R.string.pulse_horizon_filter_categories), style = PulseTextStyle.Title4)
         overview.categories.forEach { PulseText(it.displayName) }
     }
 }

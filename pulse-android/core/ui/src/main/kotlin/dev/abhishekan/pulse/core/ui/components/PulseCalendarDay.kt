@@ -105,7 +105,7 @@ fun PulseCalendarDay(
                         },
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        PulseText(label, style = PulseTextStyle.Label)
+                        PulseText(label, style = PulseTextStyle.BodySmallStrong)
                     }
                 }
                 // Overlay the dot so activity never shifts the number off center.
@@ -119,7 +119,7 @@ fun PulseCalendarDay(
                 }
             }
             if (dateLabel != null) {
-                PulseText(dateLabel, Modifier.weight(1f), style = PulseTextStyle.Label)
+                PulseText(dateLabel, Modifier.weight(1f), style = PulseTextStyle.BodySmallStrong)
             }
         }
     }

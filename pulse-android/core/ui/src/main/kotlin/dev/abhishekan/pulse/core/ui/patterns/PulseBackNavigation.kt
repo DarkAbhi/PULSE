@@ -29,6 +29,6 @@ fun PulseBackNavigation(
         PulseButton(label, onBack, enabled = enabled, style = PulseButtonStyle.Icon) {
             Icon(painterResource(R.drawable.pulse_back), null)
         }
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
     }
 }

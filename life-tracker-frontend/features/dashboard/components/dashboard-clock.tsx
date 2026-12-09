@@ -30,10 +30,10 @@ export default function DashboardClock() {
 
   return (
     <div className="min-w-0 dashboard-compact:sm:flex dashboard-compact:sm:items-center dashboard-compact:sm:gap-4">
-      <p data-clock="time" className="text-headline-md tabular-nums dashboard-compact:text-title-lg dashboard-compact:sm:whitespace-nowrap">
+      <p data-clock="time" className="text-title-2 tabular-nums dashboard-compact:text-title-4 dashboard-compact:sm:whitespace-nowrap">
         {time}
       </p>
-      <p data-clock="date" className="mt-1 text-body-sm text-muted-foreground max-w-[24ch] dark:text-white/88 compact:text-body-md compact:max-w-none dashboard-compact:sm:mt-0 dashboard-compact:sm:border-s dashboard-compact:sm:border-current/35 dashboard-compact:sm:ps-4">
+      <p data-clock="date" className="mt-1 text-body-small text-muted-foreground max-w-[24ch] dark:text-white/88 compact:text-body-base compact:max-w-none dashboard-compact:sm:mt-0 dashboard-compact:sm:border-s dashboard-compact:sm:border-current/35 dashboard-compact:sm:ps-4">
         {date}
       </p>
     </div>

@@ -41,8 +41,8 @@ const newFuelItem = (): FuelFormItem => ({
   totalCost: "",
 });
 
-const controlClass = "mt-1.5 block min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const labelClass = "min-w-0 text-body-sm font-medium text-foreground";
+const controlClass = "mt-1.5 block min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const labelClass = "min-w-0 text-body-small-strong text-foreground";
 
 export function FuelForm({
   items,
@@ -80,13 +80,13 @@ export function FuelForm({
       </div>
 
       <div className="space-y-3">
-        <p className="text-body-sm text-muted-foreground">
+        <p className="text-body-small text-muted-foreground">
           Enter any two amounts per tank. Pulse calculates the third when you save.
         </p>
         {items.map((item, index) => (
           <fieldset className="min-w-0 rounded-xl bg-background p-3 sm:p-4" key={index}>
             <legend className="sr-only">{items.length > 1 ? `Tank ${index + 1}` : "Fuel details"}</legend>
-            <div aria-hidden="true" className="mb-3 flex items-center gap-2 text-label-md text-foreground">
+            <div aria-hidden="true" className="mb-3 flex items-center gap-2 text-body-small-strong text-foreground">
               <Fuel className="size-4 text-action" />
               {items.length > 1 ? `Tank ${index + 1}` : "Fuel details"}
             </div>
@@ -119,7 +119,7 @@ export function FuelForm({
               ))}
               <label className={`${labelClass} col-span-2 sm:col-span-1`}>
                 Total cost
-                <input className={`${controlClass} font-semibold tabular-nums`} min="0" onChange={(event) => updateItem(index, "totalCost", event.target.value)} step="0.01" type="number" value={item.totalCost} />
+                <input className={`${controlClass} font-medium tabular-nums`} min="0" onChange={(event) => updateItem(index, "totalCost", event.target.value)} step="0.01" type="number" value={item.totalCost} />
               </label>
             </div>
           </fieldset>
@@ -141,7 +141,7 @@ export function FuelForm({
           <input className={controlClass} onChange={(event) => onNotesChange(event.target.value)} placeholder="Optional" value={notes} />
         </label>
       </div>
-      {error && <p className="rounded-lg bg-destructive-soft px-3 py-2 text-body-sm text-destructive" role="alert">{error}</p>}
+      {error && <p className="rounded-lg bg-destructive-soft px-3 py-2 text-body-small text-destructive" role="alert">{error}</p>}
       <PulseDialogActions>
         <PulseDialogAction variant="secondary" disabled={isSaving} onClick={onCancel} type="button">Cancel</PulseDialogAction>
         <PulseDialogAction disabled={isSaving} type="submit">{isSaving ? savingLabel : submitLabel}</PulseDialogAction>

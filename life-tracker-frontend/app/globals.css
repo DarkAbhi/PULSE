@@ -221,78 +221,66 @@
   --radius-card: 1.75rem;
   --radius-hero: 2rem;
   /*
-   * Pulse type scale. Keep in step with PulseTypography.kt on Android; DESIGN.md maps
-   * each role to its Android name. Use these roles instead of text-sm, text-2xl or
-   * arbitrary sizes. Each role sets size, line height, weight and tracking together.
+   * Pulse type scale: fixed styles shared with PulseTypography.kt on Android (see DESIGN.md).
+   * Use only these text-* roles for text; do not add font-*, leading-* or tracking-* next to them.
+   * Links use the link-* utilities defined below.
    */
-  --text-display-xl: 4rem;
-  --text-display-xl--line-height: 4.25rem;
-  --text-display-xl--font-weight: 700;
-  --text-display-xl--letter-spacing: -0.035em;
-  --text-display-lg: 3rem;
-  --text-display-lg--line-height: 3.25rem;
-  --text-display-lg--font-weight: 700;
-  --text-display-lg--letter-spacing: -0.035em;
-  --text-display-md: 2.5rem;
-  --text-display-md--line-height: 2.75rem;
-  --text-display-md--font-weight: 700;
-  --text-display-md--letter-spacing: -0.035em;
-  --text-headline-lg: 2.25rem;
-  --text-headline-lg--line-height: 2.5rem;
-  --text-headline-lg--font-weight: 700;
-  --text-headline-lg--letter-spacing: -0.025em;
-  --text-editorial: 2rem;
-  --text-editorial--line-height: 2.5rem;
-  --text-editorial--font-weight: 600;
-  --text-editorial--letter-spacing: -0.025em;
-  --text-headline-md: 1.875rem;
-  --text-headline-md--line-height: 2.25rem;
-  --text-headline-md--font-weight: 700;
-  --text-headline-md--letter-spacing: -0.025em;
-  --text-headline-sm: 1.5rem;
-  --text-headline-sm--line-height: 2rem;
-  --text-headline-sm--font-weight: 700;
-  --text-headline-sm--letter-spacing: -0.025em;
-  --text-title-xl: 1.375rem;
-  --text-title-xl--line-height: 1.75rem;
-  --text-title-xl--font-weight: 600;
-  --text-title-xl--letter-spacing: 0;
-  --text-title-lg: 1.25rem;
-  --text-title-lg--line-height: 1.75rem;
-  --text-title-lg--font-weight: 600;
-  --text-title-lg--letter-spacing: 0;
-  --text-title-md: 1.125rem;
-  --text-title-md--line-height: 1.5rem;
-  --text-title-md--font-weight: 600;
-  --text-title-md--letter-spacing: 0;
-  --text-body-md: 1rem;
-  --text-body-md--line-height: 1.5rem;
-  --text-body-md--font-weight: 400;
-  --text-body-md--letter-spacing: 0;
-  --text-body-sm: 0.875rem;
-  --text-body-sm--line-height: 1.25rem;
-  --text-body-sm--font-weight: 400;
-  --text-body-sm--letter-spacing: 0;
-  --text-body-xs: 0.8125rem;
-  --text-body-xs--line-height: 1.25rem;
+  --text-title-1: 2.75rem;
+  --text-title-1--line-height: 3.75rem;
+  --text-title-1--font-weight: 600;
+  --text-title-1--letter-spacing: 0;
+  --text-title-2: 2rem;
+  --text-title-2--line-height: 2.5rem;
+  --text-title-2--font-weight: 600;
+  --text-title-2--letter-spacing: 0;
+  --text-title-3: 1.5rem;
+  --text-title-3--line-height: 2rem;
+  --text-title-3--font-weight: 600;
+  --text-title-3--letter-spacing: 0;
+  --text-title-4: 1.25rem;
+  --text-title-4--line-height: 1.75rem;
+  --text-title-4--font-weight: 600;
+  --text-title-4--letter-spacing: 0;
+  --text-title-5: 1.125rem;
+  --text-title-5--line-height: 1.5rem;
+  --text-title-5--font-weight: 600;
+  --text-title-5--letter-spacing: 0;
+  --text-button: 1rem;
+  --text-button--line-height: 1.75rem;
+  --text-button--font-weight: 600;
+  --text-button--letter-spacing: 0;
+  --text-body-base: 1rem;
+  --text-body-base--line-height: 1.375rem;
+  --text-body-base--font-weight: 400;
+  --text-body-base--letter-spacing: 0;
+  --text-body-base-strong: 1rem;
+  --text-body-base-strong--line-height: 1.375rem;
+  --text-body-base-strong--font-weight: 500;
+  --text-body-base-strong--letter-spacing: 0;
+  --text-body-small: 0.875rem;
+  --text-body-small--line-height: 1.125rem;
+  --text-body-small--font-weight: 400;
+  --text-body-small--letter-spacing: 0;
+  --text-body-small-strong: 0.875rem;
+  --text-body-small-strong--line-height: 1.125rem;
+  --text-body-small-strong--font-weight: 500;
+  --text-body-small-strong--letter-spacing: 0;
+  --text-body-xs: 0.75rem;
+  --text-body-xs--line-height: 1rem;
   --text-body-xs--font-weight: 400;
   --text-body-xs--letter-spacing: 0;
-  --text-label-md: 0.875rem;
-  --text-label-md--line-height: 1.25rem;
-  --text-label-md--font-weight: 600;
-  --text-label-md--letter-spacing: 0;
-  --text-label-sm: 0.75rem;
-  --text-label-sm--line-height: 1rem;
-  --text-label-sm--font-weight: 500;
-  --text-label-sm--letter-spacing: 0;
-  --text-label-caps: 0.8125rem;
-  --text-label-caps--line-height: 1.125rem;
-  --text-label-caps--font-weight: 600;
-  --text-label-caps--letter-spacing: 0.04em;
-  --text-caption: 0.75rem;
-  --text-caption--line-height: 1rem;
-  --text-caption--font-weight: 400;
-  --text-caption--letter-spacing: 0;
+  --text-body-xs-strong: 0.75rem;
+  --text-body-xs-strong--line-height: 1rem;
+  --text-body-xs-strong--font-weight: 500;
+  --text-body-xs-strong--letter-spacing: 0;
+  --text-body-micro: 0.625rem;
+  --text-body-micro--line-height: 0.75rem;
+  --text-body-micro--font-weight: 400;
+  --text-body-micro--letter-spacing: 0;
+  --text-body-micro-strong: 0.625rem;
+  --text-body-micro-strong--line-height: 0.75rem;
+  --text-body-micro-strong--font-weight: 500;
+  --text-body-micro-strong--letter-spacing: 0;
   --breakpoint-compact: 37.5rem;
   --breakpoint-sheet: 47.5625rem;
 
@@ -340,6 +328,31 @@
       transform: scale(1) translateY(0);
     }
   }
+}
+
+/* Link styles: one per body size, plain or underlined. Mirrors the *Link styles in PulseTypography.kt. */
+@utility link-body-base {
+  @apply text-body-base text-action;
+}
+
+@utility link-body-base-underlined {
+  @apply text-body-base text-action underline;
+}
+
+@utility link-body-small {
+  @apply text-body-small text-action;
+}
+
+@utility link-body-small-underlined {
+  @apply text-body-small text-action underline;
+}
+
+@utility link-body-xs {
+  @apply text-body-xs text-action;
+}
+
+@utility link-body-xs-underlined {
+  @apply text-body-xs text-action underline;
 }
 
 @utility dialog-fields {

@@ -28,7 +28,7 @@ export default function MealPlanWeekStrip() {
   return (
     <span className="flex gap-1 dashboard-compact:grid dashboard-compact:max-w-64 dashboard-compact:grid-cols-7">
       {DAYS.map(([day, label]) => (
-        <span key={day} className="grid aspect-square w-6 place-items-center rounded-full border-2 border-white/40 text-caption font-bold data-today:border-white data-today:bg-white data-today:text-tile-start dashboard-compact:w-auto dashboard-compact:min-w-0" data-today={day === today || undefined}>
+        <span key={day} className="grid aspect-square w-6 place-items-center rounded-full border-2 border-white/40 text-body-xs-strong data-today:border-white data-today:bg-white data-today:text-tile-start dashboard-compact:w-auto dashboard-compact:min-w-0" data-today={day === today || undefined}>
           {label}
         </span>
       ))}

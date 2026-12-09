@@ -51,9 +51,9 @@ internal fun RecentTransactionsHeading(width: PulseWindowSize) {
         Modifier.semantics { heading() },
         style =
             if (width == PulseWindowSize.Compact) {
-                PulseTheme.typography.heading2
+                PulseTheme.typography.title2
             } else {
-                PulseTheme.typography.heading1
+                PulseTheme.typography.title2
             },
         color = PulseTheme.colors.textPrimary,
     )
@@ -68,7 +68,7 @@ internal fun RecentTransactionAdd(
 ) {
     var showActions by rememberSaveable { mutableStateOf(false) }
     PulseExtendedFloatingActionButton(
-        text = { PulseText(stringResource(R.string.pulse_horizon_add), style = PulseTextStyle.Label) },
+        text = { PulseText(stringResource(R.string.pulse_horizon_add), style = PulseTextStyle.BodySmallStrong) },
         icon = { Icon(painterResource(R.drawable.pulse_purchase_add), contentDescription = null) },
         onClick = { showActions = true },
         modifier = modifier,
@@ -164,16 +164,16 @@ private fun FirstTransactionPrompt(
             Modifier.semantics { heading() },
             style =
                 if (wide) {
-                    typography.heading1
+                    typography.title2
                 } else {
-                    typography.heading3
+                    typography.title3
                 },
             color = colors.textPrimary,
         )
         PulseText(
             stringResource(R.string.pulse_horizon_log_first_transaction),
             Modifier.padding(top = if (wide) 20.dp else 14.dp),
-            style = typography.body1,
+            style = typography.bodyBase,
             color = colors.textSecondary,
         )
     }

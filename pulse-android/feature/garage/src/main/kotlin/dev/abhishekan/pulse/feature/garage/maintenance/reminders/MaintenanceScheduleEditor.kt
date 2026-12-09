@@ -186,7 +186,7 @@ internal fun MaintenanceScheduleEditor(
             Modifier.widthIn(max = 760.dp).fillMaxWidth().testTag("schedule-fields-${setting.kind}"),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            PulseText(stringResource(R.string.pulse_garage_schedule_hint), style = PulseTextStyle.Body2, color = colors.textSecondary)
+            PulseText(stringResource(R.string.pulse_garage_schedule_hint), style = PulseTextStyle.BodySmall, color = colors.textSecondary)
             MaintenanceSection(R.string.pulse_garage_schedule_active, R.string.pulse_garage_schedule_active_hint, R.drawable.garage_clock) {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     @Composable fun option(
@@ -259,7 +259,7 @@ internal fun MaintenanceScheduleEditor(
             if (chosen != null && chosen.kilometers == 0 && chosen.duration == 0) {
                 PulseText(
                     stringResource(R.string.pulse_garage_schedule_missing_interval),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                 )
             }

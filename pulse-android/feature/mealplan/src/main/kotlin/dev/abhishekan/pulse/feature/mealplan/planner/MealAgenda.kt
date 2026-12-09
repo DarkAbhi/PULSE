@@ -96,13 +96,13 @@ internal fun MealAgenda(
                     PulseText(
                         stringResource(if (date == today) R.string.pulse_mealplan_empty_today else R.string.pulse_mealplan_empty_day),
                         Modifier.fillMaxWidth().semantics { heading() },
-                        style = if (compact) PulseTextStyle.Heading2 else PulseTextStyle.Heading1,
+                        style = if (compact) PulseTextStyle.Title2 else PulseTextStyle.Title2,
                         textAlign = TextAlign.Center,
                     )
                     PulseText(
                         stringResource(R.string.pulse_mealplan_empty_help),
                         Modifier.fillMaxWidth(),
-                        style = PulseTextStyle.Body,
+                        style = PulseTextStyle.BodyBase,
                         color = PulseTheme.colors.textSecondary,
                         textAlign = TextAlign.Center,
                     )
@@ -113,7 +113,7 @@ internal fun MealAgenda(
                     PulseText(
                         date.dayOfWeek.getDisplayName(TextStyle.FULL, locale),
                         Modifier.semantics { heading() },
-                        style = PulseTextStyle.Heading2,
+                        style = PulseTextStyle.Title2,
                     )
                     val emptyLabel = if (date == today) R.string.pulse_mealplan_empty_today else R.string.pulse_mealplan_empty_day
                     PulseText(
@@ -214,7 +214,7 @@ private fun MealIllustratedCard(
                 Image(painterResource(artwork), null, Modifier.size(if (compact) 80.dp else 132.dp), contentScale = ContentScale.Fit)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PulseText(name, style = PulseTextStyle.Title)
+                PulseText(name, style = PulseTextStyle.Title4)
                 if (start != null && end != null) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(painterResource(R.drawable.meal_clock), null, Modifier.size(16.dp), tint = colors.textSecondary)
@@ -230,7 +230,7 @@ private fun MealIllustratedCard(
                                 start.format(timeFormat),
                                 end.format(timeFormat),
                             ),
-                            style = PulseTextStyle.Body3,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.textSecondary,
                         )
                     }
@@ -238,7 +238,7 @@ private fun MealIllustratedCard(
                 if (meals.isEmpty()) {
                     PulseText(
                         stringResource(R.string.pulse_mealplan_nothing_planned),
-                        style = PulseTextStyle.Body3,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }

@@ -81,7 +81,7 @@ private fun Specimen(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-        PulseText(title, Modifier.semantics { heading() }, PulseTextStyle.Title3)
+        PulseText(title, Modifier.semantics { heading() }, PulseTextStyle.Title5)
         content()
     }
 }
@@ -171,8 +171,8 @@ internal fun GalleryButtons(onAction: () -> Unit) {
 @Composable
 internal fun GalleryTypography() {
     PulseTextStyle.entries.forEach { style ->
-        Specimen(style.name + if (style == PulseTextStyle.Display) " · Heading1 alias" else "") {
-            PulseText(if (style == PulseTextStyle.Metric) "12,480.50" else "Room for everyday life.", style = style)
+        Specimen(style.name) {
+            PulseText(if (style == PulseTextStyle.Title1) "12,480.50" else "Room for everyday life.", style = style)
         }
     }
     Specimen("Text colors") {
@@ -207,8 +207,8 @@ internal fun GalleryCards() {
     listOf(false, true).forEach { highlighted ->
         Specimen(if (highlighted) "Highlighted card" else "Standard card") {
             PulseCard(Modifier.fillMaxWidth(), highlighted = highlighted) {
-                PulseText("A calmer daily rhythm", style = PulseTextStyle.Title)
-                PulseText("04", style = PulseTextStyle.Metric)
+                PulseText("A calmer daily rhythm", style = PulseTextStyle.Title4)
+                PulseText("04", style = PulseTextStyle.Title1)
                 PulseText("One home for fitness, finances, meals and vehicle care.")
             }
         }
@@ -223,7 +223,7 @@ internal fun GalleryCards() {
         .forEach { (name, tone) ->
             Specimen("Feature tile · $name") {
                 PulseTileCard(tone, Modifier.fillMaxWidth()) {
-                    PulseText(name, style = PulseTextStyle.Title, color = tone.foreground)
+                    PulseText(name, style = PulseTextStyle.Title4, color = tone.foreground)
                     PulseText("Quick action tile", color = tone.foreground)
                 }
             }
@@ -326,14 +326,14 @@ internal fun GalleryFeedback(snackbar: SnackbarHostState) {
             Triple("Information", c.info, c.infoSoft),
         ).forEach { (label, color, background) ->
             Box(Modifier.fillMaxWidth().background(background, PulseTheme.shapes.small).padding(PulseTokens.medium)) {
-                PulseText(label, style = PulseTextStyle.Label, color = color)
+                PulseText(label, style = PulseTextStyle.BodySmallStrong, color = color)
             }
         }
-        PulseText("Status color specimens. There are no shared badge or toast components yet.", style = PulseTextStyle.Caption)
+        PulseText("Status color specimens. There are no shared badge or toast components yet.", style = PulseTextStyle.BodyExtraSmall)
     }
     Specimen("Determinate progress") {
         listOf(0f, .45f, 1f).forEach { progress ->
-            PulseText("${(progress * 100).toInt()}%", style = PulseTextStyle.Label)
+            PulseText("${(progress * 100).toInt()}%", style = PulseTextStyle.BodySmallStrong)
             PulseLinearProgressIndicator({ progress }, Modifier.fillMaxWidth())
         }
         PulseTransferProgress(.45f)
@@ -362,7 +362,7 @@ internal fun GalleryDialogs() {
                 onDismissRequest = { dialog = null },
                 confirmButton = { PulseButton("Done", { dialog = null }, style = PulseButtonStyle.Text) },
                 dismissButton = { PulseButton("Cancel", { dialog = null }, style = PulseButtonStyle.Text) },
-                title = { PulseText("Sample note", style = PulseTextStyle.Title) },
+                title = { PulseText("Sample note", style = PulseTextStyle.Title4) },
                 text = { PulseTextField(note, { note = it }, "Note", Modifier.fillMaxWidth()) },
             )
         "date" ->
@@ -534,7 +534,7 @@ internal fun GalleryFoundations() {
         palette.forEach { (name, color) ->
             Row(horizontalArrangement = Arrangement.spacedBy(spacing.small)) {
                 Box(Modifier.size(spacing.target).background(color, PulseTheme.shapes.small))
-                PulseText("$name · #%06X".format(color.toArgb() and 0xFFFFFF), style = PulseTextStyle.Body2)
+                PulseText("$name · #%06X".format(color.toArgb() and 0xFFFFFF), style = PulseTextStyle.BodySmall)
             }
         }
     }
@@ -552,7 +552,7 @@ internal fun GalleryFoundations() {
             "Target" to spacing.target,
             "Spacious" to spacing.spacious,
         ).forEach { (name, value) ->
-            PulseText("$name · $value", style = PulseTextStyle.Label)
+            PulseText("$name · $value", style = PulseTextStyle.BodySmallStrong)
             Box(Modifier.size(width = value, height = spacing.small).background(c.action))
         }
     }

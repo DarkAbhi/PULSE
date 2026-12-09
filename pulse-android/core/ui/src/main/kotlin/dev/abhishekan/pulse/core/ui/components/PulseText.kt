@@ -11,39 +11,76 @@ import androidx.compose.ui.text.style.TextOverflow
 import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.UiText
 import dev.abhishekan.pulse.core.ui.asString
+import dev.abhishekan.pulse.core.ui.bodyBaseLink
+import dev.abhishekan.pulse.core.ui.bodyBaseLinkUnderlined
+import dev.abhishekan.pulse.core.ui.bodyExtraSmallLink
+import dev.abhishekan.pulse.core.ui.bodyExtraSmallLinkUnderlined
+import dev.abhishekan.pulse.core.ui.bodySmallLink
+import dev.abhishekan.pulse.core.ui.bodySmallLinkUnderlined
 
+/** The fixed Pulse text styles. Each maps 1:1 to a PulseTypography style and a web text-* / link-* utility. */
 enum class PulseTextStyle {
-    Body,
-    Label,
-    Title,
-    Display,
-    Metric,
-    DisplayXL,
-    DisplayLarge,
-    Heading1,
-    Heading2,
-    Heading3,
+    Title1,
     Title2,
     Title3,
-    Body2,
-    Body3,
-    Label2,
-    Caption,
-    Overline,
-    Editorial,
+    Title4,
+    Title5,
+    Button,
+    BodyBase,
+    BodyBaseStrong,
+    BodySmall,
+    BodySmallStrong,
+    BodyExtraSmall,
+    BodyExtraSmallStrong,
+    BodyMicro,
+    BodyMicroStrong,
+    BodyBaseLink,
+    BodyBaseLinkUnderlined,
+    BodySmallLink,
+    BodySmallLinkUnderlined,
+    BodyExtraSmallLink,
+    BodyExtraSmallLinkUnderlined,
 }
+
+/** The PulseTypography style behind a [PulseTextStyle]. */
+val PulseTextStyle.textStyle: TextStyle
+    @Composable
+    get() {
+        val typography = PulseTheme.typography
+        return when (this) {
+            PulseTextStyle.Title1 -> typography.title1
+            PulseTextStyle.Title2 -> typography.title2
+            PulseTextStyle.Title3 -> typography.title3
+            PulseTextStyle.Title4 -> typography.title4
+            PulseTextStyle.Title5 -> typography.title5
+            PulseTextStyle.Button -> typography.button
+            PulseTextStyle.BodyBase -> typography.bodyBase
+            PulseTextStyle.BodyBaseStrong -> typography.bodyBaseStrong
+            PulseTextStyle.BodySmall -> typography.bodySmall
+            PulseTextStyle.BodySmallStrong -> typography.bodySmallStrong
+            PulseTextStyle.BodyExtraSmall -> typography.bodyExtraSmall
+            PulseTextStyle.BodyExtraSmallStrong -> typography.bodyExtraSmallStrong
+            PulseTextStyle.BodyMicro -> typography.bodyMicro
+            PulseTextStyle.BodyMicroStrong -> typography.bodyMicroStrong
+            PulseTextStyle.BodyBaseLink -> typography.bodyBaseLink
+            PulseTextStyle.BodyBaseLinkUnderlined -> typography.bodyBaseLinkUnderlined
+            PulseTextStyle.BodySmallLink -> typography.bodySmallLink
+            PulseTextStyle.BodySmallLinkUnderlined -> typography.bodySmallLinkUnderlined
+            PulseTextStyle.BodyExtraSmallLink -> typography.bodyExtraSmallLink
+            PulseTextStyle.BodyExtraSmallLinkUnderlined -> typography.bodyExtraSmallLinkUnderlined
+        }
+    }
 
 @Composable
 fun PulseText(
     text: String,
     modifier: Modifier = Modifier,
-    style: PulseTextStyle = PulseTextStyle.Body,
+    style: PulseTextStyle = PulseTextStyle.BodyBase,
     color: Color = Color.Unspecified,
     textAlign: TextAlign? = null,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
-    val typography = PulseTheme.typography
     PulseText(
         text,
         modifier,
@@ -51,27 +88,7 @@ fun PulseText(
         textAlign = textAlign,
         maxLines = maxLines,
         overflow = overflow,
-        style =
-            when (style) {
-                PulseTextStyle.Body -> typography.body1
-                PulseTextStyle.Label -> typography.label1
-                PulseTextStyle.Title -> typography.title1
-                PulseTextStyle.Display -> typography.heading1
-                PulseTextStyle.Metric -> typography.displayMedium
-                PulseTextStyle.DisplayXL -> typography.displayXL
-                PulseTextStyle.DisplayLarge -> typography.displayLarge
-                PulseTextStyle.Heading1 -> typography.heading1
-                PulseTextStyle.Heading2 -> typography.heading2
-                PulseTextStyle.Heading3 -> typography.heading3
-                PulseTextStyle.Title2 -> typography.title2
-                PulseTextStyle.Title3 -> typography.title3
-                PulseTextStyle.Body2 -> typography.body2
-                PulseTextStyle.Body3 -> typography.body3
-                PulseTextStyle.Label2 -> typography.label2
-                PulseTextStyle.Caption -> typography.caption
-                PulseTextStyle.Overline -> typography.overline
-                PulseTextStyle.Editorial -> typography.editorial
-            },
+        style = style.textStyle,
     )
 }
 
@@ -79,14 +96,14 @@ fun PulseText(
 fun PulseText(
     text: UiText,
     modifier: Modifier = Modifier,
-    style: PulseTextStyle = PulseTextStyle.Body,
+    style: PulseTextStyle = PulseTextStyle.BodyBase,
     color: Color = Color.Unspecified,
     textAlign: TextAlign? = null,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
 ) = PulseText(text.asString(), modifier, style, color, textAlign, maxLines, overflow)
 
-/** Use a customized Pulse typography token when a semantic style needs adjustments. */
+/** Text with a PulseTypography style passed directly, for example from a component parameter. */
 @Composable
 fun PulseText(
     text: String,
@@ -113,7 +130,7 @@ fun PulseText(
 fun PulseText(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
-    style: TextStyle = PulseTheme.typography.body2,
+    style: TextStyle = PulseTheme.typography.bodySmall,
     color: Color = Color.Unspecified,
     textAlign: TextAlign? = null,
     maxLines: Int = Int.MAX_VALUE,

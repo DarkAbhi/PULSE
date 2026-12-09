@@ -24,7 +24,7 @@ fun PulseTopAppBar(
             PulseText(
                 title,
                 modifier = Modifier.semantics { heading() },
-                style = PulseTextStyle.Title,
+                style = PulseTextStyle.Title4,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

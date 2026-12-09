@@ -52,7 +52,7 @@ internal fun GarageCollectionHeader(
                 PulseText(
                     stringResource(R.string.pulse_garage_your_garage),
                     Modifier.semantics { heading() },
-                    PulseTextStyle.Display,
+                    PulseTextStyle.Title2,
                 )
                 PulseText(
                     stringResource(R.string.pulse_garage_keep_every_journey_running_smoothly),
@@ -117,7 +117,7 @@ private fun GarageVehicleCard(
             val wide = maxWidth >= 440.dp && LocalDensity.current.fontScale <= 1.3f
             val title: @Composable (Modifier) -> Unit = { titleModifier ->
                 Column(titleModifier, verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                    PulseText(vehicle.name, Modifier.semantics { heading() }, PulseTextStyle.Title)
+                    PulseText(vehicle.name, Modifier.semantics { heading() }, PulseTextStyle.Title4)
                     if (vehicle.makeName.isNotBlank() || vehicle.modelName.isNotBlank()) {
                         PulseText(
                             listOf(vehicle.makeName, vehicle.modelName).filter(String::isNotBlank).joinToString(" "),

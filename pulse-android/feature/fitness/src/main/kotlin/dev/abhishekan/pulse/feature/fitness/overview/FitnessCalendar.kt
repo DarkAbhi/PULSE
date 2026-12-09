@@ -50,7 +50,6 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.abhishekan.pulse.core.domain.model.FitnessDates
 import dev.abhishekan.pulse.core.domain.model.WorkoutSummary
@@ -139,9 +138,9 @@ internal fun FitnessCalendar(
                 ) {
                     PulseText(
                         monthLabel,
-                        style = if (compact) PulseTextStyle.Heading3 else PulseTextStyle.Heading2,
+                        style = if (compact) PulseTextStyle.Title3 else PulseTextStyle.Title2,
                     )
-                    PulseText(yearLabel, style = PulseTextStyle.Label2, color = colors.muted)
+                    PulseText(yearLabel, style = PulseTextStyle.BodyExtraSmallStrong, color = colors.muted)
                 }
             }
             val controls: @Composable () -> Unit = {
@@ -191,7 +190,11 @@ internal fun FitnessCalendar(
                 DayOfWeek.entries.forEach { day ->
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                         val weekdayStyle = if (LocalDensity.current.fontScale >= 1.4f) TextStyle.NARROW else TextStyle.SHORT
-                        PulseText(day.getDisplayName(weekdayStyle, locale), style = PulseTextStyle.Label2, color = colors.muted)
+                        PulseText(
+                            day.getDisplayName(weekdayStyle, locale),
+                            style = PulseTextStyle.BodyExtraSmallStrong,
+                            color = colors.muted,
+                        )
                     }
                 }
             }
@@ -295,7 +298,7 @@ private fun FitnessCalendarCell(
         ) {
             PulseText(
                 date.dayOfMonth.toString(),
-                style = PulseTheme.typography.label1.copy(fontWeight = if (inMonth) FontWeight.Bold else FontWeight.Medium),
+                style = if (inMonth) PulseTheme.typography.bodySmallStrong else PulseTheme.typography.bodySmall,
                 color =
                     when {
                         isSelected -> Color.White
@@ -327,6 +330,6 @@ private fun CalendarLegend(
         Box(Modifier.size(14.dp).clip(RoundedCornerShape(4.dp)).then(swatch), contentAlignment = Alignment.Center) {
             if (dot) Box(Modifier.size(5.dp).background(colors.dot, CircleShape))
         }
-        PulseText(label, style = PulseTextStyle.Caption, color = colors.muted)
+        PulseText(label, style = PulseTextStyle.BodyExtraSmall, color = colors.muted)
     }
 }

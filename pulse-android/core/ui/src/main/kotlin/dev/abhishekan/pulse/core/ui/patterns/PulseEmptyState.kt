@@ -14,7 +14,7 @@ fun PulseEmptyState(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-        PulseText(title, style = PulseTextStyle.Title)
+        PulseText(title, style = PulseTextStyle.Title4)
         PulseText(message)
     }
 }

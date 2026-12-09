@@ -140,7 +140,7 @@ private fun SubcategoryTile(
         )
         PulseText(
             name,
-            style = PulseTextStyle.Body2,
+            style = PulseTextStyle.BodySmall,
             color = foreground,
             textAlign = TextAlign.Center,
             maxLines = 2,

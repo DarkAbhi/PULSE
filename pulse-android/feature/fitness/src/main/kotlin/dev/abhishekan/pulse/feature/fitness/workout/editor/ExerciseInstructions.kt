@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import dev.abhishekan.pulse.core.domain.model.CatalogExercise
 import dev.abhishekan.pulse.core.ui.PulseTheme
@@ -52,7 +51,7 @@ internal fun ExerciseMetadata(exercise: CatalogExercise) {
                     .background(PulseTheme.colors.background, PulseTheme.shapes.pill)
                     .border(PulseTokens.focusWidth / 2, PulseTheme.colors.border, PulseTheme.shapes.pill)
                     .padding(horizontal = PulseTokens.small, vertical = PulseTokens.tiny),
-                PulseTextStyle.Caption,
+                PulseTextStyle.BodyExtraSmall,
             )
         }
     }
@@ -113,7 +112,7 @@ internal fun ExerciseInstructionsSheet(
         onDismissRequest = onDismiss,
         fitContent = true,
         titleTextAlign = TextAlign.Start,
-        titleStyle = PulseTextStyle.Heading3,
+        titleStyle = PulseTextStyle.Title3,
     ) {
         Column(
             Modifier.fillMaxWidth().padding(start = PulseTokens.medium, end = PulseTokens.medium, bottom = PulseTokens.cardPadding),
@@ -130,7 +129,7 @@ internal fun ExerciseInstructionsSheet(
                             Modifier
                                 .background(PulseTheme.colors.chip, PulseTheme.shapes.pill)
                                 .padding(horizontal = PulseTokens.small, vertical = PulseTokens.tiny),
-                            PulseTextStyle.Label2,
+                            PulseTextStyle.BodyExtraSmallStrong,
                         )
                     }
                 }
@@ -176,7 +175,7 @@ private fun ExerciseInstructionStep(
         ) {
             PulseText(
                 number.toString(),
-                style = PulseTheme.typography.label1.copy(fontWeight = FontWeight.Bold),
+                style = PulseTheme.typography.bodySmallStrong,
                 color = Color.White,
             )
         }

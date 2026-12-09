@@ -118,7 +118,7 @@ fun PulseComponentGallery(
                             onClick = { selectedName = tab.name },
                             selectedContentColor = PulseTheme.colors.action,
                             unselectedContentColor = PulseTheme.colors.textSecondary,
-                            text = { PulseText(tab.label, style = PulseTextStyle.Label) },
+                            text = { PulseText(tab.label, style = PulseTextStyle.BodySmallStrong) },
                         )
                     }
                 }
@@ -140,10 +140,10 @@ fun PulseComponentGallery(
                     ) {
                         PulseText(
                             stringResource(R.string.pulse_ui_gallery_design_system_debug_preview),
-                            style = PulseTextStyle.Overline,
+                            style = PulseTextStyle.BodyExtraSmallStrong,
                             color = PulseTheme.colors.textSecondary,
                         )
-                        PulseText(category.label, Modifier.semantics { heading() }, PulseTextStyle.Heading1)
+                        PulseText(category.label, Modifier.semantics { heading() }, PulseTextStyle.Title2)
                         PulseText(category.description, color = PulseTheme.colors.textSecondary)
                         when (category) {
                             GalleryCategory.Inputs -> GalleryInputs()

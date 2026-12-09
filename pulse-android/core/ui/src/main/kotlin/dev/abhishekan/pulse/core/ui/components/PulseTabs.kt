@@ -38,7 +38,7 @@ fun PulseTabs(
                 text = {
                     PulseText(
                         label,
-                        style = PulseTextStyle.Label,
+                        style = PulseTextStyle.BodySmallStrong,
                         color = if (selected) PulseTheme.colors.primary else PulseTheme.colors.textSecondary,
                     )
                 },

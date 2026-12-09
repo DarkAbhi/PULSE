@@ -54,7 +54,7 @@ internal fun MaintenanceReminderTasks(
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         PulseText(
             stringResource(R.string.pulse_garage_reminder_choose),
-            style = PulseTextStyle.Body2,
+            style = PulseTextStyle.BodySmall,
             color = PulseTheme.colors.textSecondary,
         )
         settings.forEach { setting ->
@@ -80,8 +80,8 @@ private fun ReminderNavigationRow(
     PulseCard(Modifier.fillMaxWidth().testTag(tag).clickable(enabled = enabled, role = Role.Button, onClick = open)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                PulseText(title, style = PulseTextStyle.Title3)
-                PulseText(subtitle, style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary)
+                PulseText(title, style = PulseTextStyle.Title5)
+                PulseText(subtitle, style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
             }
             Icon(painterResource(R.drawable.garage_chevron_right), null, Modifier.size(24.dp), tint = PulseTheme.colors.textSecondary)
         }

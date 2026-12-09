@@ -111,10 +111,10 @@ private fun WorkoutExercisesHeading(
                     PulseText(
                         stringResource(R.string.pulse_fitness_workout_exercises),
                         Modifier.semantics { heading() },
-                        PulseTextStyle.Heading3,
+                        PulseTextStyle.Title3,
                     )
                 }
-                PulseText(subtitle, style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary)
+                PulseText(subtitle, style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
             }
             PulseButton(
                 stringResource(R.string.pulse_fitness_add_exercise),
@@ -145,7 +145,7 @@ private fun EmptyWorkoutExercises() {
         PulseText(
             stringResource(R.string.pulse_fitness_workout_empty),
             Modifier.fillMaxWidth().padding(horizontal = PulseSpacing.comfortable, vertical = 36.dp),
-            style = PulseTextStyle.Body2,
+            style = PulseTextStyle.BodySmall,
             color = PulseTheme.colors.textSecondary,
             textAlign = TextAlign.Center,
         )
@@ -167,12 +167,12 @@ private fun WorkoutManagement(
                 PulseText(
                     stringResource(R.string.pulse_fitness_delete_workout),
                     Modifier.semantics { heading() },
-                    PulseTextStyle.Title3,
+                    PulseTextStyle.Title5,
                     color = PulseTheme.colors.error,
                 )
                 PulseText(
                     stringResource(R.string.pulse_fitness_workout_manage_description),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = PulseTheme.colors.textSecondary,
                 )
             }

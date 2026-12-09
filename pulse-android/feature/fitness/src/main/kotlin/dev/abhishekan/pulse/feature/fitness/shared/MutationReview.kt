@@ -26,7 +26,7 @@ internal fun MutationReview(
         message?.let { PulseText(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         PulseText(
             stringResource(R.string.pulse_fitness_check_before_trying_again),
-            style = PulseTextStyle.Title,
+            style = PulseTextStyle.Title4,
         )
         PulseText(
             if (ready) {

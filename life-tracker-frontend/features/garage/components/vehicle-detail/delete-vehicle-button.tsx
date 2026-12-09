@@ -39,7 +39,6 @@ export default function DeleteVehicleButton({
       <PulseButton
         variant="destructive"
         size="lg"
-        labelStyle="strong"
         aria-haspopup="dialog"
         onClick={() => setIsConfirmingDelete(true)}
         type="button"

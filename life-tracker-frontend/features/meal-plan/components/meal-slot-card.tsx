@@ -22,14 +22,14 @@ export function MealSlotCard({ kind, icon, name, timeRange, usualTime, children,
       <div className="flex items-start gap-3">
         <span className={`${styles.slotIcon} ${mealSlotColors[kind]} ${kind === "breakfast" || kind === "lunch" ? "text-(--meal-slot-ink)" : "text-white"}`} aria-hidden="true">{icon}</span>
         <div className="min-w-0 self-center">
-          <h3 className="text-title-md font-bold wrap-anywhere">{name}</h3>
-          {timeRange && <p className={`${styles.muted} mt-1 text-label-md`}>{timeRange}</p>}
-          {usualTime && <p className={`${styles.muted} mt-1 text-caption`}>Your usual time: {usualTime}</p>}
+          <h3 className="text-title-5 wrap-anywhere">{name}</h3>
+          {timeRange && <p className={`${styles.muted} mt-1 text-body-small-strong`}>{timeRange}</p>}
+          {usualTime && <p className={`${styles.muted} mt-1 text-body-xs`}>Your usual time: {usualTime}</p>}
         </div>
       </div>
       {children}
       {onAdd && (
-        <PulseButton variant="ghost" size="xl" labelStyle="strong" className={styles.slotAdd} type="button"
+        <PulseButton variant="ghost" size="xl" className={styles.slotAdd} type="button"
           onClick={onAdd} disabled={addDisabled} aria-label={`Add meal to ${name}`} icon={<Plus className="size-5" aria-hidden="true" />}
         >
           Add meal
@@ -61,7 +61,7 @@ export function MealList({ meals, disabled, onToggleConsumed, onDelete }: {
             <span className={styles.check} aria-hidden="true">
               {meal.is_consumed && <Check className="size-5" strokeWidth={3} />}
             </span>
-            <span className={`min-w-0 wrap-anywhere text-label-md ${meal.is_consumed ? `${styles.muted} line-through` : ""}`}>
+            <span className={`min-w-0 wrap-anywhere text-body-small-strong ${meal.is_consumed ? `${styles.muted} line-through` : ""}`}>
               {meal.name}
             </span>
           </button>

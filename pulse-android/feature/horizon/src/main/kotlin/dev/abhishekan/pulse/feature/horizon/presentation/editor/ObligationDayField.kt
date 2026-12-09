@@ -62,7 +62,7 @@ internal fun ObligationDayField(
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         PulseButton(
             text = selected,
             onClick = {
@@ -97,7 +97,7 @@ internal fun ObligationDayField(
             ) {
                 PulseText(
                     stringResource(helpRes),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                 )
                 BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
@@ -122,7 +122,7 @@ internal fun ObligationDayField(
                                         border = BorderStroke(1.dp, if (checked) colors.action else colors.border),
                                     ) {
                                         Box(Modifier.padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
-                                            PulseText(day.toString(), style = PulseTextStyle.Label)
+                                            PulseText(day.toString(), style = PulseTextStyle.BodySmallStrong)
                                         }
                                     }
                                 }

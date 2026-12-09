@@ -70,7 +70,7 @@ async function DashboardQuestActivity({ activity }: { activity: DashboardData["q
   return data ? (
     <QuestHeatmap activity={data} />
   ) : (
-    <p className="text-body-sm text-muted-foreground">Quest history is temporarily unavailable.</p>
+    <p className="text-body-small text-muted-foreground">Quest history is temporarily unavailable.</p>
   );
 }
 
@@ -99,7 +99,7 @@ export async function DashboardScreen() {
           <GarageCard />
           <MealPlanCard />
         </section>
-        <div className="grid min-w-0 gap-7.5 leading-[1.4]">
+        <div className="grid min-w-0 gap-7.5">
           <Suspense fallback={<FitnessAtAGlanceSkeleton />}>
             <DashboardFitness fitness={data.fitness} questSettings={data.questSettings} />
           </Suspense>
@@ -112,11 +112,11 @@ export async function DashboardScreen() {
                   <circle cx={17.6} cy={12.6} r={0.7} />
                 </svg>
               </span>
-              <h2 id="dashboard-quest-heading" className="flex-1 text-headline-sm">
+              <h2 id="dashboard-quest-heading" className="flex-1 text-title-3">
                 Quest activity
               </h2>
               <Link href="/quests" prefetch={false}
-                className="group -mr-3.5 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3.5 font-bold text-muted-foreground transition-colors hover:bg-(--dashboard-activity-chip) hover:text-foreground max-[360px]:text-label-md">
+                className="group -mr-3.5 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3.5 text-muted-foreground transition-colors hover:bg-(--dashboard-activity-chip) hover:text-foreground max-[360px]:text-body-small-strong">
                 View quests <ArrowRight className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-[3px]" aria-hidden="true" />
               </Link>
             </header>

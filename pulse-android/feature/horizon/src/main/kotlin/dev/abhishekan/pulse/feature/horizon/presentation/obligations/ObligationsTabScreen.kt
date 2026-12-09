@@ -54,7 +54,7 @@ internal fun ObligationsTabScreen(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(PulseTokens.small),
     ) {
-        PulseText(stringResource(R.string.pulse_horizon_obligations_heading), style = PulseTextStyle.Heading2)
+        PulseText(stringResource(R.string.pulse_horizon_obligations_heading), style = PulseTextStyle.Title2)
         PulseButton(
             stringResource(R.string.pulse_horizon_add_obligation),
             { onAction(ObligationsTabAction.Add) },

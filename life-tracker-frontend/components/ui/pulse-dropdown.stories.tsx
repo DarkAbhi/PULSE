@@ -19,7 +19,7 @@ export const Default: Story = {
     <div className="min-h-80">
       <PulseDropdown
         trigger={({ isOpen, ...triggerProps }) => (
-          <PulseButton {...triggerProps} type="button" size="lg" labelStyle="strong" iconPosition="end"
+          <PulseButton {...triggerProps} type="button" size="lg" iconPosition="end"
             icon={<ChevronDown aria-hidden="true" className={`size-5 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />}>
             Quick action
           </PulseButton>

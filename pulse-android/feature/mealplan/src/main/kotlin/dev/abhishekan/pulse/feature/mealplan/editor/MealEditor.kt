@@ -102,12 +102,12 @@ internal fun MealEditor(
         if (draft.name.isEmpty()) {
             PulseText(
                 stringResource(R.string.pulse_mealplan_name_example),
-                style = PulseTextStyle.Body3,
+                style = PulseTextStyle.BodySmall,
                 color = PulseTheme.colors.textSecondary,
             )
         }
         Spacer(Modifier.height(8.dp))
-        PulseText(stringResource(R.string.pulse_mealplan_meal_date), style = PulseTextStyle.Label)
+        PulseText(stringResource(R.string.pulse_mealplan_meal_date), style = PulseTextStyle.BodySmallStrong)
         val locale = LocalLocale.current.platformLocale
         val formattedDate = runCatching { LocalDate.parse(draft.date).format(mealDate.withLocale(locale)) }.getOrDefault(draft.date)
         val dateLabel = stringResource(R.string.pulse_mealplan_meal_date_1_s, formattedDate)
@@ -123,7 +123,7 @@ internal fun MealEditor(
             leadingIcon = { Icon(painterResource(R.drawable.meal_date), null, Modifier.size(24.dp)) },
         )
         Spacer(Modifier.height(8.dp))
-        PulseText(stringResource(R.string.pulse_mealplan_meal_time), style = PulseTextStyle.Label)
+        PulseText(stringResource(R.string.pulse_mealplan_meal_time), style = PulseTextStyle.BodySmallStrong)
         MealTimeChips(times, draft.timeId, !busy) {
             focus.clearFocus()
             onUpdate(draft.copy(timeId = it.id))

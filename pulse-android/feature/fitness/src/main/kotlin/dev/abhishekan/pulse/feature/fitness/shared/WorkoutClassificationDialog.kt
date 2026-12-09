@@ -40,7 +40,7 @@ internal fun WorkoutClassificationDialog(
     val draft = WorkoutClassification(type, if (hasFocus) focus else "")
     PulseDialog(
         onDismissRequest = onDismiss,
-        title = { PulseText(title, style = PulseTextStyle.Title) },
+        title = { PulseText(title, style = PulseTextStyle.Title4) },
         confirmButton = {
             PulseFormActions(
                 primary = PulseFormAction(stringResource(CoreUiR.string.pulse_ui_save), { onSave(draft) }, enabled = draft.validFocus),

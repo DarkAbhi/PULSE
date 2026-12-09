@@ -59,7 +59,7 @@ internal fun MealRecipePicker(
         confirmButton = {
             PulseButton(stringResource(CoreUiR.string.pulse_ui_cancel), onDismiss, style = PulseButtonStyle.Text)
         },
-        title = { PulseText(stringResource(R.string.pulse_mealplan_recipe_catalog), style = PulseTextStyle.Title) },
+        title = { PulseText(stringResource(R.string.pulse_mealplan_recipe_catalog), style = PulseTextStyle.Title4) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
                 PulseTextField(
@@ -136,7 +136,7 @@ private fun RecipeRow(
             .padding(vertical = PulseTokens.small),
         verticalArrangement = Arrangement.Center,
     ) {
-        PulseText(recipe.name, style = PulseTextStyle.Label)
+        PulseText(recipe.name, style = PulseTextStyle.BodySmallStrong)
         val minutes = recipe.readyInMinutes
         val preparation =
             when {
@@ -146,7 +146,7 @@ private fun RecipeRow(
             }
         val metadata = listOf(recipe.dishType, preparation).filter(String::isNotBlank).joinToString(" · ")
         if (metadata.isNotEmpty()) {
-            PulseText(metadata, style = PulseTextStyle.Body3, color = PulseTheme.colors.textSecondary)
+            PulseText(metadata, style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
         }
     }
 }

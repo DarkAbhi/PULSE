@@ -51,7 +51,7 @@ internal fun QuestStreak(
         PulseText(stringResource(R.string.pulse_quests_streak), Modifier.semantics { heading() }, color = ink)
         PulseText(
             pluralStringResource(R.plurals.pulse_quests_days, streak, streak),
-            style = PulseTextStyle.Heading1,
+            style = PulseTextStyle.Title2,
             color = ink,
         )
         PulseText(stringResource(R.string.pulse_quests_streak_description), color = ink)
@@ -127,10 +127,10 @@ internal fun QuestWeek(
                     PulseText(
                         day.date.dayOfWeek.getDisplayName(TextStyle.NARROW, locale),
                         color = text,
-                        style = PulseTextStyle.Caption,
+                        style = PulseTextStyle.BodyExtraSmall,
                         maxLines = 1,
                     )
-                    PulseText(day.date.dayOfMonth.toString(), color = text, style = PulseTextStyle.Body3, maxLines = 1)
+                    PulseText(day.date.dayOfMonth.toString(), color = text, style = PulseTextStyle.BodySmall, maxLines = 1)
                     PulseText(
                         if (complete) {
                             "✓"
@@ -140,7 +140,7 @@ internal fun QuestWeek(
                             " "
                         },
                         color = text,
-                        style = PulseTextStyle.Caption,
+                        style = PulseTextStyle.BodyExtraSmall,
                     )
                 }
             }
@@ -155,7 +155,7 @@ internal fun QuestTodayXp(
 ) {
     PulseCard(modifier) {
         QuestHeading(R.string.pulse_quests_today_xp)
-        PulseText(stringResource(R.string.pulse_quests_level, progress.level), style = PulseTextStyle.Heading1)
+        PulseText(stringResource(R.string.pulse_quests_level, progress.level), style = PulseTextStyle.Title2)
         PulseText(stringResource(R.string.pulse_quests_xp_progress, progress.todayXp, progress.todayXpTarget))
         if (progress.todayXpTarget > 0) {
             PulseLinearProgressIndicator(
@@ -218,7 +218,7 @@ private fun QuestRow(quest: DailyQuest) {
             .padding(PulseTokens.medium),
         verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny),
     ) {
-        PulseText(stringResource(label), style = PulseTextStyle.Label)
+        PulseText(stringResource(label), style = PulseTextStyle.BodySmallStrong)
         val progress =
             if (quest.id == "sleep_goal") {
                 stringResource(R.string.pulse_quests_sleep_progress, questDuration(quest.progress), questDuration(quest.target))
@@ -232,7 +232,7 @@ private fun QuestRow(quest: DailyQuest) {
                 stringResource(R.string.pulse_quests_hearts, quest.hearts),
                 if (quest.completed) stringResource(R.string.pulse_quests_complete) else stringResource(R.string.pulse_quests_pending),
             ).joinToString(" · "),
-            style = PulseTextStyle.Body3,
+            style = PulseTextStyle.BodySmall,
             color = if (quest.completed) colors.success else colors.action,
         )
     }
@@ -279,7 +279,7 @@ internal fun QuestMedals(bestStreak: Int) {
 internal fun QuestWeekProgress(progress: QuestProgress) {
     PulseCard(Modifier.fillMaxWidth()) {
         QuestHeading(R.string.pulse_quests_week_progress)
-        PulseText(stringResource(R.string.pulse_quests_xp, progress.weekXp), style = PulseTextStyle.Title)
+        PulseText(stringResource(R.string.pulse_quests_xp, progress.weekXp), style = PulseTextStyle.Title4)
         PulseText(stringResource(R.string.pulse_quests_hearts, progress.weekHearts))
         PulseText(stringResource(R.string.pulse_quests_week_active, progress.weekActive))
         PulseText(stringResource(R.string.pulse_quests_level, progress.level))
@@ -288,5 +288,5 @@ internal fun QuestWeekProgress(progress: QuestProgress) {
 
 @Composable
 internal fun QuestHeading(resource: Int) {
-    PulseText(stringResource(resource), Modifier.semantics { heading() }, style = PulseTextStyle.Heading2)
+    PulseText(stringResource(resource), Modifier.semantics { heading() }, style = PulseTextStyle.Title2)
 }

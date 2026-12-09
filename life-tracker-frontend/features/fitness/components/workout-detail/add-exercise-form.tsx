@@ -48,7 +48,7 @@ export function AddExerciseButton() {
   const openForm = useContext(OpenExerciseForm);
 
   return (
-    <PulseButton type="button" variant="primary" size="lg" labelStyle="strong"
+    <PulseButton type="button" variant="primary" size="lg"
       aria-haspopup="dialog" icon={<Plus size={20} aria-hidden="true" />}
       onClick={(event) => openForm(event.currentTarget)}>
       Add exercise
@@ -177,7 +177,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
       {!exercise && <button type="submit" hidden disabled={isPending || searching} />}
       <div>
         <label
-          className="mb-2 block text-body-sm font-medium text-muted-foreground"
+          className="mb-2 block text-body-small-strong text-muted-foreground"
           htmlFor={fieldID}
         >
           Exercise name
@@ -196,7 +196,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
         />
       </div>
 
-      <div className="space-y-3 text-body-sm">
+      <div className="space-y-3 text-body-small">
         <div role="status" className="text-muted-foreground">
           {searching && <p>Searching the exercise catalog…</p>}
           {searchError && <p>{searchError}</p>}
@@ -207,7 +207,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
 
         {catalog && catalog.candidates.length > 0 && (
           <fieldset aria-describedby={`${fieldID}-catalog-help`} className="min-w-0 space-y-2">
-            <legend className="font-semibold text-foreground">Choose an exercise</legend>
+            <legend className="font-medium text-foreground">Choose an exercise</legend>
             <p id={`${fieldID}-catalog-help`} className="pb-1 text-muted-foreground">
               Pick a catalog match to fill in its name and get instructions, or use your own exercise.
             </p>
@@ -222,7 +222,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
                 />
                 <span className="min-w-0 break-words">
                   <span className="block font-medium text-foreground">{candidate.name}</span>
-                  <span className="block text-caption text-muted-foreground">
+                  <span className="block text-body-xs text-muted-foreground">
                     {[candidate.equipment ?? "Equipment unspecified", ...candidate.data.primaryMuscles].join(" · ")}
                   </span>
                 </span>
@@ -235,7 +235,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
               />
               <span>
                 <span className="block font-medium text-foreground">Use my own exercise</span>
-                <span className="block text-caption text-muted-foreground">
+                <span className="block text-body-xs text-muted-foreground">
                   Save the name above as a custom exercise.
                 </span>
               </span>
@@ -261,7 +261,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
       </div>
 
       <fieldset className="min-w-0 space-y-3">
-        <legend className="mb-3 font-bold text-foreground">Sets</legend>
+        <legend className="mb-3 font-medium text-foreground">Sets</legend>
         <div className={`${setEditorRowClass} ${workoutLabelClass}`} aria-hidden="true">
           <span>Set</span><span>Reps</span><span>Weight (kg), optional</span>
         </div>
@@ -297,7 +297,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
             )}
           </div>
         ))}
-        <PulseButton variant="secondary" size="lg" labelStyle="strong"
+        <PulseButton variant="secondary" size="lg"
           icon={<Plus size={18} aria-hidden="true" />}
           onClick={() => setSets((currentSets) => [...currentSets, newSet()])}
           type="button"
@@ -309,7 +309,7 @@ export default function AddExerciseForm({ visitID, exercise, onClose }: AddExerc
       </fieldset>
 
       {error && (
-        <p className="text-body-sm text-destructive" role="alert">
+        <p className="text-body-small text-destructive" role="alert">
           {error}
         </p>
       )}

@@ -83,7 +83,7 @@ internal fun RecentTransactionsTabScreen(
                     section.error?.let { PulseErrorState(it.message, { onAction(RecentTransactionsAction.Retry) }) }
                     section.value?.let { page ->
                         if (currency.isBlank()) {
-                            PulseText(stringResource(R.string.pulse_horizon_currency_unavailable), style = PulseTextStyle.Label)
+                            PulseText(stringResource(R.string.pulse_horizon_currency_unavailable), style = PulseTextStyle.BodySmallStrong)
                         }
                         val recent = page.items.take(5)
                         if (recent.isEmpty()) {

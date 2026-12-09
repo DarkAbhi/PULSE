@@ -11,7 +11,7 @@ export default function ComingUp({ items, vehicleId, timeZone }: { items: Upcomi
       <div className={detail.sectionHeader}>
         <div>
           <h2 id="coming-up-heading" className={detail.sectionTitle}><Gauge className="size-6" aria-hidden="true" /> Overview</h2>
-          <p className="text-muted-foreground mt-1 text-body-sm">Coming up for this vehicle</p>
+          <p className="text-muted-foreground mt-1 text-body-small">Coming up for this vehicle</p>
         </div>
       </div>
       {items.length === 0 ? (
@@ -21,7 +21,7 @@ export default function ComingUp({ items, vehicleId, timeZone }: { items: Upcomi
           <div className={detail.tiles}>
             {items.map((item) => <ReminderCard key={item.kind} item={item} vehicleId={vehicleId} timeZone={timeZone} />)}
           </div>
-          <p className="text-body-sm text-muted-foreground">Uses the active schedule shown for each task. Mileage uses the last recorded reading.</p>
+          <p className="text-body-small text-muted-foreground">Uses the active schedule shown for each task. Mileage uses the last recorded reading.</p>
         </>
       )}
     </section>
@@ -52,19 +52,19 @@ function ReminderCard({ item, vehicleId, timeZone }: { item: UpcomingMaintenance
         <span className="grid size-11 flex-none place-items-center rounded-control bg-garage-service-violet text-white data-[kind=engine_oil]:bg-garage-oil data-[kind=engine_oil]:text-garage-oil-foreground data-[kind=tire_pressure]:bg-brand-cyan data-[kind=tire_pressure]:text-garage-air-foreground" data-kind={item.kind}><Icon className="size-5" aria-hidden="true" /></span>
         <div>
           <h3 className={detail.label}>{title}</h3>
-          <p className="text-body-sm text-muted-foreground">{item.source === "manual" ? "Vehicle manual" : "My intervals"}</p>
+          <p className="text-body-small text-muted-foreground">{item.source === "manual" ? "Vehicle manual" : "My intervals"}</p>
         </div>
       </div>
       <div className="flex flex-col justify-center gap-2">
         <p className={`${detail.metric} ${status === "overdue" ? "text-destructive" : status === "due_soon" ? "text-warning" : ""}`}>{dueText}</p>
         {km != null && item.due_date && days !== 0 && (days == null || days > 0) && (
-          <p className="text-body-sm text-muted-foreground">By <time dateTime={item.due_date}>{formatCalendarDate(item.due_date)}</time></p>
+          <p className="text-body-small text-muted-foreground">By <time dateTime={item.due_date}>{formatCalendarDate(item.due_date)}</time></p>
         )}
         {(item.distance_unavailable || item.status === "needs_odometer") && (
-          <p className="text-body-sm text-muted-foreground">Record an odometer with this task to use its distance interval.</p>
+          <p className="text-body-small text-muted-foreground">Record an odometer with this task to use its distance interval.</p>
         )}
         {pressure && item.last_at && (
-          <p className="text-body-sm text-muted-foreground">Last air fill: <time dateTime={item.last_at}>{formatInstant(item.last_at, timeZone, { dateStyle: "medium" })}</time></p>
+          <p className="text-body-small text-muted-foreground">Last air fill: <time dateTime={item.last_at}>{formatInstant(item.last_at, timeZone, { dateStyle: "medium" })}</time></p>
         )}
         {!pressure && progress != null && (
           <div className="group h-2 overflow-hidden rounded-full bg-chip" data-status={status} role="progressbar" aria-label={`${title} interval elapsed`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>

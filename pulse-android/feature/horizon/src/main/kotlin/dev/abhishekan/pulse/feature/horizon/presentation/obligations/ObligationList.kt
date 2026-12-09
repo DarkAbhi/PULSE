@@ -87,8 +87,8 @@ internal fun ObligationCard(
                     Icon(painterResource(icon), null, Modifier.size(26.dp), tint = colors.textPrimary)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    PulseText(item.name, style = PulseTextStyle.Title3)
-                    PulseText(currencyText(item.amount).asString(), style = PulseTextStyle.Metric)
+                    PulseText(item.name, style = PulseTextStyle.Title5)
+                    PulseText(currencyText(item.amount).asString(), style = PulseTextStyle.Title1)
                     PulseText(
                         stringResource(
                             if (item.dueDay ==
@@ -102,7 +102,7 @@ internal fun ObligationCard(
                             stringResource(if (item.active) R.string.pulse_horizon_active else R.string.pulse_horizon_inactive),
                             item.dueDay ?: 0,
                         ),
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                     if (budgetName !=
@@ -110,7 +110,7 @@ internal fun ObligationCard(
                     ) {
                         PulseText(
                             stringResource(R.string.pulse_horizon_budget_1_s, budgetName),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.textSecondary,
                         )
                     }
@@ -173,24 +173,24 @@ internal fun SubscriptionObligationCard(
                     Icon(painterResource(R.drawable.pulse_obligation_recurring), null, Modifier.size(26.dp), tint = colors.textPrimary)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PulseText(item.name, style = PulseTextStyle.Title3)
+                    PulseText(item.name, style = PulseTextStyle.Title5)
                     Surface(shape = PulseTheme.shapes.medium, color = colors.primarySoft) {
                         PulseText(
                             stringResource(R.string.pulse_horizon_subscription),
                             Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            style = PulseTextStyle.Label,
+                            style = PulseTextStyle.BodySmallStrong,
                             color = colors.onPrimarySoft,
                         )
                     }
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                PulseText(stringResource(R.string.pulse_horizon_subscription_monthly_equivalent), style = PulseTextStyle.Body2)
-                PulseText(currencyText(item.monthlyAmount).asString(), style = PulseTextStyle.Metric)
+                PulseText(stringResource(R.string.pulse_horizon_subscription_monthly_equivalent), style = PulseTextStyle.BodySmall)
+                PulseText(currencyText(item.monthlyAmount).asString(), style = PulseTextStyle.Title1)
                 if (item.cycle == "yearly") {
                     PulseText(
                         stringResource(R.string.pulse_horizon_subscription_yearly_amount, currencyText(item.amount).asString()),
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }
@@ -205,17 +205,17 @@ internal fun SubscriptionObligationCard(
                             )
                         } ?: stringResource(R.string.pulse_horizon_subscription_renewal_unknown)
                     },
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                 )
                 budgetName?.let {
                     PulseText(
                         stringResource(R.string.pulse_horizon_budget_1_s, it),
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }
-                categoryName?.let { PulseText(it, style = PulseTextStyle.Body2, color = colors.textSecondary) }
+                categoryName?.let { PulseText(it, style = PulseTextStyle.BodySmall, color = colors.textSecondary) }
             }
             PulseButton(
                 stringResource(R.string.pulse_horizon_manage_subscription),

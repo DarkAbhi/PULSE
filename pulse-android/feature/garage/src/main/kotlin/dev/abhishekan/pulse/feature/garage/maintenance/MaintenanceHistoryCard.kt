@@ -105,8 +105,8 @@ private fun MaintenanceSummary(
                 contentAlignment = Alignment.Center,
             ) { MaintenanceIcon(R.drawable.garage_service, colors.coral) }
             Column(Modifier.weight(1f)) {
-                PulseText(item.title, Modifier.semantics { heading() }, PulseTextStyle.Heading3)
-                PulseText(UserCurrency.format(item.amount), style = PulseTextStyle.Title2, color = colors.action)
+                PulseText(item.title, Modifier.semantics { heading() }, PulseTextStyle.Title3)
+                PulseText(UserCurrency.format(item.amount), style = PulseTextStyle.Title4, color = colors.action)
             }
         }
         FlowRow(
@@ -123,7 +123,7 @@ private fun MaintenanceSummary(
             }
         }
         if (item.actions.isNotEmpty()) {
-            PulseText(stringResource(R.string.pulse_garage_work_performed), style = PulseTextStyle.Title3)
+            PulseText(stringResource(R.string.pulse_garage_work_performed), style = PulseTextStyle.Title5)
             item.actions.forEach { action ->
                 PulseText(
                     stringResource(
@@ -131,19 +131,19 @@ private fun MaintenanceSummary(
                         garageOption(action.component),
                         garageOption(action.action),
                     ),
-                    style = PulseTextStyle.Label,
+                    style = PulseTextStyle.BodySmallStrong,
                 )
                 if (action.description.isNotBlank()) {
                     PulseText(
                         action.description,
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }
             }
         }
-        item.provider?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.Body2, color = colors.textSecondary) }
-        item.notes?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.Body2, color = colors.textSecondary) }
+        item.provider?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.BodySmall, color = colors.textSecondary) }
+        item.notes?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.BodySmall, color = colors.textSecondary) }
         MaintenanceDivider()
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             PulseButton(
@@ -196,7 +196,7 @@ private fun MaintenanceReceipts(
             PulseText(
                 stringResource(R.string.pulse_garage_receipts_count, item.receipts.size),
                 Modifier.semantics { heading() }.padding(vertical = PulseTokens.small),
-                PulseTextStyle.Title2,
+                PulseTextStyle.Title4,
             )
             PulseButton(
                 stringResource(R.string.pulse_garage_attach),
@@ -210,7 +210,7 @@ private fun MaintenanceReceipts(
         if (item.receipts.isEmpty()) {
             PulseText(
                 stringResource(R.string.pulse_garage_no_receipts_attached),
-                style = PulseTextStyle.Body2,
+                style = PulseTextStyle.BodySmall,
                 color = colors.textSecondary,
             )
         }
@@ -241,7 +241,7 @@ private fun MaintenanceReceipts(
             PulseText(
                 stringResource(R.string.pulse_garage_up_to_10_mb_per_file_your_saved_record),
                 Modifier.weight(1f),
-                PulseTextStyle.Caption,
+                PulseTextStyle.BodyExtraSmall,
                 color = colors.textSecondary,
             )
         }
@@ -278,10 +278,10 @@ private fun MaintenanceReceiptRow(
                 contentAlignment = Alignment.Center,
             ) { MaintenanceIcon(R.drawable.garage_document, colors.info) }
             Column(Modifier.weight(1f)) {
-                PulseText(receipt.name, style = PulseTextStyle.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                PulseText(receipt.name, style = PulseTextStyle.BodySmallStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 PulseText(
                     Formatter.formatShortFileSize(LocalContext.current, receipt.size),
-                    style = PulseTextStyle.Caption,
+                    style = PulseTextStyle.BodyExtraSmall,
                     color = colors.textSecondary,
                 )
             }
@@ -326,7 +326,7 @@ private fun MaintenanceBadge(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) MaintenanceIcon(icon, colors.textSecondary)
-        PulseText(label, style = PulseTextStyle.Label2, color = if (accented) colors.action else colors.textSecondary)
+        PulseText(label, style = PulseTextStyle.BodyExtraSmallStrong, color = if (accented) colors.action else colors.textSecondary)
     }
 }
 

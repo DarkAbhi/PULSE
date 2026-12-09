@@ -56,7 +56,7 @@ internal fun DashboardRecentActivity(
         PulseText(
             stringResource(R.string.pulse_home_recent_activity),
             Modifier.semantics { heading() },
-            PulseTextStyle.Heading2,
+            PulseTextStyle.Title2,
         )
         PulseCard(Modifier.fillMaxWidth()) {
             when {
@@ -112,13 +112,13 @@ private fun DashboardActivityRow(
                 Icon(painterResource(icon), null, Modifier.size(24.dp), tint = colors.action)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                PulseText(title, style = PulseTextStyle.Label)
+                PulseText(title, style = PulseTextStyle.BodySmallStrong)
                 if (description.isNotBlank()) {
-                    PulseText(description, style = PulseTextStyle.Body3, color = colors.textSecondary)
+                    PulseText(description, style = PulseTextStyle.BodySmall, color = colors.textSecondary)
                 }
-                if (!dateBesideText) PulseText(date, style = PulseTextStyle.Caption, color = colors.textSecondary)
+                if (!dateBesideText) PulseText(date, style = PulseTextStyle.BodyExtraSmall, color = colors.textSecondary)
             }
-            if (dateBesideText) PulseText(date, style = PulseTextStyle.Caption, color = colors.textSecondary)
+            if (dateBesideText) PulseText(date, style = PulseTextStyle.BodyExtraSmall, color = colors.textSecondary)
         }
     }
 }

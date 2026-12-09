@@ -40,9 +40,9 @@ internal fun VehicleIdentityHeader(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
             val makeAndModel = listOf(data.makeName, data.modelName).filter(String::isNotBlank).joinToString(" ")
             if (makeAndModel.isNotBlank()) {
-                PulseText(makeAndModel, Modifier.semantics { heading() }, PulseTextStyle.Heading3)
+                PulseText(makeAndModel, Modifier.semantics { heading() }, PulseTextStyle.Title3)
             }
-            PulseText(garageOption(data.vehicleKind), style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary)
+            PulseText(garageOption(data.vehicleKind), style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
             if (data.vehicleKind == "unknown") {
                 PulseText(stringResource(R.string.pulse_garage_classify_hint), color = PulseTheme.colors.textSecondary)
             }

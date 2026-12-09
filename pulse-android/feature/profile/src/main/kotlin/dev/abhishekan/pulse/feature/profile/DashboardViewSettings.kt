@@ -32,7 +32,7 @@ internal fun DashboardViewSettings() {
     var failure by remember { mutableStateOf<Failure?>(null) }
     val scope = rememberCoroutineScope()
     PulseCard(Modifier.fillMaxWidth()) {
-        PulseText(stringResource(R.string.pulse_profile_dashboard_view), style = PulseTextStyle.Title)
+        PulseText(stringResource(R.string.pulse_profile_dashboard_view), style = PulseTextStyle.Title4)
         Column(Modifier.selectableGroup()) {
             listOf(false, true).forEach { option ->
                 PulseRadioButton(

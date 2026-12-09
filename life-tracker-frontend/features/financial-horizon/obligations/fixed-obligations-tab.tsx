@@ -198,12 +198,12 @@ export default function FixedObligationsTab({
 
           <form onSubmit={onSaveDeduction} className="mt-5 grid gap-4 sm:grid-cols-2">
             {error && (
-              <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-body-sm text-destructive sm:col-span-2">
+              <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-body-small text-destructive sm:col-span-2">
                 {error}
               </p>
             )}
             <div className="space-y-1">
-              <label htmlFor={`${titleId}-name`} className="text-label-sm font-semibold text-muted-foreground">Title / Name</label>
+              <label htmlFor={`${titleId}-name`} className="text-body-xs-strong text-muted-foreground">Title / Name</label>
               <input
                 id={`${titleId}-name`}
                 autoFocus
@@ -212,17 +212,17 @@ export default function FixedObligationsTab({
                 placeholder="e.g. Apartment Rent, SIP"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 text-body-sm text-foreground"
+                className="w-full px-3 py-2 text-body-small text-foreground"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor={`${titleId}-category`} className="text-label-sm font-semibold text-muted-foreground">Category</label>
+              <label htmlFor={`${titleId}-category`} className="text-body-xs-strong text-muted-foreground">Category</label>
               <PulseSelect
                 id={`${titleId}-category`}
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 text-body-sm text-foreground"
+                className="w-full px-3 py-2 text-body-small text-foreground"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -233,7 +233,7 @@ export default function FixedObligationsTab({
             </div>
 
             <div className="space-y-1">
-              <label htmlFor={`${titleId}-amount`} className="text-label-sm font-semibold text-muted-foreground">Monthly Amount ({currencySymbol(summary.currency)})</label>
+              <label htmlFor={`${titleId}-amount`} className="text-body-xs-strong text-muted-foreground">Monthly Amount ({currencySymbol(summary.currency)})</label>
               <input
                 id={`${titleId}-amount`}
                 type="number"
@@ -243,12 +243,12 @@ export default function FixedObligationsTab({
                 placeholder="0.00"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full px-3 py-2 text-body-sm text-foreground"
+                className="w-full px-3 py-2 text-body-small text-foreground"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor={`${titleId}-due-day`} className="text-label-sm font-semibold text-muted-foreground">Due Day (1-31, optional)</label>
+              <label htmlFor={`${titleId}-due-day`} className="text-body-xs-strong text-muted-foreground">Due Day (1-31, optional)</label>
               <input
                 id={`${titleId}-due-day`}
                 type="number"
@@ -257,17 +257,17 @@ export default function FixedObligationsTab({
                 placeholder="e.g. 5"
                 value={dueDay}
                 onChange={(e) => setDueDay(e.target.value)}
-                className="w-full px-3 py-2 text-body-sm text-foreground"
+                className="w-full px-3 py-2 text-body-small text-foreground"
               />
             </div>
 
             <div className="space-y-1 sm:col-span-2">
-              <label htmlFor={`${titleId}-budget`} className="text-label-sm font-semibold text-muted-foreground">Link to Monthly Budget (Optional)</label>
+              <label htmlFor={`${titleId}-budget`} className="text-body-xs-strong text-muted-foreground">Link to Monthly Budget (Optional)</label>
               <PulseSelect
                 id={`${titleId}-budget`}
                 value={selectedBudgetId ?? ""}
                 onChange={(e) => setSelectedBudgetId(e.target.value ? parseInt(e.target.value, 10) : null)}
-                className="w-full px-3 py-2 text-body-sm text-foreground"
+                className="w-full px-3 py-2 text-body-small text-foreground"
               >
                 <option value="">-- No Budget Link --</option>
                 {(summary.budgets ?? []).map((b) => (
@@ -299,8 +299,8 @@ export default function FixedObligationsTab({
       {filteredDeductions.length === 0 && filteredSubscriptions.length === 0 ? (
         <HorizonEmpty>
           <Icon name="receipt" className="mx-auto h-10 w-10 text-muted-foreground opacity-50" />
-          <h3 className="mt-3 text-body-md font-semibold text-foreground">No fixed obligations found</h3>
-          <p className="mt-1 max-w-prose text-body-sm text-muted-foreground">
+          <h3 className="mt-3 text-body-base-strong text-foreground">No fixed obligations found</h3>
+          <p className="mt-1 max-w-prose text-body-small text-muted-foreground">
             Add your rent, SIP investments, bills, or debt EMIs to calculate your exact baseline.
           </p>
           <HorizonAction
@@ -332,10 +332,10 @@ export default function FixedObligationsTab({
                       <IconComponent className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-foreground text-body-md leading-tight">
+                      <h4 className="text-foreground text-body-base-strong">
                         {item.name}
                       </h4>
-                      <span className="text-caption text-muted-foreground capitalize">
+                      <span className="text-body-xs text-muted-foreground capitalize">
                         {catCfg.label}
                       </span>
                     </div>
@@ -354,8 +354,8 @@ export default function FixedObligationsTab({
 
                 <div className="mt-4 flex items-baseline justify-between">
                   <div>
-                    <span className="text-caption text-muted-foreground">Monthly Amount</span>
-                    <p className="text-title-lg font-bold text-foreground">
+                    <span className="text-body-xs text-muted-foreground">Monthly Amount</span>
+                    <p className="text-title-4 text-foreground">
                       {formatMoney(item.amount, summary.currency)}
                     </p>
                   </div>
@@ -412,7 +412,7 @@ export default function FixedObligationsTab({
                         <Tv className="h-5 w-5" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-foreground text-body-md leading-tight">
+                        <h4 className="text-foreground text-body-base-strong">
                           {sub.name}
                         </h4>
                         <div className="flex items-center gap-1.5 mt-0.5">
@@ -431,12 +431,12 @@ export default function FixedObligationsTab({
 
                   <div className="mt-4 flex items-baseline justify-between">
                     <div>
-                      <span className="text-caption text-muted-foreground">Monthly Equivalent</span>
-                      <p className="text-title-lg font-bold text-foreground">
+                      <span className="text-body-xs text-muted-foreground">Monthly Equivalent</span>
+                      <p className="text-title-4 text-foreground">
                         {formatMoney(monthlyAmount, summary.currency)}
                       </p>
                       {sub.billing_cycle === "yearly" && (
-                        <span className="text-caption text-muted-foreground block mt-0.5">
+                        <span className="text-body-xs text-muted-foreground block mt-0.5">
                           ({formatMoney(sub.amount, summary.currency)}/year)
                         </span>
                       )}
@@ -460,7 +460,7 @@ export default function FixedObligationsTab({
                   )}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-divider pt-3 text-caption">
+                <div className="mt-4 flex items-center justify-between border-t border-divider pt-3 text-body-xs">
                   <span className="text-muted-foreground italic truncate max-w-[150px]">
                     {sub.category_name ?? "Recurring Subscription"}
                   </span>

@@ -92,7 +92,7 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
 
   return <>
     {times.map(time => (
-      <span key={time.id} className={`${pillClass} border-transparent pr-0.5 pl-4 font-semibold wrap-anywhere ${gradientClass}`}>
+      <span key={time.id} className={`${pillClass} border-transparent pr-0.5 pl-4 font-medium wrap-anywhere ${gradientClass}`}>
         <span>{time.name}</span>
         <PulseIconButton className="shrink-0 [--foreground:white] [--muted-foreground:white] [--secondary:transparent]" type="button" aria-label={`Delete ${time.name}`}
           onClick={() => { setDeleteError(""); setMealTimeToDelete(time); }}>
@@ -100,7 +100,7 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
         </PulseIconButton>
       </span>
     ))}
-    <PulseButton variant="outline" size="lg" labelStyle="strong" className="max-w-full border-dashed text-left hover:border-(--meal-accent)" type="button"
+    <PulseButton variant="outline" size="lg" className="max-w-full border-dashed text-left hover:border-(--meal-accent)" type="button"
       onClick={handleOpenAddMealTime} icon={<Plus className="size-4 shrink-0" aria-hidden="true" />}>
       Add custom meal time
     </PulseButton>
@@ -124,7 +124,7 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
 
             {mealTimeModalError && (
               <div
-                className="mb-4 rounded-lg bg-destructive/10 p-3 text-caption text-destructive"
+                className="mb-4 rounded-lg bg-destructive/10 p-3 text-body-xs text-destructive"
                 role="alert"
               >
                 {mealTimeModalError}
@@ -135,7 +135,7 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
               <div>
                 <label
                   htmlFor="meal-time-name-input"
-                  className="block text-label-md text-foreground mb-1"
+                  className="block text-body-small-strong text-foreground mb-1"
                 >
                   Meal time name
                 </label>
@@ -147,7 +147,7 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
                   value={newMealTimeName}
                   onChange={(e) => setNewMealTimeName(e.target.value)}
                   placeholder="e.g. Afternoon snack"
-                  className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-sm text-foreground placeholder:text-muted-foreground"
+                  className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-small text-foreground placeholder:text-muted-foreground"
                 />
               </div>
 
@@ -155,7 +155,7 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
                 <div>
                   <label
                     htmlFor="start-time-input"
-                    className="block text-label-md text-foreground mb-1"
+                    className="block text-body-small-strong text-foreground mb-1"
                   >
                     Starts
                   </label>
@@ -164,13 +164,13 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
                     type="time"
                     value={newStartTime}
                     onChange={(e) => setNewStartTime(e.target.value)}
-                    className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-sm text-foreground"
+                    className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-small text-foreground"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="end-time-input"
-                    className="block text-label-md text-foreground mb-1"
+                    className="block text-body-small-strong text-foreground mb-1"
                   >
                     Ends
                   </label>
@@ -179,7 +179,7 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
                     type="time"
                     value={newEndTime}
                     onChange={(e) => setNewEndTime(e.target.value)}
-                    className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-sm text-foreground"
+                    className="min-h-11 w-full min-w-0 rounded-lg bg-secondary px-3 py-2 text-body-small text-foreground"
                   />
                 </div>
               </div>

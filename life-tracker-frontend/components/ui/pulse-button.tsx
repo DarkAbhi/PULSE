@@ -12,7 +12,6 @@ export type PulseButtonSize = "sm" | "md" | "lg" | "xl" | "touch";
 export interface PulseButtonProps extends ComponentPropsWithRef<"button"> {
   variant?: PulseButtonVariant;
   size?: PulseButtonSize;
-  labelStyle?: "default" | "strong";
   icon?: ReactNode;
   iconPosition?: "start" | "end";
 }
@@ -42,15 +41,15 @@ const sizes: Record<PulseButtonSize, string> = {
 
 /** Shared pill-shaped button for labelled actions; use PulseIconButton for icon-only actions. Native button props, including onClick and type, pass through. */
 export default function PulseButton(
-  { children, className = "", icon, iconPosition = "start", size = "md", labelStyle = "default", variant = "primary", ...props }: PulseButtonProps,
+  { children, className = "", icon, iconPosition = "start", size = "md", variant = "primary", ...props }: PulseButtonProps,
 ) {
-  const labelSize = labelStyle === "strong" ? "text-label-md" : size === "sm" ? "text-caption" : "text-body-sm";
-  const weight = labelStyle === "strong" ? "font-bold" : "font-semibold";
+  // Every button label uses the fixed button style; compact buttons use the small strong body style.
+  const labelSize = size === "sm" ? "text-body-small-strong" : "text-button";
 
   return (
     <button
       {...props}
-      className={`inline-flex items-center justify-center rounded-full transition motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 ${weight} ${sizes[size]} ${labelSize} ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full transition motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 ${sizes[size]} ${labelSize} ${variants[variant]} ${className}`}
     >
       {iconPosition === "start" && icon}
       {children}

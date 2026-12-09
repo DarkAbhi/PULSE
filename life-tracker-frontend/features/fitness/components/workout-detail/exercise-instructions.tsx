@@ -22,7 +22,7 @@ export default function ExerciseInstructions({ name, metadata, instructions }: {
 
   return (
     <>
-      <PulseButton type="button" variant="secondary" size="lg" labelStyle="strong"
+      <PulseButton type="button" variant="secondary" size="lg"
         aria-haspopup="dialog" onClick={() => dialogRef.current?.showModal()}
         icon={<Info size={18} aria-hidden="true" />}>
         Instructions
@@ -40,13 +40,13 @@ export default function ExerciseInstructions({ name, metadata, instructions }: {
           )}
           {instructions.length > 0 ? (
             <ol className="grid gap-3.5 [counter-reset:step]">
-              {instructions.map((step, index) => <li key={index} className="flex items-start gap-3.5 [counter-increment:step] before:grid before:size-8 before:flex-none before:place-items-center before:rounded-full before:bg-(image:--workout-step-gradient) before:text-body-sm before:font-bold before:text-white before:content-[counter(step)]">
+              {instructions.map((step, index) => <li key={index} className="flex items-start gap-3.5 [counter-increment:step] before:grid before:size-8 before:flex-none before:place-items-center before:rounded-full before:bg-(image:--workout-step-gradient) before:text-body-small before:font-medium before:text-white before:content-[counter(step)]">
                   {step}
                 </li>)}
             </ol>
           ) : <p className="text-muted-foreground">No instructions are available for this exercise.</p>}
           <form method="dialog">
-            <PulseButton type="submit" variant="primary" size="lg" labelStyle="strong" className="w-full">Got it</PulseButton>
+            <PulseButton type="submit" variant="primary" size="lg" className="w-full">Got it</PulseButton>
           </form>
         </div>
       </dialog>

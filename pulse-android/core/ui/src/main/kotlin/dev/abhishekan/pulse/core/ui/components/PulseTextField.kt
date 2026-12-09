@@ -32,7 +32,7 @@ fun PulseTextField(
     leadingIcon: (@Composable () -> Unit)? = null,
     placeholder: (@Composable () -> Unit)? = null,
     supportingText: (@Composable () -> Unit)? = null,
-    textStyle: TextStyle = PulseTheme.typography.body1,
+    textStyle: TextStyle = PulseTheme.typography.bodyBase,
     labelAbove: Boolean = false,
     accessibilityLabel: String = label,
     singleLine: Boolean = true,
@@ -90,7 +90,7 @@ fun PulseTextField(
     }
     if (labelAbove) {
         Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-            PulseText(label, style = PulseTextStyle.Label)
+            PulseText(label, style = PulseTextStyle.BodySmallStrong)
             field()
         }
     } else {

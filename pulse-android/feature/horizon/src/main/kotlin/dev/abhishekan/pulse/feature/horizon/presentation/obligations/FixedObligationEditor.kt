@@ -104,7 +104,7 @@ internal fun FixedObligationEditor(
                         )
                     })
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PulseText(stringResource(R.string.pulse_horizon_obligation_category), style = PulseTextStyle.Label)
+                        PulseText(stringResource(R.string.pulse_horizon_obligation_category), style = PulseTextStyle.BodySmallStrong)
                         if (wide) {
                             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 categories
@@ -286,7 +286,7 @@ private fun ObligationCategory(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 badge()
-                PulseText(horizonOption(category), style = PulseTextStyle.Body2)
+                PulseText(horizonOption(category), style = PulseTextStyle.BodySmall)
             }
         } else {
             Column(
@@ -295,7 +295,7 @@ private fun ObligationCategory(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 badge()
-                PulseText(horizonOption(category), style = PulseTextStyle.Body2)
+                PulseText(horizonOption(category), style = PulseTextStyle.BodySmall)
             }
         }
     }

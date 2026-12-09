@@ -19,8 +19,8 @@ type Story = StoryObj<typeof meta>;
 function CardContent({ muted = true }: { muted?: boolean }) {
   return (
     <>
-      <h2 className="text-lg font-bold">Today’s workout</h2>
-      <p className={`mt-1 text-sm ${muted ? "text-muted-foreground" : "opacity-85"}`}>Upper body · 6 exercises</p>
+      <h2 className="text-title-5">Today’s workout</h2>
+      <p className={`mt-1 text-body-small ${muted ? "text-muted-foreground" : "opacity-85"}`}>Upper body · 6 exercises</p>
     </>
   );
 }

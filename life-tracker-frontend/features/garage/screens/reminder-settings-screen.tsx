@@ -10,15 +10,15 @@ export async function ReminderSettingsScreen({ vehicleId: id }: { vehicleId: str
     <>
       <TopAppBar backHref={`/garage/${id}?tab=maintenance`} backLabel="Back to Maintenance" />
       <header className="mt-4 border-b border-divider pb-5 sm:pb-6">
-        <p className="break-words text-body-sm font-medium text-muted-foreground">{vehicle.vehicle_name}</p>
-        <h1 className="mt-1 text-headline-md sm:text-headline-lg">Reminder settings</h1>
-        <p className="mt-2 max-w-xl text-body-sm text-muted-foreground sm:text-body-md">
+        <p className="break-words text-body-small-strong text-muted-foreground">{vehicle.vehicle_name}</p>
+        <h1 className="mt-1 text-title-2">Reminder settings</h1>
+        <p className="mt-2 max-w-xl text-body-small text-muted-foreground sm:text-body-base">
           Review the active intervals for this vehicle and choose when each reminder comes due.
         </p>
       </header>
 
       {settings.length === 0 ? (
-        <PulseCard padding="sm" className="mt-5 text-body-sm text-muted-foreground">No reminder settings are available for this vehicle.</PulseCard>
+        <PulseCard padding="sm" className="mt-5 text-body-small text-muted-foreground">No reminder settings are available for this vehicle.</PulseCard>
       ) : (
         <ul className="mt-5 grid gap-3">
           {settings.map((setting) => {
@@ -36,10 +36,10 @@ export async function ReminderSettingsScreen({ vehicleId: id }: { vehicleId: str
                   <span className="col-start-1 row-span-2 row-start-1 grid size-11 place-items-center rounded-xl bg-accent text-accent-foreground sm:row-span-1">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <h2 className="col-start-2 row-start-1 font-semibold">{title}</h2>
+                  <h2 className="col-start-2 row-start-1 font-medium">{title}</h2>
                   <div className="col-start-2 row-start-2 sm:col-start-3 sm:row-start-1">
-                    <p className="text-label-md tabular-nums">{limits ? `Every ${limits}` : "No interval set"}</p>
-                    <p className="mt-0.5 text-caption text-muted-foreground">{fromManual ? "Vehicle manual" : "My intervals"}</p>
+                    <p className="text-body-small-strong tabular-nums">{limits ? `Every ${limits}` : "No interval set"}</p>
+                    <p className="mt-0.5 text-body-xs text-muted-foreground">{fromManual ? "Vehicle manual" : "My intervals"}</p>
                   </div>
                   <ChevronRight className="col-start-3 row-span-2 row-start-1 size-5 text-muted-foreground sm:col-start-4 sm:row-span-1" aria-hidden="true" />
                 </PulseCardLink>

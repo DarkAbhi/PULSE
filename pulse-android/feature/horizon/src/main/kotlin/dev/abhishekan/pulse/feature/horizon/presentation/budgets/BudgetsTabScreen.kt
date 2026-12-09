@@ -49,7 +49,7 @@ internal fun BudgetsTabScreen(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(PulseTokens.small),
     ) {
-        PulseText(stringResource(R.string.pulse_horizon_budgets_heading), style = PulseTextStyle.Heading2)
+        PulseText(stringResource(R.string.pulse_horizon_budgets_heading), style = PulseTextStyle.Title2)
         PulseButton(
             stringResource(R.string.pulse_horizon_add_budget),
             { onAction(BudgetsTabAction.Add) },

@@ -95,7 +95,7 @@ internal fun VehicleEditor(
                     PulseText(
                         stringResource(R.string.pulse_garage_vehicle_step, step + 1, stringResource(stepLabels[step])),
                         Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }
@@ -105,11 +105,11 @@ internal fun VehicleEditor(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(spacing.medium),
                     ) {
-                        PulseText(stringResource(titles[step]), Modifier.weight(1f).semantics { heading() }, PulseTextStyle.Heading1)
+                        PulseText(stringResource(titles[step]), Modifier.weight(1f).semantics { heading() }, PulseTextStyle.Title2)
                         stepText()
                     }
                 } else {
-                    PulseText(stringResource(titles[step]), Modifier.semantics { heading() }, PulseTextStyle.Heading1)
+                    PulseText(stringResource(titles[step]), Modifier.semantics { heading() }, PulseTextStyle.Title2)
                     stepText()
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing.small)) {
@@ -221,8 +221,8 @@ internal fun VehicleEditor(
                                 horizontalArrangement = Arrangement.spacedBy(spacing.medium),
                             ) {
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.small)) {
-                                    PulseText(stringResource(R.string.pulse_garage_review), style = PulseTextStyle.Label)
-                                    PulseText(draft["name"], style = PulseTextStyle.Title)
+                                    PulseText(stringResource(R.string.pulse_garage_review), style = PulseTextStyle.BodySmallStrong)
+                                    PulseText(draft["name"], style = PulseTextStyle.Title4)
                                     VehicleDraftSummary(draft)
                                 }
                                 PulseButton(
@@ -270,7 +270,7 @@ internal fun VehicleOptions(
 ) {
     val spacing = PulseTheme.spacing
     Column(verticalArrangement = Arrangement.spacedBy(spacing.small)) {
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val columns =
                 when {

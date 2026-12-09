@@ -105,7 +105,7 @@ fun PulseButton(
         PulseText(
             text,
             modifier = if (trailingIcon != null) Modifier.weight(1f, fill = false) else Modifier,
-            style = PulseTextStyle.Label,
+            style = PulseTextStyle.Button,
             textAlign = textAlign,
         )
         if (trailingIcon != null && !loading) {

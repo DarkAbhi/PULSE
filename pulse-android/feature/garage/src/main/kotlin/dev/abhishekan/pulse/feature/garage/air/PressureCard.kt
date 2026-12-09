@@ -66,11 +66,11 @@ internal fun PressureCard(
                 PulseText(
                     stringResource(R.string.pulse_garage_a_little_air_a_smoother_ride),
                     Modifier.semantics { heading() },
-                    if (prominent) PulseTextStyle.Heading3 else PulseTextStyle.Title2,
+                    if (prominent) PulseTextStyle.Title3 else PulseTextStyle.Title4,
                 )
                 PulseText(
                     stringResource(R.string.pulse_garage_target_tire_pressure_psi),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = PulseTheme.colors.textSecondary,
                 )
             }
@@ -79,13 +79,13 @@ internal fun PressureCard(
                 PulseText(
                     stringResource(R.string.pulse_garage_front),
                     Modifier.weight(.3f),
-                    PulseTextStyle.Body2,
+                    PulseTextStyle.BodySmall,
                     color = PulseTheme.colors.textSecondary,
                 )
                 PulseText(
                     stringResource(R.string.pulse_garage_rear),
                     Modifier.weight(.3f),
-                    PulseTextStyle.Body2,
+                    PulseTextStyle.BodySmall,
                     color = PulseTheme.colors.textSecondary,
                 )
             }
@@ -118,7 +118,7 @@ internal fun PressureCard(
                 )
         PulseDialog(
             onDismissRequest = { confirmFill = false },
-            title = { PulseText(stringResource(R.string.pulse_garage_confirm_air_fill_title), style = PulseTextStyle.Title) },
+            title = { PulseText(stringResource(R.string.pulse_garage_confirm_air_fill_title), style = PulseTextStyle.Title4) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
                     PulseText(stringResource(R.string.pulse_garage_confirm_air_fill_message))
@@ -175,11 +175,11 @@ private fun PressureTableRow(
         PulseText(
             label,
             Modifier.weight(1f),
-            PulseTextStyle.Title3,
+            PulseTextStyle.Title5,
             color = if (highlighted) PulseTheme.colors.action else PulseTheme.colors.textPrimary,
         )
-        PulseText(front, Modifier.weight(.3f), PulseTextStyle.Title3)
-        PulseText(rear, Modifier.weight(.3f), PulseTextStyle.Title3)
+        PulseText(front, Modifier.weight(.3f), PulseTextStyle.Title5)
+        PulseText(rear, Modifier.weight(.3f), PulseTextStyle.Title5)
     }
 }
 
@@ -203,7 +203,7 @@ private fun PressureValues(
             Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.medium)) {
                 PulseText(
                     label,
-                    style = PulseTextStyle.Title3,
+                    style = PulseTextStyle.Title5,
                     color = if (highlighted) PulseTheme.colors.action else PulseTheme.colors.textSecondary,
                 )
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -227,17 +227,21 @@ private fun PressureValues(
             val stacked = LocalDensity.current.fontScale > 1.3f || maxWidth < 200.dp
             val values: @Composable () -> Unit = {
                 Column(horizontalAlignment = Alignment.End) {
-                    PulseText(stringResource(R.string.pulse_garage_front), style = PulseTextStyle.Caption)
-                    PulseText(front, style = PulseTextStyle.Metric)
+                    PulseText(stringResource(R.string.pulse_garage_front), style = PulseTextStyle.BodyExtraSmall)
+                    PulseText(front, style = PulseTextStyle.Title1)
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    PulseText(stringResource(R.string.pulse_garage_rear), style = PulseTextStyle.Caption)
-                    PulseText(rear, style = PulseTextStyle.Metric)
+                    PulseText(stringResource(R.string.pulse_garage_rear), style = PulseTextStyle.BodyExtraSmall)
+                    PulseText(rear, style = PulseTextStyle.Title1)
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
                 if (stacked) {
-                    PulseText(label, style = PulseTextStyle.Label, color = if (highlighted) PulseTheme.colors.action else Color.Unspecified)
+                    PulseText(
+                        label,
+                        style = PulseTextStyle.BodySmallStrong,
+                        color = if (highlighted) PulseTheme.colors.action else Color.Unspecified,
+                    )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { values() }
                 } else {
                     Row(
@@ -248,7 +252,7 @@ private fun PressureValues(
                         PulseText(
                             label,
                             Modifier.weight(1f),
-                            PulseTextStyle.Label,
+                            PulseTextStyle.BodySmallStrong,
                             color = if (highlighted) PulseTheme.colors.action else Color.Unspecified,
                         )
                         values()
@@ -265,7 +269,7 @@ private fun PressureMetric(
     value: String,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-        PulseText(label, style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary)
-        PulseText(value, style = PulseTextStyle.DisplayXL)
+        PulseText(label, style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
+        PulseText(value, style = PulseTextStyle.Title1)
     }
 }

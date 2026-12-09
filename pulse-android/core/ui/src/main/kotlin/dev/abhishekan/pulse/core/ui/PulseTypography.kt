@@ -1,18 +1,20 @@
 package dev.abhishekan.pulse.core.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.em
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 
 /*
- * Bricolage Grotesque everywhere, as on the web. This scale is shared with the web: each style
- * matches a role in life-tracker-frontend/DESIGN.md "Typography" and a text-* utility in
- * app/globals.css. Change both platforms together.
+ * Bricolage Grotesque everywhere, as on the web. This is a fixed set of styles shared with
+ * the web: each style matches a text-* utility in life-tracker-frontend/app/globals.css and a
+ * row in life-tracker-frontend/DESIGN.md "Typography". Change both platforms together, and
+ * use a style as-is instead of copying it with a different size, weight or line height.
  * The bundled file is the variable font (opsz, wdth, wght). Browsers pick the optical
  * size from the font size automatically; Android does not, so text and display
  * families pin a representative optical size.
@@ -35,109 +37,54 @@ private val textWeights = listOf(FontWeight.Normal, FontWeight.Medium, FontWeigh
 private val interfaceFont = FontFamily(textWeights.map { bricolage(it, opticalSize = 14f) })
 private val displayFont = FontFamily(textWeights.map { bricolage(it, opticalSize = 48f) })
 
-private val headingTracking = (-0.025).em
-private val displayTracking = (-0.035).em
+private fun style(
+    family: FontFamily,
+    size: Int,
+    lineHeight: Int,
+    weight: FontWeight,
+) = TextStyle(fontFamily = family, fontWeight = weight, fontSize = size.sp, lineHeight = lineHeight.sp, letterSpacing = 0.sp)
 
 @Immutable
 class PulseTypeScale {
-    // display-xl / display-lg / display-md
-    val displayXL =
-        TextStyle(
-            fontFamily = displayFont,
-            fontSize = 64.sp,
-            lineHeight = 68.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = displayTracking,
-            fontFeatureSettings = "tnum",
-        )
-    val displayLarge =
-        TextStyle(
-            fontFamily = displayFont,
-            fontSize = 48.sp,
-            lineHeight = 52.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = displayTracking,
-            fontFeatureSettings = "tnum",
-        )
-    val displayMedium =
-        TextStyle(
-            fontFamily = displayFont,
-            fontSize = 40.sp,
-            lineHeight = 44.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = displayTracking,
-            fontFeatureSettings = "tnum",
-        )
+    // Titles: SemiBold, largest first. title1 is the largest size in the system.
+    val title1 = style(displayFont, 44, 60, FontWeight.SemiBold)
+    val title2 = style(displayFont, 32, 40, FontWeight.SemiBold)
+    val title3 = style(interfaceFont, 24, 32, FontWeight.SemiBold)
+    val title4 = style(interfaceFont, 20, 28, FontWeight.SemiBold)
+    val title5 = style(interfaceFont, 18, 24, FontWeight.SemiBold)
 
-    // headline-lg / headline-md / headline-sm
-    val heading1 =
-        TextStyle(
-            fontFamily = displayFont,
-            fontSize = 36.sp,
-            lineHeight = 40.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = headingTracking,
-        )
-    val heading2 =
-        TextStyle(
-            fontFamily = displayFont,
-            fontSize = 30.sp,
-            lineHeight = 36.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = headingTracking,
-        )
-    val heading3 =
-        TextStyle(
-            fontFamily = interfaceFont,
-            fontSize = 24.sp,
-            lineHeight = 32.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = headingTracking,
-        )
+    // Labels of PulseButton.
+    val button = style(interfaceFont, 16, 28, FontWeight.SemiBold)
 
-    // title-xl / title-lg / title-md
-    val title1 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
-    val title2 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
-    val title3 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
-
-    // body-md / body-sm / body-xs
-    val body1 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal, letterSpacing = 0.sp)
-    val body2 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal, letterSpacing = 0.sp)
-    val body3 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal, letterSpacing = 0.sp)
-
-    // label-md / label-sm / caption
-    val label1 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp)
-    val label2 =
-        TextStyle(fontFamily = interfaceFont, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.sp)
-    val caption =
-        TextStyle(fontFamily = interfaceFont, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Normal, letterSpacing = 0.sp)
-
-    // label-caps
-    val overline =
-        TextStyle(
-            fontFamily = interfaceFont,
-            fontSize = 13.sp,
-            lineHeight = 18.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.04.em,
-        )
-
-    // editorial: the web has no serif, so editorial headlines use the display face.
-    val editorial =
-        TextStyle(
-            fontFamily = displayFont,
-            fontSize = 32.sp,
-            lineHeight = 40.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = headingTracking,
-        )
+    // Body: Regular and Strong (Medium) at four sizes.
+    val bodyBase = style(interfaceFont, 16, 22, FontWeight.Normal)
+    val bodyBaseStrong = style(interfaceFont, 16, 22, FontWeight.Medium)
+    val bodySmall = style(interfaceFont, 14, 18, FontWeight.Normal)
+    val bodySmallStrong = style(interfaceFont, 14, 18, FontWeight.Medium)
+    val bodyExtraSmall = style(interfaceFont, 12, 16, FontWeight.Normal)
+    val bodyExtraSmallStrong = style(interfaceFont, 12, 16, FontWeight.Medium)
+    val bodyMicro = style(interfaceFont, 10, 12, FontWeight.Normal)
+    val bodyMicroStrong = style(interfaceFont, 10, 12, FontWeight.Medium)
 }
 
 val PulseTypography = PulseTypeScale()
+
+// Links: a body style in the action colour, plain or underlined. Web: link-body-* utilities.
+val PulseTypeScale.bodyBaseLink: TextStyle
+    @Composable
+    get() = bodyBase.copy(color = PulseTheme.colors.action)
+val PulseTypeScale.bodyBaseLinkUnderlined: TextStyle
+    @Composable
+    get() = bodyBaseLink.copy(textDecoration = TextDecoration.Underline)
+val PulseTypeScale.bodySmallLink: TextStyle
+    @Composable
+    get() = bodySmall.copy(color = PulseTheme.colors.action)
+val PulseTypeScale.bodySmallLinkUnderlined: TextStyle
+    @Composable
+    get() = bodySmallLink.copy(textDecoration = TextDecoration.Underline)
+val PulseTypeScale.bodyExtraSmallLink: TextStyle
+    @Composable
+    get() = bodyExtraSmall.copy(color = PulseTheme.colors.action)
+val PulseTypeScale.bodyExtraSmallLinkUnderlined: TextStyle
+    @Composable
+    get() = bodyExtraSmallLink.copy(textDecoration = TextDecoration.Underline)

@@ -121,12 +121,12 @@ internal fun MaintenanceEditor(
                 Modifier.fillMaxWidth().testTag("maintenance-amount"),
                 enabled = enabled,
                 labelAbove = true,
-                textStyle = PulseTheme.typography.heading1,
-                leadingIcon = { PulseText(UserCurrency.symbol(), style = PulseTextStyle.Title3) },
+                textStyle = PulseTheme.typography.title2,
+                leadingIcon = { PulseText(UserCurrency.symbol(), style = PulseTextStyle.Title5) },
                 placeholder = {
                     PulseText(
                         stringResource(R.string.pulse_garage_care_amount_hint),
-                        style = PulseTextStyle.Heading1,
+                        style = PulseTextStyle.Title2,
                         color = colors.textSecondary,
                     )
                 },
@@ -197,7 +197,7 @@ internal fun MaintenanceEditor(
                     PulseText(
                         stringResource(R.string.pulse_garage_save_this_record_first_then_attach_receipts_from_its),
                         Modifier.weight(1f),
-                        PulseTextStyle.Body2,
+                        PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }
@@ -251,8 +251,8 @@ internal fun MaintenanceSection(
                     }
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    PulseText(stringResource(title), Modifier.semantics { heading() }, PulseTextStyle.Title3)
-                    PulseText(stringResource(hint), style = PulseTextStyle.Body2, color = colors.textSecondary)
+                    PulseText(stringResource(title), Modifier.semantics { heading() }, PulseTextStyle.Title5)
+                    PulseText(stringResource(hint), style = PulseTextStyle.BodySmall, color = colors.textSecondary)
                 }
             }
             content()
@@ -270,7 +270,7 @@ private fun MaintenancePickerField(
     open: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         PulseButton(
             value,
             open,

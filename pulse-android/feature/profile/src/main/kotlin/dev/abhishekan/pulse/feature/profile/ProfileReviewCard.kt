@@ -46,7 +46,7 @@ internal fun ProfileReviewCard(
                 state.keys.forEach { key ->
                     PulseText(
                         stringResource(R.string.pulse_profile_server_key, key.name, key.prefix),
-                        style = PulseTextStyle.Label,
+                        style = PulseTextStyle.BodySmallStrong,
                     )
                 }
             ProfileMutation.Password, null -> Unit

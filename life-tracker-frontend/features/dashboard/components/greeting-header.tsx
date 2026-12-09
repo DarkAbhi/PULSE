@@ -43,10 +43,10 @@ export default function GreetingHeader({ name, children }: GreetingHeaderProps) 
         <div className="flex shrink-0 gap-1">{children}</div>
       </div>
       <div className="compact:max-w-[68%] dashboard-compact:compact:max-w-[60%]">
-        <p className="dark:text-white/88 text-muted-foreground text-title-lg dashboard-compact:text-body-md">Good to see you,</p>
+        <p className="dark:text-white/88 text-muted-foreground text-title-4 dashboard-compact:text-body-base">Good to see you,</p>
         <div className="dashboard-compact:mt-1 dashboard-compact:lg:flex dashboard-compact:lg:items-center dashboard-compact:lg:gap-5">
-          <h1 className="mt-3 mb-7 wrap-anywhere text-display-lg lg:text-display-xl dashboard-compact:my-0 dashboard-compact:text-headline-lg">{name}</h1>
-          <p className="text-body-md max-w-[36ch] dashboard-compact:mt-1 dashboard-compact:lg:mt-0 dashboard-compact:lg:border-s dashboard-compact:lg:border-current/35 dashboard-compact:lg:ps-5">A little perspective on your everyday.</p>
+          <h1 className="mt-3 mb-7 wrap-anywhere text-title-1 dashboard-compact:my-0 dashboard-compact:text-title-2">{name}</h1>
+          <p className="text-body-base max-w-[36ch] dashboard-compact:mt-1 dashboard-compact:lg:mt-0 dashboard-compact:lg:border-s dashboard-compact:lg:border-current/35 dashboard-compact:lg:ps-5">A little perspective on your everyday.</p>
         </div>
       </div>
     </section>

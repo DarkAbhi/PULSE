@@ -119,10 +119,10 @@ internal fun AccountsTabContent(
                         accounts?.let {
                             PulseText(
                                 stringResource(R.string.pulse_horizon_account_count, it.size),
-                                style = PulseTextStyle.Heading1,
+                                style = PulseTextStyle.Title2,
                             )
                         }
-                        PulseText(stringResource(type.listTitle), style = PulseTextStyle.Body2)
+                        PulseText(stringResource(type.listTitle), style = PulseTextStyle.BodySmall)
                     }
                     if (!accounts.isNullOrEmpty()) {
                         FlowRow(

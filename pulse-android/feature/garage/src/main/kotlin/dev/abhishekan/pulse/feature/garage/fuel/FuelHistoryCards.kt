@@ -64,10 +64,10 @@ internal fun FuelHistoryHeader(
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.padding(end = PulseTokens.medium)) {
-            PulseText(stringResource(R.string.pulse_garage_fuel_history), Modifier.semantics { heading() }, PulseTextStyle.Title2)
+            PulseText(stringResource(R.string.pulse_garage_fuel_history), Modifier.semantics { heading() }, PulseTextStyle.Title4)
             PulseText(
                 pluralStringResource(R.plurals.pulse_garage_fuel_count, count, count),
-                style = PulseTextStyle.Caption,
+                style = PulseTextStyle.BodyExtraSmall,
                 color = PulseTheme.colors.textSecondary,
             )
         }
@@ -121,16 +121,16 @@ internal fun FuelHistoryCard(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
             Icon(painterResource(R.drawable.garage_calendar), null, Modifier.size(PulseTokens.medium), tint = colors.textSecondary)
-            PulseText(garageDate(item.date), style = PulseTextStyle.Caption, color = colors.textSecondary)
+            PulseText(garageDate(item.date), style = PulseTextStyle.BodyExtraSmall, color = colors.textSecondary)
         }
         item.items.forEach { FuelTankSummary(it) }
         PulseText(
             stringResource(R.string.pulse_garage_fuel_history_odometer, decimal(item.odometer)),
-            style = PulseTextStyle.Body2,
+            style = PulseTextStyle.BodySmall,
             color = colors.textSecondary,
         )
-        item.station?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.Body2, color = colors.textSecondary) }
-        item.notes?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.Body2, color = colors.textSecondary) }
+        item.station?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.BodySmall, color = colors.textSecondary) }
+        item.notes?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.BodySmall, color = colors.textSecondary) }
         Box(
             Modifier
                 .fillMaxWidth()
@@ -177,7 +177,7 @@ private fun FuelTankSummary(tank: FuelItem) {
         ) {
             PulseText(
                 tank.quantity?.let { stringResource(R.string.pulse_garage_volume_litres, decimal(it)) } ?: fuelType,
-                style = PulseTextStyle.Heading3,
+                style = PulseTextStyle.Title3,
                 color = colors.action,
             )
             if (tank.quantity != null) FuelBadge(fuelType)
@@ -193,14 +193,14 @@ private fun FuelTankSummary(tank: FuelItem) {
                 tank.total?.let {
                     PulseText(
                         stringResource(R.string.pulse_garage_fuel_history_total, UserCurrency.format(it)),
-                        style = PulseTextStyle.Label,
+                        style = PulseTextStyle.BodySmallStrong,
                         color = colors.textPrimary,
                     )
                 }
                 tank.price?.let {
                     PulseText(
                         stringResource(R.string.pulse_garage_fuel_history_unit_price, UserCurrency.format(it)),
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }
@@ -220,6 +220,6 @@ private fun FuelBadge(label: String) {
                 PulseTheme.shapes.pill,
             ).padding(horizontal = PulseTheme.spacing.compact, vertical = PulseTokens.tiny),
     ) {
-        PulseText(label, style = PulseTextStyle.Label2, color = colors.textSecondary)
+        PulseText(label, style = PulseTextStyle.BodyExtraSmallStrong, color = colors.textSecondary)
     }
 }

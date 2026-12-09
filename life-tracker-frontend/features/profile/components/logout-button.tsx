@@ -54,7 +54,7 @@ export default function LogoutButton() {
 
   return (
     <>
-        <PulseButton variant="destructive" size="lg" labelStyle="strong"
+        <PulseButton variant="destructive" size="lg"
           onClick={() => {
             setLogoutError("");
             setIsConfirmingLogout(true);

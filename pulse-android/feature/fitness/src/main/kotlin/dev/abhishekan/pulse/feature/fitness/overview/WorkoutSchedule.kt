@@ -174,11 +174,11 @@ private fun ScheduleHeader(
                 PulseText(
                     stringResource(R.string.pulse_fitness_workout_schedule),
                     Modifier.semantics { heading() },
-                    style = PulseTextStyle.Heading2,
+                    style = PulseTextStyle.Title2,
                 )
                 PulseText(
                     stringResource(R.string.pulse_fitness_schedule_subtitle),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.muted,
                 )
             }
@@ -192,7 +192,7 @@ private fun ScheduleHeader(
                     .clip(PulseShapes.pill)
                     .background(colors.chip)
                     .padding(horizontal = PulseSpacing.compact, vertical = PulseSpacing.tiny),
-                style = PulseTextStyle.Label2,
+                style = PulseTextStyle.BodyExtraSmallStrong,
             )
         }
     }
@@ -310,7 +310,7 @@ private fun ScheduleDayTile(
             PulseText(
                 shortDayName,
                 Modifier.weight(1f),
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
                 color = colors.muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -322,7 +322,7 @@ private fun ScheduleDayTile(
                         .clip(PulseShapes.pill)
                         .background(colors.gradient)
                         .padding(horizontal = PulseSpacing.small, vertical = 2.dp),
-                    style = PulseTextStyle.Caption,
+                    style = PulseTextStyle.BodyExtraSmall,
                     color = Color.White,
                 )
             }
@@ -332,11 +332,11 @@ private fun ScheduleDayTile(
         Column {
             PulseText(
                 title,
-                style = PulseTextStyle.Title3,
+                style = PulseTextStyle.Title5,
                 color = if (kind == ScheduleKind.None) colors.muted else Color.Unspecified,
             )
             focus?.let {
-                PulseText(it, style = PulseTextStyle.Body2, color = colors.muted)
+                PulseText(it, style = PulseTextStyle.BodySmall, color = colors.muted)
             }
         }
     }

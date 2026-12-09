@@ -96,10 +96,10 @@ internal fun FitnessSummary(
                 Column(Modifier.heightIn(min = 112.dp), verticalArrangement = Arrangement.SpaceBetween) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         StatGlyph(metric.id, Modifier.size(21.dp), Color.White)
-                        PulseText(metric.label, style = PulseTextStyle.Label, color = Color.White)
+                        PulseText(metric.label, style = PulseTextStyle.BodySmallStrong, color = Color.White)
                     }
                     Column {
-                        PulseText(metric.value, style = PulseTextStyle.Heading2, color = Color.White)
+                        PulseText(metric.value, style = PulseTextStyle.Title2, color = Color.White)
                         if (workoutDates.isNotEmpty()) PulseText(metric.subtitle, color = Color.White)
                     }
                 }
@@ -108,9 +108,9 @@ internal fun FitnessSummary(
             PulseCard(tileModifier, contentPadding = PulseCardPadding.medium) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     StatGlyph(metric.id, Modifier.size(21.dp), colors.muted)
-                    PulseText(metric.label, style = PulseTextStyle.Label, color = colors.muted)
+                    PulseText(metric.label, style = PulseTextStyle.BodySmallStrong, color = colors.muted)
                 }
-                PulseText(metric.value, style = PulseTextStyle.Heading2)
+                PulseText(metric.value, style = PulseTextStyle.Title2)
                 PulseText(metric.subtitle, color = colors.muted)
                 val dateFormat = remember(locale) { DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", locale) }
                 val summary =
@@ -150,7 +150,7 @@ internal fun FitnessSummary(
                         ) {
                             PulseText(
                                 date.dayOfWeek.getDisplayName(TextStyle.NARROW, locale),
-                                style = PulseTextStyle.Caption,
+                                style = PulseTextStyle.BodyExtraSmall,
                                 color = if (logged) Color.White else colors.muted,
                             )
                         }
@@ -189,7 +189,7 @@ internal fun FitnessStats(
         PulseText(
             stringResource(R.string.pulse_fitness_stats_title),
             Modifier.semantics { heading() },
-            style = PulseTextStyle.Title,
+            style = PulseTextStyle.Title4,
         )
         if (metrics.isEmpty()) {
             PulseText(
@@ -244,18 +244,18 @@ private fun FitnessStatCard(
             }
             PulseText(
                 if (metric.id == "preference") stringResource(R.string.pulse_fitness_most_common_workout_time) else metric.label,
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
             )
             PulseText(
                 metric.value,
-                style = if (metric.id == "preference" || metric.value.length > 14) PulseTextStyle.Heading3 else PulseTextStyle.Metric,
+                style = if (metric.id == "preference" || metric.value.length > 14) PulseTextStyle.Title3 else PulseTextStyle.Title1,
             )
             Spacer(Modifier.weight(1f))
-            PulseText(metric.subtitle, style = PulseTextStyle.Caption, color = colors.textSecondary)
+            PulseText(metric.subtitle, style = PulseTextStyle.BodyExtraSmall, color = colors.textSecondary)
             metric.note?.takeIf { it.isNotBlank() }?.let { note ->
                 PulseText(
                     stringResource(R.string.pulse_fitness_stats_coverage, note),
-                    style = PulseTextStyle.Caption,
+                    style = PulseTextStyle.BodyExtraSmall,
                     color = colors.textSecondary,
                 )
             }

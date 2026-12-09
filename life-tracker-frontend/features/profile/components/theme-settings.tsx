@@ -47,7 +47,7 @@ export default function ThemeSettings() {
                 <span className={`h-[26px] rounded-md shadow-[0_1px_3px_rgb(0_0_0/12%)] ${previews[value].card}`} />
                 <span className={`h-2 w-3/4 rounded-md ${previews[value].line}`} />
               </span>
-              <span className="flex items-center justify-between gap-2 font-bold max-sheet:flex-1">
+              <span className="flex items-center justify-between gap-2 font-medium max-sheet:flex-1">
                 {label}
                 <span className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-divider text-transparent group-has-checked:border-transparent group-has-checked:[background:var(--primary-fill)] group-has-checked:text-primary-foreground" aria-hidden="true"><Check className="size-3.5 stroke-3" /></span>
               </span>

@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import dev.abhishekan.pulse.core.domain.model.FuelEfficiency
 import dev.abhishekan.pulse.core.domain.model.UserCurrency
 import dev.abhishekan.pulse.core.domain.model.VehicleHistory
@@ -104,44 +103,26 @@ internal fun EfficiencyCards(
                 GarageDetailIcon(GarageIcon.Fuel, PulseTheme.colors.action)
                 PulseText(
                     stringResource(R.string.pulse_garage_fuel_efficiency_title, garageOption(type)),
-                    style = PulseTextStyle.Label,
+                    style = PulseTextStyle.BodySmallStrong,
                     color = PulseTheme.colors.action,
                 )
             }
             Spacer(Modifier.size(PulseTokens.small))
             if (stat.average != null) {
-                BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val value = decimal(stat.average)
-                    // Scale the condensed display token to the available width, including long values.
-                    val fontSize =
-                        minOf(
-                            if (minimumHeight >
-                                0.dp
-                            ) {
-                                144f
-                            } else {
-                                96f
-                            },
-                            maxWidth.value / (value.length * .48f + .6f) / LocalDensity.current.fontScale,
-                        )
-                    if (LocalDensity.current.fontScale <= 1.3f) {
-                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-                            PulseText(
-                                value,
-                                Modifier.alignByBaseline(),
-                                style = PulseTheme.typography.displayXL.copy(fontSize = fontSize.sp, lineHeight = (fontSize * 1.05f).sp),
-                            )
-                            PulseText(stringResource(R.string.pulse_garage_km_per_litre), Modifier.alignByBaseline(), PulseTextStyle.Title3)
-                        }
-                    } else {
-                        Column {
-                            PulseText(value, style = PulseTextStyle.DisplayXL)
-                            PulseText(stringResource(R.string.pulse_garage_km_per_litre), style = PulseTextStyle.Label)
-                        }
+                val value = decimal(stat.average)
+                if (LocalDensity.current.fontScale <= 1.3f) {
+                    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
+                        PulseText(value, Modifier.alignByBaseline(), PulseTextStyle.Title1)
+                        PulseText(stringResource(R.string.pulse_garage_km_per_litre), Modifier.alignByBaseline(), PulseTextStyle.Title5)
+                    }
+                } else {
+                    Column {
+                        PulseText(value, style = PulseTextStyle.Title1)
+                        PulseText(stringResource(R.string.pulse_garage_km_per_litre), style = PulseTextStyle.BodySmallStrong)
                     }
                 }
             } else {
-                PulseText(stringResource(R.string.pulse_garage_not_enough_history), style = PulseTextStyle.Title)
+                PulseText(stringResource(R.string.pulse_garage_not_enough_history), style = PulseTextStyle.Title4)
                 PulseText(stringResource(R.string.pulse_garage_record_another_full_fill_after_a_full_tank_to))
             }
             GarageRule()
@@ -200,8 +181,8 @@ private fun EfficiencyValue(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
-        PulseText(label, style = PulseTextStyle.Caption)
-        PulseText(value, style = PulseTextStyle.Heading2)
+        PulseText(label, style = PulseTextStyle.BodyExtraSmall)
+        PulseText(value, style = PulseTextStyle.Title2)
     }
 }
 
@@ -213,7 +194,7 @@ private fun OverviewCare(
     addCare: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth()) {
-        PulseText(stringResource(R.string.pulse_garage_care_at_a_glance), Modifier.semantics { heading() }, PulseTextStyle.Title2)
+        PulseText(stringResource(R.string.pulse_garage_care_at_a_glance), Modifier.semantics { heading() }, PulseTextStyle.Title4)
         Spacer(Modifier.size(PulseTokens.medium))
         Row(Modifier.fillMaxWidth()) {
             CareCount(data.fuel.size, R.plurals.pulse_garage_fuel_label, Modifier.weight(1f))
@@ -247,9 +228,9 @@ private fun CareCount(
     Column(modifier) {
         PulseText(
             count.toString(),
-            style = PulseTextStyle.Metric,
+            style = PulseTextStyle.Title1,
             color = PulseTheme.colors.primary,
         )
-        PulseText(pluralStringResource(label, count), style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary)
+        PulseText(pluralStringResource(label, count), style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
     }
 }

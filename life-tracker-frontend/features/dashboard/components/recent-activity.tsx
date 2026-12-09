@@ -163,7 +163,7 @@ function ActivitySection({ children, loading }: { children: ReactNode; loading?:
   return (
     <section aria-labelledby="recent-activity-heading" aria-busy={loading} className="grid gap-5">
       <header className="flex min-h-11 items-center">
-        <h2 id="recent-activity-heading" className="text-headline-sm">
+        <h2 id="recent-activity-heading" className="text-title-3">
           Recent activity
         </h2>
       </header>
@@ -215,10 +215,10 @@ export function RecentActivity({ entries, timeZone, currency }: {
                   <event.icon className="size-5" />
                 </span>
                 <div className="min-w-0 wrap-anywhere">
-                  <p className="text-title-md">{title}</p>
-                  {detail && <p className="mt-px text-body-sm text-muted-foreground">{detail}</p>}
+                  <p className="text-title-5">{title}</p>
+                  {detail && <p className="mt-px text-body-small text-muted-foreground">{detail}</p>}
                 </div>
-                <time className="col-start-2 self-start text-label-md whitespace-nowrap text-muted-foreground min-[561px]:col-start-3 min-[561px]:mt-1"
+                <time className="col-start-2 self-start text-body-small-strong whitespace-nowrap text-muted-foreground min-[561px]:col-start-3 min-[561px]:mt-1"
                   dateTime={entry.recorded_at} title={formatInstant(entry.recorded_at, timeZone)}>
                   {dateLabel(dateKey(entry.recorded_at, timeZone), today)}
                 </time>

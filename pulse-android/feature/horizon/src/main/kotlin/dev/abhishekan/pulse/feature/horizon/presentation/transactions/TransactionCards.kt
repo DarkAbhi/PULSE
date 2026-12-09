@@ -38,7 +38,7 @@ import java.time.format.DateTimeFormatter
     delete: (() -> Unit)? = null,
 ) {
     PulseCard(Modifier.fillMaxWidth().testTag("horizon-record-${item.id}")) {
-        PulseText(item.name, style = PulseTextStyle.Title)
+        PulseText(item.name, style = PulseTextStyle.Title4)
         val credit = item.type == "credit"
         PulseText(
             stringResource(
@@ -46,12 +46,12 @@ import java.time.format.DateTimeFormatter
                 if (credit) "+" else "−",
                 currencyText(item.amount).asString(),
             ),
-            style = PulseTextStyle.Metric,
+            style = PulseTextStyle.Title1,
         )
         if (currency.isBlank()) {
             PulseText(
                 stringResource(R.string.pulse_horizon_currency_unavailable),
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
             )
         }
         PulseText(
@@ -62,7 +62,7 @@ import java.time.format.DateTimeFormatter
             } else {
                 stringResource(R.string.pulse_horizon_debit_spending)
             },
-            style = PulseTextStyle.Label,
+            style = PulseTextStyle.BodySmallStrong,
         )
         PulseText(
             DateTimeFormatter

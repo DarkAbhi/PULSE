@@ -15,7 +15,7 @@ export const Layout: Story = {
     <main className={frame.page}>
       <div className={frame.content}>
         <PulseCard as="section" className="p-6">
-          <h2 className="text-xl font-bold">Page content</h2>
+          <h2 className="text-title-4">Page content</h2>
           <p className="mt-1 text-muted-foreground">The shared frame sets the page gutters and maximum content width.</p>
         </PulseCard>
       </div>

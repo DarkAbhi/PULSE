@@ -38,9 +38,9 @@ export default function NotificationsClient({ notifications }: NotificationsClie
     <>
       <header className="mt-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-label-md text-action">NOTIFICATIONS</p>
-          <h1 className="mt-3 text-headline-md text-foreground sm:text-headline-lg">Notification center</h1>
-          <p className="mt-3 text-body-md text-muted-foreground">Stay in the loop across every part of PULSE.</p>
+          <p className="text-body-small-strong text-action">NOTIFICATIONS</p>
+          <h1 className="mt-3 text-title-2 text-foreground">Notification center</h1>
+          <p className="mt-3 text-body-base text-muted-foreground">Stay in the loop across every part of PULSE.</p>
         </div>
         <PulseButton variant="destructive" size="lg"
           className="shrink-0"
@@ -55,13 +55,13 @@ export default function NotificationsClient({ notifications }: NotificationsClie
 
       <section className="mt-10" aria-label="All notifications">
         {error && !confirmClear ? (
-          <p className="rounded-xl bg-destructive/10 p-4 text-body-sm text-destructive mb-4" role="alert">{error}</p>
+          <p className="rounded-xl bg-destructive/10 p-4 text-body-small text-destructive mb-4" role="alert">{error}</p>
         ) : null}
 
         {notifications.length === 0 ? (
           <PulseCard padding="lg" className="text-center">
-            <p className="text-title-md text-foreground">You&apos;re all caught up.</p>
-            <p className="mt-2 text-body-sm text-muted-foreground">New updates from your life spaces will appear here.</p>
+            <p className="text-title-5 text-foreground">You&apos;re all caught up.</p>
+            <p className="mt-2 text-body-small text-muted-foreground">New updates from your life spaces will appear here.</p>
           </PulseCard>
         ) : (
           <NotificationList

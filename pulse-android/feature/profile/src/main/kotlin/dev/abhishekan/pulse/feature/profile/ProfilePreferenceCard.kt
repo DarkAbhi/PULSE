@@ -80,7 +80,7 @@ internal fun ProfilePreferenceCard(
     onSelect: () -> Unit,
 ) {
     PulseCard(modifier.fillMaxWidth()) {
-        PulseText(stringResource(preference.title), style = PulseTextStyle.Title)
+        PulseText(stringResource(preference.title), style = PulseTextStyle.Title4)
         PulseText(preference.label(preference.value(state)))
         if (preference == ProfilePreference.Currency) {
             PulseText(stringResource(R.string.pulse_profile_currency_explanation))
@@ -112,7 +112,7 @@ internal fun ProfilePreferenceDialog(
     var selected by rememberSaveable { mutableStateOf(current) }
     PulseDialog(
         onDismissRequest = onDismiss,
-        title = { PulseText(stringResource(preference.title), style = PulseTextStyle.Title) },
+        title = { PulseText(stringResource(preference.title), style = PulseTextStyle.Title4) },
         text = {
             Column {
                 PulseTextField(search, { search = it }, stringResource(preference.searchLabel), Modifier.fillMaxWidth())

@@ -80,13 +80,13 @@ export default function QuestHeatmap({ activity }: { activity: QuestActivity }) 
           {months.map(({ key, date, week }) => (
             <span key={key} aria-hidden="true"
               style={{ gridRow: 1, gridColumn: `${Math.min(week, weekCount - 3) + 2} / span 3` }}
-              className={`self-end pb-1 text-label-sm font-semibold whitespace-nowrap text-muted-foreground ${week > weekCount - 3 ? "text-right" : ""}`}>
+              className={`self-end pb-1 text-body-xs-strong whitespace-nowrap text-muted-foreground ${week > weekCount - 3 ? "text-right" : ""}`}>
               {monthFormat.format(date)}
             </span>
           ))}
           {weekdayLabels.map((label, weekday) => (
             <span key={label} aria-hidden="true" style={{ gridRow: weekday + 2, gridColumn: 1 }}
-              className="self-center text-label-sm font-semibold text-muted-foreground">
+              className="self-center text-body-xs-strong text-muted-foreground">
               {label}
             </span>
           ))}
@@ -118,10 +118,10 @@ export default function QuestHeatmap({ activity }: { activity: QuestActivity }) 
       </div>
       <div className="mt-3.5 flex flex-wrap items-center justify-between gap-4">
         <p className="text-muted-foreground" aria-live="polite">
-          <strong className="font-bold text-foreground">{dateFormat.format(selected.date)}</strong>
+          <strong className="font-medium text-foreground">{dateFormat.format(selected.date)}</strong>
           {" · "}{selected.summary}
         </p>
-        <div role="group" className="flex items-center gap-1.5 text-label-sm font-semibold whitespace-nowrap text-muted-foreground"
+        <div role="group" className="flex items-center gap-1.5 text-body-xs-strong whitespace-nowrap text-muted-foreground"
           aria-label="Less to more quests completed per day">
           <span>Less</span>
           {levels.map(({ label, color }) => (

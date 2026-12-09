@@ -90,7 +90,7 @@ export default function AccountsTab({ currency }: { currency: string }) {
           <li key={account.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
             <div>
               <p className="font-medium">{account.display_name}</p>
-              <p className="text-body-sm text-muted-foreground">
+              <p className="text-body-small text-muted-foreground">
                 {account.institution_name} · {account.account_type === "credit_card" ? "Credit card" : "Bank account"}
                 {account.last_four && ` · •••• ${account.last_four}`}
                 {account.card_type && ` · ${account.card_type}`}

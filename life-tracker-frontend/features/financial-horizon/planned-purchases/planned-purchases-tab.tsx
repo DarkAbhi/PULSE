@@ -48,14 +48,14 @@ export default function PlannedPurchasesTab({
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10 text-action">
               <Icon name="wallet" className="h-4 w-4" />
             </div>
-            <span className="text-label-caps uppercase text-muted-foreground">
+            <span className="text-body-xs-strong uppercase text-muted-foreground">
               Pool Before Purchases
             </span>
           </div>
-          <p className="text-headline-sm text-foreground">
+          <p className="text-title-3 text-foreground">
             {formatMoney(uncommittedPool, summary.currency)}
           </p>
-          <p className="mt-1 text-caption text-muted-foreground">
+          <p className="mt-1 text-body-xs text-muted-foreground">
             Uncommitted cash after fixed obligations &amp; subscriptions
           </p>
         </PulseCard>
@@ -78,11 +78,11 @@ export default function PlannedPurchasesTab({
             }`}>
               <TrendingDown className="h-4 w-4" />
             </div>
-            <span className="text-label-caps uppercase text-muted-foreground">
+            <span className="text-body-xs-strong uppercase text-muted-foreground">
               Pool After Purchases
             </span>
             {hasPurchases && (
-              <span className={`ml-auto rounded-full px-2.5 py-0.5 text-label-sm font-bold ${
+              <span className={`ml-auto rounded-full px-2.5 py-0.5 text-body-xs-strong ${
                 netRemainingPool >= 0
                   ? "bg-success/10 text-success"
                   : "bg-destructive/10 text-destructive"
@@ -91,7 +91,7 @@ export default function PlannedPurchasesTab({
               </span>
             )}
           </div>
-          <p className={`text-headline-sm ${
+          <p className={`text-title-3 ${
             !hasPurchases
               ? "text-muted-foreground"
               : netRemainingPool >= 0
@@ -100,7 +100,7 @@ export default function PlannedPurchasesTab({
           }`}>
             {formatMoney((hasPurchases ? netRemainingPool : uncommittedPool), summary.currency)}
           </p>
-          <p className="mt-1 text-caption text-muted-foreground">
+          <p className="mt-1 text-body-xs text-muted-foreground">
             {hasPurchases
               ? `After deducting ${formatMoney(purchasesTotal, summary.currency)} in planned purchases`
               : "Add planned purchases below to see the impact"}
@@ -134,8 +134,8 @@ export default function PlannedPurchasesTab({
         {purchases.length === 0 ? (
           <HorizonEmpty>
             <Icon name="bag" className="mx-auto h-10 w-10 text-warning/50" />
-            <h3 className="mt-3 text-body-md font-semibold text-foreground">No planned purchases added</h3>
-            <p className="mt-1 text-body-sm text-muted-foreground max-w-md mx-auto">
+            <h3 className="mt-3 text-body-base-strong text-foreground">No planned purchases added</h3>
+            <p className="mt-1 text-body-small text-muted-foreground max-w-md mx-auto">
               Planning major buys next month? Add them here to calculate how much surplus pool remains after accounting for them.
             </p>
             <HorizonAction
@@ -154,20 +154,20 @@ export default function PlannedPurchasesTab({
                 className="flex flex-wrap items-center justify-between gap-3 [--card-fill:var(--chip)]"
               >
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-foreground text-label-md truncate">{item.name}</h4>
+                  <h4 className="text-foreground text-body-small-strong truncate">{item.name}</h4>
                   {item.url && (
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-0.5 inline-flex items-center gap-1 text-label-sm text-action hover:underline"
+                      className="mt-0.5 inline-flex items-center gap-1 text-body-xs-strong text-action hover:underline"
                     >
                       Link <Icon name="external" className="h-3 w-3" />
                     </a>
                   )}
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="font-bold text-foreground text-label-md">
+                  <span className="text-foreground text-body-small-strong">
                     {formatMoney(item.price, summary.currency)}
                   </span>
                   <PulseIconButton variant="danger" size="lg"

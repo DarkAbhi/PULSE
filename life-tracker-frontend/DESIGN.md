@@ -66,99 +66,76 @@ colors:
     info: "#ADC3FF"
     info-container: "#263054"
 typography:
-  display-xl:
+  title-1:
     fontFamily: Bricolage Grotesque
-    fontSize: 64px
-    fontWeight: "700"
-    lineHeight: 68px
-    letterSpacing: -0.035em
-  display-lg:
-    fontFamily: Bricolage Grotesque
-    fontSize: 48px
-    fontWeight: "700"
-    lineHeight: 52px
-    letterSpacing: -0.035em
-  display-md:
-    fontFamily: Bricolage Grotesque
-    fontSize: 40px
-    fontWeight: "700"
-    lineHeight: 44px
-    letterSpacing: -0.035em
-  headline-lg:
-    fontFamily: Bricolage Grotesque
-    fontSize: 36px
-    fontWeight: "700"
-    lineHeight: 40px
-    letterSpacing: -0.025em
-  editorial:
+    fontSize: 44px
+    fontWeight: "600"
+    lineHeight: 60px
+  title-2:
     fontFamily: Bricolage Grotesque
     fontSize: 32px
     fontWeight: "600"
     lineHeight: 40px
-    letterSpacing: -0.025em
-  headline-md:
-    fontFamily: Bricolage Grotesque
-    fontSize: 30px
-    fontWeight: "700"
-    lineHeight: 36px
-    letterSpacing: -0.025em
-  headline-sm:
+  title-3:
     fontFamily: Bricolage Grotesque
     fontSize: 24px
-    fontWeight: "700"
-    lineHeight: 32px
-    letterSpacing: -0.025em
-  title-xl:
-    fontFamily: Bricolage Grotesque
-    fontSize: 22px
     fontWeight: "600"
-    lineHeight: 28px
-  title-lg:
+    lineHeight: 32px
+  title-4:
     fontFamily: Bricolage Grotesque
     fontSize: 20px
     fontWeight: "600"
     lineHeight: 28px
-  title-md:
+  title-5:
     fontFamily: Bricolage Grotesque
     fontSize: 18px
     fontWeight: "600"
     lineHeight: 24px
-  body-md:
+  button:
+    fontFamily: Bricolage Grotesque
+    fontSize: 16px
+    fontWeight: "600"
+    lineHeight: 28px
+  body-base:
     fontFamily: Bricolage Grotesque
     fontSize: 16px
     fontWeight: "400"
-    lineHeight: 24px
-  body-sm:
+    lineHeight: 22px
+  body-base-strong:
+    fontFamily: Bricolage Grotesque
+    fontSize: 16px
+    fontWeight: "500"
+    lineHeight: 22px
+  body-small:
     fontFamily: Bricolage Grotesque
     fontSize: 14px
     fontWeight: "400"
-    lineHeight: 20px
+    lineHeight: 18px
+  body-small-strong:
+    fontFamily: Bricolage Grotesque
+    fontSize: 14px
+    fontWeight: "500"
+    lineHeight: 18px
   body-xs:
     fontFamily: Bricolage Grotesque
-    fontSize: 13px
+    fontSize: 12px
     fontWeight: "400"
-    lineHeight: 20px
-  label-md:
-    fontFamily: Bricolage Grotesque
-    fontSize: 14px
-    fontWeight: "600"
-    lineHeight: 20px
-  label-sm:
+    lineHeight: 16px
+  body-xs-strong:
     fontFamily: Bricolage Grotesque
     fontSize: 12px
     fontWeight: "500"
     lineHeight: 16px
-  label-caps:
+  body-micro:
     fontFamily: Bricolage Grotesque
-    fontSize: 13px
-    fontWeight: "600"
-    lineHeight: 18px
-    letterSpacing: 0.04em
-  caption:
-    fontFamily: Bricolage Grotesque
-    fontSize: 12px
+    fontSize: 10px
     fontWeight: "400"
-    lineHeight: 16px
+    lineHeight: 12px
+  body-micro-strong:
+    fontFamily: Bricolage Grotesque
+    fontSize: 10px
+    fontWeight: "500"
+    lineHeight: 12px
 rounded:
   sm: 4px
   md: 6px
@@ -189,7 +166,7 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.label-md}"
+    typography: "{typography.button}"
     rounded: "{rounded.DEFAULT}"
   button-primary-hover:
     backgroundColor: "{colors.primary-hover}"
@@ -197,7 +174,7 @@ components:
   button-secondary:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.on-secondary}"
-    typography: "{typography.label-md}"
+    typography: "{typography.button}"
     rounded: "{rounded.DEFAULT}"
   button-secondary-hover:
     backgroundColor: "{colors.secondary-hover}"
@@ -205,7 +182,7 @@ components:
   button-secondary-dark:
     backgroundColor: "{colors.dark.secondary}"
     textColor: "{colors.dark.on-secondary}"
-    typography: "{typography.label-md}"
+    typography: "{typography.button}"
     rounded: "{rounded.DEFAULT}"
   button-secondary-dark-hover:
     backgroundColor: "{colors.dark.secondary-hover}"
@@ -213,12 +190,12 @@ components:
   button-destructive:
     backgroundColor: "{colors.error-container}"
     textColor: "{colors.error}"
-    typography: "{typography.label-md}"
+    typography: "{typography.button}"
     rounded: "{rounded.DEFAULT}"
   button-destructive-dark:
     backgroundColor: "{colors.dark.error-container}"
     textColor: "{colors.dark.error}"
-    typography: "{typography.label-md}"
+    typography: "{typography.button}"
     rounded: "{rounded.DEFAULT}"
   card:
     backgroundColor: "{colors.surface}"
@@ -236,12 +213,12 @@ components:
   input-field:
     backgroundColor: "{colors.surface-container}"
     textColor: "{colors.on-surface}"
-    typography: "{typography.body-md}"
+    typography: "{typography.body-base}"
     rounded: "{rounded.DEFAULT}"
   input-field-dark:
     backgroundColor: "{colors.dark.surface-container}"
     textColor: "{colors.dark.on-surface}"
-    typography: "{typography.body-md}"
+    typography: "{typography.body-base}"
     rounded: "{rounded.DEFAULT}"
   list-item-vehicle:
     backgroundColor: transparent
@@ -275,31 +252,28 @@ Pair status text with its corresponding soft background and a readable label suc
 
 Use Bricolage Grotesque throughout the interface, including technical strings such as API keys. The font is loaded in `@app/layout.tsx`.
 
-Web and Android share one type scale. Every piece of text uses one of the roles below; do not use Tailwind's default sizes (`text-sm`, `text-2xl`), arbitrary sizes (`text-[1.05rem]`, `clamp(...)`) or ad-hoc tracking and line height. On the web each role is a Tailwind utility defined in `@app/globals.css` (`text-headline-md`) that sets size, line height, weight and tracking together. On Android each role is a `PulseTypography` style, usually reached through `PulseText(style = PulseTextStyle.…)`.
+Web and Android share one fixed set of text styles. Every piece of text uses one of them as-is: no Tailwind default sizes (`text-sm`, `text-2xl`), no arbitrary or fluid sizes (`text-[1.05rem]`, `clamp()`), and no extra `font-*`, `leading-*` or `tracking-*` next to a style. On Android, use the `PulseTypography` style or `PulseText(style = PulseTextStyle.…)` and do not `.copy()` it with a different size, weight or line height. On the web each style is a Tailwind utility in `@app/globals.css` that sets size, line height and weight together.
 
-| Role | Web | Android | Size / line height | Weight | Typical use |
+| Style | Web | Android | Size / line height | Weight | Typical use |
 |---|---|---|---|---|---|
-| display-xl | `text-display-xl` | `displayXL` | 64/68 | 700 | Hero numbers, wide-layout greeting |
-| display-lg | `text-display-lg` | `displayLarge` | 48/52 | 700 | Greeting on phones, large desktop titles |
-| display-md | `text-display-md` | `displayMedium` (`Metric`) | 40/44 | 700 | Key metrics |
-| headline-lg | `text-headline-lg` | `heading1` (`Display`) | 36/40 | 700 | Screen titles |
-| editorial | `text-editorial` | `editorial` | 32/40 | 600 | Editorial headlines |
-| headline-md | `text-headline-md` | `heading2` | 30/36 | 700 | Section titles, stat values |
-| headline-sm | `text-headline-sm` | `heading3` | 24/32 | 700 | Card and dashboard section titles |
-| title-xl | `text-title-xl` | `title1` (`Title`) | 22/28 | 600 | Dialog and app bar titles |
-| title-lg | `text-title-lg` | `title2` | 20/28 | 600 | Sub-titles |
-| title-md | `text-title-md` | `title3` | 18/24 | 600 | List item and form section titles |
-| body-md | `text-body-md` | `body1` (`Body`) | 16/24 | 400 | Body copy, text inputs |
-| body-sm | `text-body-sm` | `body2` | 14/20 | 400 | Secondary copy, descriptions |
-| body-xs | `text-body-xs` | `body3` | 13/20 | 400 | Dense supporting copy |
-| label-md | `text-label-md` | `label1` (`Label`) | 14/20 | 600 | Buttons, tabs, field labels |
-| label-sm | `text-label-sm` | `label2` | 12/16 | 500 | Chips, small labels |
-| label-caps | `text-label-caps uppercase` | `overline` | 13/18, +0.04em | 600 | Short uppercase metadata |
-| caption | `text-caption` | `caption` | 12/16 | 400 | Timestamps, footnotes |
+| Title 1 | `text-title-1` | `title1` / `Title1` | 44/60 | 600 | Greeting, hero numbers. The largest size in the system |
+| Title 2 | `text-title-2` | `title2` / `Title2` | 32/40 | 600 | Screen and section titles, key metrics |
+| Title 3 | `text-title-3` | `title3` / `Title3` | 24/32 | 600 | Card and dashboard section titles |
+| Title 4 | `text-title-4` | `title4` / `Title4` | 20/28 | 600 | Dialog and app bar titles, sub-titles |
+| Title 5 | `text-title-5` | `title5` / `Title5` | 18/24 | 600 | List item and form section titles |
+| Button | `text-button` | `button` / `Button` | 16/28 | 600 | Button labels |
+| Body base | `text-body-base` | `bodyBase` / `BodyBase` | 16/22 | 400 | Body copy, text inputs |
+| Body base strong | `text-body-base-strong` | `bodyBaseStrong` | 16/22 | 500 | Emphasised body copy, item names |
+| Body small | `text-body-small` | `bodySmall` | 14/18 | 400 | Secondary copy, descriptions |
+| Body small strong | `text-body-small-strong` | `bodySmallStrong` | 14/18 | 500 | Labels, tabs, compact buttons |
+| Body extra small | `text-body-xs` | `bodyExtraSmall` | 12/16 | 400 | Timestamps, footnotes, helper text |
+| Body extra small strong | `text-body-xs-strong` | `bodyExtraSmallStrong` | 12/16 | 500 | Field labels, chips, uppercase metadata |
+| Body micro | `text-body-micro` | `bodyMicro` | 10/12 | 400 | Badge counts and other tiny text only |
+| Body micro strong | `text-body-micro-strong` | `bodyMicroStrong` | 10/12 | 500 | As above, emphasised |
 
-Display and headline roles carry negative tracking (−0.035em and −0.025em); the other roles use none. Weight can be raised to bold (`font-bold`, `FontWeight.Bold`) for emphasis, but never above 700: the Android font only ships 400–700. Phones use the role directly. Wider web layouts may step up one or two roles with a breakpoint (`text-headline-sm lg:text-headline-md`) instead of fluid `clamp()` sizes. The one exception is a value that is scaled to fit its container, such as the garage fuel-efficiency number on Android.
+Links use a body style in the action colour: `link-body-base`, `link-body-small` and `link-body-xs` on the web (add `-underlined` for an underline), and `bodyBaseLink`, `bodySmallLink`, `bodyExtraSmallLink` (plus `…Underlined`) on Android.
 
-Give the most useful number visual priority, with its unit beside it. Use tabular numerals when comparing amounts, dates, or measurements. Use uppercase labels sparingly for short metadata.
+Allowed alongside a style: colour, alignment, `uppercase` for short metadata, tabular numerals (`tabular-nums`, `fontFeatureSettings = "tnum"`) when comparing amounts, dates or measurements, and `font-medium` for an emphasised word inside text that inherits a body style. Wider web layouts may step up to a larger style at a breakpoint (`text-title-3 lg:text-title-2`); phones always use the base style. Give the most useful number visual priority, with its unit beside it.
 
 ## Layout & Spacing
 

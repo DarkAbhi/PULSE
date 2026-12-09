@@ -287,7 +287,7 @@ private fun TransactionHistoryScreenContent(
                             PulseText(
                                 month.format(monthFormat),
                                 Modifier.padding(top = PulseTokens.medium).semantics { heading() },
-                                style = PulseTextStyle.Title,
+                                style = PulseTextStyle.Title4,
                             )
                         }
                         items(transactions, key = { it.id }) { tx ->

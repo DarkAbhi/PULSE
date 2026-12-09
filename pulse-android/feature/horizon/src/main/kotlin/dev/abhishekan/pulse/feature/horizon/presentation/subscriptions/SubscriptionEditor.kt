@@ -135,7 +135,7 @@ internal fun SubscriptionEditor(
                     ) { onChange(draft.copy(dueDay = it)) }
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        PulseText(stringResource(R.string.pulse_horizon_subscription_renewal), style = PulseTextStyle.Label)
+                        PulseText(stringResource(R.string.pulse_horizon_subscription_renewal), style = PulseTextStyle.BodySmallStrong)
                         PulseButton(
                             draft.date.ifBlank { stringResource(R.string.pulse_horizon_not_set) },
                             {
@@ -151,7 +151,7 @@ internal fun SubscriptionEditor(
                 }
                 Surface(shape = PulseTheme.shapes.medium, color = colors.surfaceMuted) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        PulseText(stringResource(R.string.pulse_horizon_subscription_how), style = PulseTextStyle.Label)
+                        PulseText(stringResource(R.string.pulse_horizon_subscription_how), style = PulseTextStyle.BodySmallStrong)
                         PulseText(
                             stringResource(
                                 if (draft.cycle ==
@@ -162,7 +162,7 @@ internal fun SubscriptionEditor(
                                     R.string.pulse_horizon_subscription_yearly_help
                                 },
                             ),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.textSecondary,
                         )
                     }
@@ -248,8 +248,8 @@ private fun SubscriptionSection(
                     }
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    PulseText(stringResource(subscriptionSections[index]), Modifier.semantics { heading() }, style = PulseTextStyle.Title3)
-                    PulseText(stringResource(hint), style = PulseTextStyle.Body2, color = colors.textSecondary)
+                    PulseText(stringResource(subscriptionSections[index]), Modifier.semantics { heading() }, style = PulseTextStyle.Title5)
+                    PulseText(stringResource(hint), style = PulseTextStyle.BodySmall, color = colors.textSecondary)
                 }
             }
             content()

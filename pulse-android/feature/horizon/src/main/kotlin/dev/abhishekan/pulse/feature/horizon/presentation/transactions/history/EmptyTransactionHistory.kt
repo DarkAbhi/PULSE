@@ -77,7 +77,7 @@ internal fun EmptyTransactionHistory(
         PulseText(
             title,
             Modifier.padding(top = PulseTokens.cardPadding).semantics { heading() },
-            style = PulseTextStyle.Heading3,
+            style = PulseTextStyle.Title3,
             textAlign = TextAlign.Center,
         )
         PulseText(
@@ -140,7 +140,7 @@ private fun HistoryEmptyIllustration(filtered: Boolean) {
         ) {
             PulseText(
                 stringResource(R.string.pulse_horizon_history_empty_badge_glyph),
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
                 color = colors.onPrimary,
             )
         }

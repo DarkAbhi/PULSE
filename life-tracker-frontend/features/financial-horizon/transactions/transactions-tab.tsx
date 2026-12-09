@@ -134,10 +134,10 @@ export default function TransactionsTab({
       {transactions.length === 0 ? (
         <HorizonEmpty>
           <Icon name="receipt" className="mx-auto h-10 w-10 text-muted-foreground opacity-50" />
-          <h3 className="mt-3 text-body-md font-semibold text-foreground">
+          <h3 className="mt-3 text-body-base-strong text-foreground">
             {hasFilters ? "No matching transactions found" : "No transactions recorded yet"}
           </h3>
-          <p className="mt-1 text-body-sm text-muted-foreground max-w-md mx-auto">
+          <p className="mt-1 text-body-small text-muted-foreground max-w-md mx-auto">
             {hasFilters
               ? "Try adjusting your search or filters."
               : "Log a transaction to start tracking your spending."}
@@ -176,7 +176,7 @@ export default function TransactionsTab({
                   </HorizonIconTile>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="font-bold text-foreground text-body-md truncate">{tx.name}</h4>
+                      <h4 className="text-foreground text-body-base-strong truncate">{tx.name}</h4>
                       {tx.category_name && (
                         <HorizonTag tone="dim">
                           {matchingCat?.color && (
@@ -195,7 +195,7 @@ export default function TransactionsTab({
                       )}
                     </div>
 
-                    <div className="mt-1 flex items-center gap-3 text-caption text-muted-foreground">
+                    <div className="mt-1 flex items-center gap-3 text-body-xs text-muted-foreground">
                       <span className="flex items-center gap-1" suppressHydrationWarning>
                         <Icon name="clock" className="h-3.5 w-3.5" /> {formattedDate}
                       </span>
@@ -206,7 +206,7 @@ export default function TransactionsTab({
 
                 <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                   <span
-                    className={`text-title-md font-bold tabular-nums ${
+                    className={`text-title-5 tabular-nums ${
                       isCredit ? "text-success dark:text-success" : "text-foreground"
                     }`}
                     suppressHydrationWarning

@@ -17,13 +17,13 @@ import type {
   BudgetItem,
 } from "@/features/financial-horizon/types/horizon-types";
 
-const budgetLinks = "mt-0.5 text-body-sm text-muted-foreground wrap-anywhere";
+const budgetLinks = "mt-0.5 text-body-small text-muted-foreground wrap-anywhere";
 
 function BudgetAmount({ label, amount, emphasized }: { label: string; amount: string; emphasized?: boolean }) {
   return (
     <div className="px-[clamp(0.5rem,3.5cqi,1rem)] py-3.5">
-      <dt className="text-label-caps text-muted-foreground uppercase">{label}</dt>
-      <dd className={`mt-0.5 text-title-md font-bold wrap-anywhere ${emphasized ? "text-(--finance-budget-warning)" : ""}`}>
+      <dt className="text-body-xs-strong text-muted-foreground uppercase">{label}</dt>
+      <dd className={`mt-0.5 text-title-5 wrap-anywhere ${emphasized ? "text-(--finance-budget-warning)" : ""}`}>
         {amount}
       </dd>
     </div>
@@ -98,7 +98,7 @@ export default function BudgetsTab({
                     <Icon name="wallet" />
                   </HorizonIconTile>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-title-md font-bold wrap-anywhere">{budget.name}</h3>
+                    <h3 className="text-title-5 wrap-anywhere">{budget.name}</h3>
                     {linkedDeductions.length > 0 ? (
                       <details className={budgetLinks}>
                         <summary className="w-fit cursor-pointer">{linkedCount}</summary>
@@ -141,9 +141,9 @@ export default function BudgetsTab({
                 </dl>
 
                 <div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-body-sm text-muted-foreground">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-body-small text-muted-foreground">
                     <span>{overBudget ? "Over budget by" : "Available Balance"}</span>
-                    <b className={`font-bold wrap-anywhere tabular-nums ${overBudget ? "text-(--finance-budget-deficit)" : "text-(--finance-budget-available)"}`}>
+                    <b className={`font-medium wrap-anywhere tabular-nums ${overBudget ? "text-(--finance-budget-deficit)" : "text-(--finance-budget-available)"}`}>
                       {money(Math.abs(budget.available_amount))}
                     </b>
                   </div>
@@ -153,7 +153,7 @@ export default function BudgetsTab({
                       style={{ width: `${Math.min(100, Math.max(0, usage))}%` }}
                     />
                   </div>
-                  <p className="tabular-nums mt-1.5 text-muted-foreground text-caption text-end">{committed}% committed</p>
+                  <p className="tabular-nums mt-1.5 text-muted-foreground text-body-xs text-end">{committed}% committed</p>
                 </div>
               </PulseCard>
             );

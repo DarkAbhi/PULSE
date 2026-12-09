@@ -66,10 +66,10 @@ internal fun TransactionEditor(
                 if (draft.originalNarration.isNotBlank()) {
                     PulseText(
                         stringResource(R.string.pulse_horizon_statement_original_narration),
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = PulseTheme.colors.textSecondary,
                     )
-                    PulseText(draft.originalNarration, style = PulseTextStyle.Body2)
+                    PulseText(draft.originalNarration, style = PulseTextStyle.BodySmall)
                 }
                 SubscriptionInput(draft.name, {
                     onChange(draft.copy(name = it))
@@ -95,7 +95,7 @@ internal fun TransactionEditor(
                 }
                 PulseText(
                     stringResource(R.string.pulse_horizon_debit_credit_explanation),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = PulseTheme.colors.textSecondary,
                 )
             }

@@ -319,7 +319,7 @@ private fun GarageReview(
     PulseCard(Modifier.fillMaxWidth()) {
         PulseText(
             stringResource(R.string.pulse_garage_review_before_another_change),
-            style = PulseTextStyle.Title,
+            style = PulseTextStyle.Title4,
         )
         PulseText(
             editor.message?.asString()

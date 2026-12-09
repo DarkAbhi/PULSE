@@ -31,7 +31,7 @@ const meta = {
             <PulseDialogHeader id={titleId} icon={<Settings2 className="size-5" />} onClose={close}>
               Workout reminder
             </PulseDialogHeader>
-            <p className="mt-4 text-sm text-muted-foreground">{args.children}</p>
+            <p className="mt-4 text-body-small text-muted-foreground">{args.children}</p>
             <PulseDialogActions>
               <PulseDialogAction variant="secondary" type="button" onClick={close}>Cancel</PulseDialogAction>
               <PulseDialogAction type="button" onClick={close}>Save</PulseDialogAction>

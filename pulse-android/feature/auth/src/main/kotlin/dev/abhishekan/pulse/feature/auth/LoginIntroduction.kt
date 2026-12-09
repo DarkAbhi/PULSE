@@ -20,7 +20,7 @@ internal fun LoginIntroduction(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.medium)) {
         PulseText(
             stringResource(R.string.pulse_auth_pulse),
-            style = PulseTextStyle.Label,
+            style = PulseTextStyle.BodySmallStrong,
             color = PulseTheme.colors.action,
         )
         PulseText(
@@ -32,7 +32,7 @@ internal fun LoginIntroduction(
                 },
             ),
             Modifier.semantics { heading() },
-            PulseTextStyle.Display,
+            PulseTextStyle.Title2,
         )
         PulseText(
             stringResource(R.string.pulse_auth_a_private_space_for_your_fitness_finances_meals_and),

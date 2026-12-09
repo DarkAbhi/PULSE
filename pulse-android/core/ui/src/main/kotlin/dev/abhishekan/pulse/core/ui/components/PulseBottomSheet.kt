@@ -28,7 +28,7 @@ fun PulseBottomSheet(
     fullScreen: Boolean = false,
     fitContent: Boolean = false,
     titleTextAlign: TextAlign = TextAlign.Center,
-    titleStyle: PulseTextStyle = PulseTextStyle.Title3,
+    titleStyle: PulseTextStyle = PulseTextStyle.Title5,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = fullScreen || fitContent)

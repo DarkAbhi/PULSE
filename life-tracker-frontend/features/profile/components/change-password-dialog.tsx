@@ -115,18 +115,18 @@ export default function ChangePasswordDialog({
             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-success/10 text-success">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <p className="text-body-sm font-medium text-foreground">{successMessage}</p>
+            <p className="text-body-small-strong text-foreground">{successMessage}</p>
           </div>
         ) : (
           <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             {error && (
-              <div className="rounded-lg bg-destructive/10 p-3 text-caption text-destructive" role="alert">
+              <div className="rounded-lg bg-destructive/10 p-3 text-body-xs text-destructive" role="alert">
                 {error}
               </div>
             )}
 
             <div>
-              <label htmlFor="current-password" className="block text-label-caps text-muted-foreground uppercase mb-1.5">
+              <label htmlFor="current-password" className="block text-body-xs-strong text-muted-foreground uppercase mb-1.5">
                 Current Password
               </label>
               <div className="relative">
@@ -137,7 +137,7 @@ export default function ChangePasswordDialog({
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full rounded-xl bg-secondary px-4 py-2.5 pr-10 text-body-sm text-foreground transition"
+                  className="w-full rounded-xl bg-secondary px-4 py-2.5 pr-10 text-body-small text-foreground transition"
                 />
                 <PulseIconButton size="sm"
                   type="button"
@@ -151,7 +151,7 @@ export default function ChangePasswordDialog({
             </div>
 
             <div>
-              <label htmlFor="new-password" className="block text-label-caps text-muted-foreground uppercase mb-1.5">
+              <label htmlFor="new-password" className="block text-body-xs-strong text-muted-foreground uppercase mb-1.5">
                 New Password
               </label>
               <div className="relative">
@@ -163,7 +163,7 @@ export default function ChangePasswordDialog({
                   placeholder="At least 6 characters"
                   required
                   minLength={6}
-                  className="w-full rounded-xl bg-secondary px-4 py-2.5 pr-10 text-body-sm text-foreground transition"
+                  className="w-full rounded-xl bg-secondary px-4 py-2.5 pr-10 text-body-small text-foreground transition"
                 />
                 <PulseIconButton size="sm"
                   type="button"
@@ -177,7 +177,7 @@ export default function ChangePasswordDialog({
             </div>
 
             <div>
-              <label htmlFor="confirm-password" className="block text-label-caps text-muted-foreground uppercase mb-1.5">
+              <label htmlFor="confirm-password" className="block text-body-xs-strong text-muted-foreground uppercase mb-1.5">
                 Confirm New Password
               </label>
               <div className="relative">
@@ -188,7 +188,7 @@ export default function ChangePasswordDialog({
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
                   required
-                  className="w-full rounded-xl bg-secondary px-4 py-2.5 pr-10 text-body-sm text-foreground transition"
+                  className="w-full rounded-xl bg-secondary px-4 py-2.5 pr-10 text-body-small text-foreground transition"
                 />
                 <PulseIconButton size="sm"
                   type="button"

@@ -78,15 +78,14 @@ class GalleryDeviceTest {
     @Test fun everyTextStyleIsReachable() {
         selectTab("Typography")
         PulseTextStyle.entries.forEach { style ->
-            val label = style.name + if (style == PulseTextStyle.Display) " · Heading1 alias" else ""
-            compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText(style.name).performScrollTo().assertIsDisplayed()
         }
     }
 
     @Test fun everyCategoryShowsItsComponents() {
         listOf(
             "Buttons" to "Text actions",
-            "Typography" to "Body",
+            "Typography" to "BodyBase",
             "Cards" to "Standard card",
             "Chips & pills" to "Interactive filter",
             "Selection controls" to "Checkboxes",

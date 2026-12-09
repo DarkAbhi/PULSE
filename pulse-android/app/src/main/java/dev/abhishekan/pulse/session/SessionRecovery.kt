@@ -64,7 +64,7 @@ internal fun SessionUnavailable(
                 ) {
                     PulseText(
                         stringResource(R.string.pulse_app_we_couldn_t_open_your_session),
-                        style = PulseTextStyle.Title,
+                        style = PulseTextStyle.Title4,
                     )
                     PulseText(
                         stringResource(

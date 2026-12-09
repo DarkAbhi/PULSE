@@ -5,7 +5,7 @@ import { formatVehicleLabel, getVehicleIcon } from "@/features/garage/utils/vehi
 import FuelTypeDot from "@/features/garage/components/fuel-type-dot";
 import type { Vehicle } from "@/features/garage/types/garage-types";
 
-const vehicleBadge = "inline-flex items-center gap-1.5 rounded-full bg-chip px-3 py-1.5 text-label-md leading-tight";
+const vehicleBadge = "inline-flex items-center gap-1.5 rounded-full bg-chip px-3 py-1.5 text-body-small-strong";
 
 export default function VehiclesList({ vehicles }: { vehicles: Vehicle[] }) {
   return (
@@ -31,9 +31,9 @@ export default function VehiclesList({ vehicles }: { vehicles: Vehicle[] }) {
                   <VehicleIcon className="size-7 xl:size-9" strokeWidth={2} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-title-lg font-bold wrap-anywhere sm:text-headline-sm xl:text-headline-md">{vehicle.name}</h3>
+                  <h3 className="text-title-4 wrap-anywhere sm:text-title-3 xl:text-title-2">{vehicle.name}</h3>
                   {model && (
-                    <p className="mt-0.5 text-body-sm wrap-anywhere text-muted-foreground sm:text-body-md">{model}</p>
+                    <p className="mt-0.5 text-body-small wrap-anywhere text-muted-foreground sm:text-body-base">{model}</p>
                   )}
                 </div>
               </Link>

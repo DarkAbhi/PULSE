@@ -2,14 +2,14 @@ export const fitnessStyles = {
   muted: "text-(--fitness-muted)",
   timeChip:
     "bg-(--fitness-chip) " +
-    "inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-label-md",
+    "inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-body-small-strong",
   streakDay:
     "bg-(--fitness-chip) " +
     "data-[workout=true]:bg-(image:--fitness-gradient) data-[workout=true]:text-white " +
     "text-(--fitness-muted)",
-  selectedDateDetails: "text-(--fitness-muted) text-body-sm",
+  selectedDateDetails: "text-(--fitness-muted) text-body-small",
   day:
-    "relative grid place-items-center min-w-0 min-h-[clamp(2.75rem,5vw,3.75rem)] rounded-[clamp(.75rem,1.5vw,1.125rem)] font-bold " +
+    "relative grid place-items-center min-w-0 min-h-[clamp(2.75rem,5vw,3.75rem)] rounded-[clamp(.75rem,1.5vw,1.125rem)] font-medium " +
     "[&[data-outside=true]:not([aria-pressed=true])]:text-(--fitness-muted) data-[outside=true]:font-medium " +
     "[&:not([data-workout=true],[aria-pressed=true])]:hover:bg-(--fitness-chip) " +
     "[&[data-workout=true]:not([aria-pressed=true])]:bg-(--fitness-done) " +
@@ -32,14 +32,14 @@ export const fitnessStyles = {
   legendWorkout:
     "grid size-3.5 flex-none rounded-sm place-items-center bg-(--fitness-done) " +
     "after:w-1.25 after:h-1.25 after:rounded-full after:bg-(--fitness-dot)",
-  summaryValue: "text-headline-md lg:text-display-lg",
+  summaryValue: "text-title-2 lg:text-title-1",
   workoutDate:
     "text-(--fitness-muted) " +
-    "block mt-1 mb-2 text-body-sm",
+    "block mt-1 mb-2 text-body-small",
   empty:
     "text-(--fitness-muted) " +
     "p-4.5 border-2 border-dashed border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] rounded-hero text-center",
-  sectionTitle: "mb-3 text-headline-sm",
+  sectionTitle: "mb-3 text-title-3",
   tileGrid:
     "grid gap-4 " +
     "sm:grid-cols-2 " +
@@ -47,9 +47,9 @@ export const fitnessStyles = {
   recentGrid:
     "grid grid-cols-1 gap-[clamp(.75rem,1.8vw,1.5rem)] min-[641px]:grid-cols-2 min-[981px]:grid-cols-3",
   workoutCard: "flex items-center gap-4 h-full",
-  dateBadgeDay: "text-headline-md",
-  dateBadgeMonth: "text-label-caps uppercase",
-  workoutTitle: "text-title-lg",
+  dateBadgeDay: "text-title-2",
+  dateBadgeMonth: "text-body-xs-strong uppercase",
+  workoutTitle: "text-title-4",
   attendance:
     "grid place-items-center w-12 aspect-square flex-none rounded-full " +
     "[background:conic-gradient(var(--brand-blue)_var(--attendance),var(--chip)_0)] " +
@@ -73,5 +73,5 @@ export const fitnessStyles = {
     "group-data-[kind=none]:bg-(--fitness-chip) group-data-[kind=none]:text-(--fitness-muted)",
   scheduleToday:
     "bg-(image:--fitness-gradient) text-white " +
-    "rounded-full px-2 py-0.5 text-label-sm font-bold",
+    "rounded-full px-2 py-0.5 text-body-xs-strong",
 };

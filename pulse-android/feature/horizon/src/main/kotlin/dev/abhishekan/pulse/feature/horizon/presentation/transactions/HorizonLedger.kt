@@ -90,13 +90,13 @@ internal fun LedgerRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(Modifier.size(40.dp).background(accent.copy(alpha = 0.12f), PulseTheme.shapes.medium), contentAlignment = Alignment.Center) {
-            PulseText(tx.name.take(1).uppercase(), style = PulseTextStyle.Title, color = accent)
+            PulseText(tx.name.take(1).uppercase(), style = PulseTextStyle.Title4, color = accent)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            PulseText(tx.name, style = PulseTextStyle.Title3)
+            PulseText(tx.name, style = PulseTextStyle.Title5)
             PulseText(
                 DateTimeFormatter.ofPattern("d MMM · h:mm a").withZone(UserTimeZone.zone).format(tx.date),
-                style = PulseTextStyle.Caption,
+                style = PulseTextStyle.BodyExtraSmall,
                 color = PulseTheme.colors.textSecondary,
             )
             if (!wide) LedgerBadges(tx)
@@ -104,7 +104,7 @@ internal fun LedgerRow(
         if (wide) Box(Modifier.weight(0.8f)) { LedgerBadges(tx) }
         PulseText(
             stringResource(R.string.pulse_horizon_signed_amount, if (credit) "+" else "−", currencyText(tx.amount).asString()),
-            style = PulseTheme.typography.title3.copy(fontFeatureSettings = "tnum"),
+            style = PulseTheme.typography.title5.copy(fontFeatureSettings = "tnum"),
             color = if (credit) PulseTheme.colors.success else PulseTheme.colors.textPrimary,
         )
     }
@@ -117,7 +117,7 @@ private fun LedgerBadges(tx: HorizonTransaction) {
         PulseText(
             tx.categoryName,
             Modifier.background(PulseTheme.colors.primarySoft, PulseTheme.shapes.small).padding(horizontal = 8.dp, vertical = 4.dp),
-            style = PulseTextStyle.Caption,
+            style = PulseTextStyle.BodyExtraSmall,
             color = PulseTheme.colors.onPrimarySoft,
         )
         PulseText(
@@ -133,7 +133,7 @@ private fun LedgerBadges(tx: HorizonTransaction) {
                     },
                     PulseTheme.shapes.small,
                 ).padding(horizontal = 8.dp, vertical = 4.dp),
-            style = PulseTextStyle.Caption,
+            style = PulseTextStyle.BodyExtraSmall,
             color = if (tx.type == "credit") PulseTheme.colors.success else PulseTheme.colors.textSecondary,
         )
     }

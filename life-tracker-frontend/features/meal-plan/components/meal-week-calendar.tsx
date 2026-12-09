@@ -40,14 +40,14 @@ export default function MealWeekCalendar({
         <h2 aria-live="polite" className={styles.weekRange}>
           {weekRange}
           {currentMonday.getUTCFullYear() === weekEnd.getUTCFullYear() && (
-            <span className={`${styles.muted} mt-1.5 block text-label-md`}>{weekEnd.getUTCFullYear()}</span>
+            <span className={`${styles.muted} mt-1.5 block text-body-small-strong`}>{weekEnd.getUTCFullYear()}</span>
           )}
         </h2>
         <div className="flex items-center gap-2">
           <PulseIconButton variant="secondary" size="xl" className={styles.weekArrow} type="button" onClick={() => onMoveWeek(-7)} aria-label="Previous week">
             <ChevronLeft className="size-5" aria-hidden="true" />
           </PulseIconButton>
-          <PulseButton variant="primary" size="xl" labelStyle="strong" className={styles.primaryAction} type="button"
+          <PulseButton variant="primary" size="xl" className={styles.primaryAction} type="button"
             onClick={onToday} disabled={isToday} icon={<LocateFixed className="size-5" aria-hidden="true" />}
           >
             Today

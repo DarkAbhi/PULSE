@@ -33,7 +33,7 @@ export function FitnessSummary({ last, streak, today, workoutDates }: {
     <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-1 lg:gap-6">
       {last && (
         <PulseCard as="section" variant="tile" padding="md" className={`${styles.last} relative isolate flex min-h-40 flex-col justify-between gap-4 overflow-hidden`}>
-          <h2 className="flex items-center gap-2.5 font-semibold"><Clock size={21} aria-hidden="true" />{last.label}</h2>
+          <h2 className="flex items-center gap-2.5 font-medium"><Clock size={21} aria-hidden="true" />{last.label}</h2>
           <div>
             <p className={styles.summaryValue}>{last.value}</p>
             {workoutDates.size > 0 && <p className="mt-1">{last.subtitle}</p>}
@@ -43,7 +43,7 @@ export function FitnessSummary({ last, streak, today, workoutDates }: {
       )}
       {streak && (
         <PulseCard as="section" padding="md" className="flex flex-col justify-between gap-3">
-          <h2 className={`${styles.muted} flex items-center gap-2.5 font-semibold`}><Flame size={21} aria-hidden="true" />{streak.label}</h2>
+          <h2 className={`${styles.muted} flex items-center gap-2.5 font-medium`}><Flame size={21} aria-hidden="true" />{streak.label}</h2>
           <div>
             <p className={styles.summaryValue}>{streak.value}</p>
             <p className={`${styles.muted} mt-1`}>{streak.subtitle}</p>
@@ -54,7 +54,7 @@ export function FitnessSummary({ last, streak, today, workoutDates }: {
               date.setUTCDate(date.getUTCDate() + index - 6);
               const hasWorkout = workoutDates.has(date.toISOString().slice(0, 10));
               return (
-                <li key={index} className={`${styles.streakDay} grid size-7 place-items-center rounded-full text-label-sm font-bold sm:size-8`} data-workout={hasWorkout}>
+                <li key={index} className={`${styles.streakDay} grid size-7 place-items-center rounded-full text-body-xs-strong sm:size-8`} data-workout={hasWorkout}>
                   <span aria-hidden="true">{weekdays[(date.getUTCDay() + 6) % 7][0]}</span>
                   <span className="sr-only">{dayFormatter.format(date)}, {hasWorkout ? "workout logged" : "no workout logged"}</span>
                 </li>
@@ -88,9 +88,9 @@ export function FitnessStats({ cards }: { cards: FitnessStat[] }) {
                 </span>
               )}
               <div className="min-w-0">
-                <h3 className={`${styles.muted} text-label-md`}>{card.label}</h3>
-                <p className="mt-0.5 text-title-lg font-bold tabular-nums wrap-anywhere sm:text-headline-sm">{card.value}</p>
-                <p className={`${styles.muted} mt-0.5 text-caption`}>{card.subtitle}{card.tooltip && ` · ${card.tooltip}`}</p>
+                <h3 className={`${styles.muted} text-body-small-strong`}>{card.label}</h3>
+                <p className="mt-0.5 text-title-4 tabular-nums wrap-anywhere sm:text-title-3">{card.value}</p>
+                <p className={`${styles.muted} mt-0.5 text-body-xs`}>{card.subtitle}{card.tooltip && ` · ${card.tooltip}`}</p>
               </div>
             </PulseCard>
           );

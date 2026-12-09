@@ -102,10 +102,10 @@ internal fun NotificationCard(
         ) {
             PulseText(
                 notification.source.ifBlank { stringResource(R.string.pulse_notifications_source) },
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
                 color = PulseTheme.colors.action,
             )
-            PulseText(notification.title, Modifier.semantics { heading() }, PulseTextStyle.Title)
+            PulseText(notification.title, Modifier.semantics { heading() }, PulseTextStyle.Title4)
             notification.body?.takeIf(String::isNotBlank)?.let { PulseText(it) }
             notification.createdAt?.let { PulseText(formatter.format(it)) }
         }

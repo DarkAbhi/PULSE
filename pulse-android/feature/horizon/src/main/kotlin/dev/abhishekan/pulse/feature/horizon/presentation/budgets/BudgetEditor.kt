@@ -88,11 +88,11 @@ internal fun BudgetEditor(
                             PulseText(
                                 stringResource(R.string.pulse_horizon_budget_details),
                                 Modifier.semantics { heading() },
-                                style = PulseTextStyle.Title3,
+                                style = PulseTextStyle.Title5,
                             )
                             PulseText(
                                 stringResource(R.string.pulse_horizon_budget_details_hint),
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                                 color = colors.textSecondary,
                             )
                         }
@@ -119,19 +119,19 @@ internal fun BudgetEditor(
                         labelAbove = true,
                         accessibilityLabel = stringResource(R.string.pulse_horizon_amount_1_s, UserCurrency.symbol()),
                         error = if (amountError) uiText(R.string.pulse_horizon_purchase_amount_error) else null,
-                        textStyle = PulseTheme.typography.heading1,
-                        leadingIcon = { PulseText(UserCurrency.symbol(), style = PulseTextStyle.Title3) },
+                        textStyle = PulseTheme.typography.title2,
+                        leadingIcon = { PulseText(UserCurrency.symbol(), style = PulseTextStyle.Title5) },
                         placeholder = {
                             PulseText(
                                 stringResource(R.string.pulse_horizon_purchase_amount_placeholder),
-                                style = PulseTextStyle.Heading1,
+                                style = PulseTextStyle.Title2,
                                 color = colors.textSecondary,
                             )
                         },
                         supportingText = {
                             PulseText(
                                 stringResource(R.string.pulse_horizon_budget_amount_hint),
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                                 color = colors.textSecondary,
                             )
                         },
@@ -192,12 +192,12 @@ private fun BudgetPreview() {
                 PulseText(
                     stringResource(R.string.pulse_horizon_budget_preview),
                     Modifier.weight(1f).semantics { heading() },
-                    style = PulseTextStyle.Title3,
+                    style = PulseTextStyle.Title5,
                 )
             }
             PulseText(
                 stringResource(R.string.pulse_horizon_budget_preview_hint),
-                style = PulseTextStyle.Body2,
+                style = PulseTextStyle.BodySmall,
                 color = colors.textSecondary,
             )
             PulseHorizontalDivider(color = colors.border)
@@ -208,7 +208,7 @@ private fun BudgetPreview() {
             ).forEach { (icon, text) ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     BudgetBadge(icon, muted = true)
-                    PulseText(stringResource(text), Modifier.weight(1f), style = PulseTextStyle.Body2, color = colors.textSecondary)
+                    PulseText(stringResource(text), Modifier.weight(1f), style = PulseTextStyle.BodySmall, color = colors.textSecondary)
                 }
             }
         }

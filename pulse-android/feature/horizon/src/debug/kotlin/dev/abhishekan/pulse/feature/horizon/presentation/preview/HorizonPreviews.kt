@@ -218,7 +218,7 @@ private fun DeficitProjectionsPreview() {
                         ).padding(PulseTokens.medium),
                     verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding),
                 ) {
-                    PulseText("Preview fixtures", style = PulseTextStyle.Label)
+                    PulseText("Preview fixtures", style = PulseTextStyle.BodySmallStrong)
                     HorizonMetrics(sample, true, {})
                     ProjectionCard(sample)
                 }

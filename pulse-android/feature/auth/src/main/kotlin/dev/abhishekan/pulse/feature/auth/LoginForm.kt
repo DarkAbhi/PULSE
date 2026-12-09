@@ -46,7 +46,7 @@ internal fun LoginForm(
         PulseText(
             stringResource(R.string.pulse_auth_welcome_back),
             Modifier.semantics { heading() },
-            PulseTextStyle.Title,
+            PulseTextStyle.Title4,
         )
         PulseText(
             stringResource(R.string.pulse_auth_sign_in_to_pick_up_where_you_left_off),

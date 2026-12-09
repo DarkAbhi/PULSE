@@ -110,8 +110,8 @@ export function PulseDialogHeader({
     <header className="flex items-center gap-2.5">
       {icon && <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent text-action" aria-hidden="true">{icon}</span>}
       <div className="min-w-0 flex-1 wrap-anywhere">
-        <h2 className="text-title-xl" id={id}>{children}</h2>
-        {description && <p className="mt-1.5 text-body-sm text-muted-foreground">{description}</p>}
+        <h2 className="text-title-4" id={id}>{children}</h2>
+        {description && <p className="mt-1.5 text-body-small text-muted-foreground">{description}</p>}
       </div>
     </header>
   );
@@ -162,7 +162,6 @@ export function PulseDialogAction({ className = "", variant = "primary", ...prop
       data-variant={variant}
       {...props}
       size="touch"
-      labelStyle="strong"
       variant={actionVariants[variant]}
       form={props.form ?? (props.type !== "button" && props.type !== "reset" ? formId : undefined)}
       type={props.type ?? "submit"}

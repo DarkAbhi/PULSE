@@ -11,7 +11,7 @@ import { formatMoney } from "@/lib/currency/currency.mjs";
 
 import HorizonTag from "@/features/financial-horizon/components/horizon-tag";
 
-const poolAmounts = "text-(length:--finance-pool-value-size) leading-tight font-bold tracking-tight wrap-anywhere tabular-nums";
+const poolAmounts = "text-title-2 wrap-anywhere tabular-nums";
 const poolEditAction = "bg-white/20! px-3.5! text-white! enabled:hover:bg-white/30!";
 
 const poolTypes = {
@@ -61,13 +61,13 @@ function PoolCard({
         <span className={`grid size-10 shrink-0 place-items-center rounded-control ${appearance.icon}`}>
           <Icon name={icon} />
         </span>
-        <h2 className={`text-label-caps leading-tight uppercase ${appearance.label}`}>
+        <h2 className={`text-body-xs-strong uppercase ${appearance.label}`}>
           {title}
         </h2>
         {action}
       </div>
       {children}
-      <p className={`text-body-sm leading-snug lg:min-h-[2.7em] ${appearance.description}`}>{description}</p>
+      <p className={`text-body-small lg:min-h-[2.7em] ${appearance.description}`}>{description}</p>
     </PulseCard>
   );
 }
@@ -122,7 +122,7 @@ export default function HeaderMetrics({
           <form onSubmit={handleSaveBaseConfig} className="flex flex-wrap items-center gap-2">
             <input
               aria-label="Monthly base income"
-              className="h-11 min-w-0 flex-[1_1_6.5rem] rounded-control border-2 border-white/60 bg-white/15 px-3.5 text-title-md font-bold text-white"
+              className="h-11 min-w-0 flex-[1_1_6.5rem] rounded-control border-2 border-white/60 bg-white/15 px-3.5 text-title-5 text-white"
               type="number"
               step="0.01"
               min="0"

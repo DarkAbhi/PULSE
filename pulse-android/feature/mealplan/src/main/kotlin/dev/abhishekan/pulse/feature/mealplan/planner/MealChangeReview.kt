@@ -24,7 +24,7 @@ internal fun MealChangeReview(
         (state.write as? MealWriteState.NeedsReview)?.failure?.let {
             PulseText(uiText(R.string.pulse_mealplan_uncertain_change, it.message))
         }
-        PulseText(stringResource(R.string.pulse_mealplan_review_before_another_change), style = PulseTextStyle.Title)
+        PulseText(stringResource(R.string.pulse_mealplan_review_before_another_change), style = PulseTextStyle.Title4)
         if (showExplanation) {
             PulseText(stringResource(R.string.pulse_mealplan_a_previous_update_may_have_reached_the_server_check))
         }

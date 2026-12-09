@@ -59,7 +59,7 @@ internal fun MealSetupChapterProgress(
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
                 PulseText(
                     stringResource(label),
-                    style = PulseTextStyle.Caption,
+                    style = PulseTextStyle.BodyExtraSmall,
                     color =
                         if (chapter ==
                             (step / 2).coerceAtMost(2)
@@ -102,7 +102,7 @@ internal fun MealSetupInfographic(
             verticalArrangement = Arrangement.spacedBy(PulseTokens.large),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-                PulseText(stringResource(R.string.meal_setup_editorial_title), style = PulseTextStyle.Heading1)
+                PulseText(stringResource(R.string.meal_setup_editorial_title), style = PulseTextStyle.Title2)
                 PulseText(
                     stringResource(
                         if (step == 6) {
@@ -162,10 +162,10 @@ internal fun MealSetupInfographic(
                             )
                         }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
-                            PulseText(stringResource(title), style = PulseTextStyle.Label)
+                            PulseText(stringResource(title), style = PulseTextStyle.BodySmallStrong)
                             PulseText(
                                 stringResource(chapterDescriptions[index]),
-                                style = PulseTextStyle.Caption,
+                                style = PulseTextStyle.BodyExtraSmall,
                                 color = PulseTheme.colors.onPrimarySoft,
                             )
                         }
@@ -174,7 +174,7 @@ internal fun MealSetupInfographic(
             }
             PulseText(
                 stringResource(R.string.meal_setup_editorial_flexible),
-                style = PulseTextStyle.Caption,
+                style = PulseTextStyle.BodyExtraSmall,
                 color = PulseTheme.colors.onPrimarySoft,
             )
         }

@@ -21,12 +21,12 @@ export default function AboutPulse() {
             <Image src="/pulse-logo.png" alt="" width={46} height={46} />
           </span>
           <div>
-            <h3 className="text-headline-lg">Pulse</h3>
-            <p className="mt-1.5 font-semibold text-muted-foreground">Your Life in Rhythm</p>
+            <h3 className="text-title-2">Pulse</h3>
+            <p className="mt-1.5 font-medium text-muted-foreground">Your Life in Rhythm</p>
           </div>
         </div>
         <div className="p-6">
-          <dl className="divide-y divide-divider [&>div]:flex [&>div]:items-baseline [&>div]:justify-between [&>div]:gap-3 [&>div]:py-2.5 [&_dt]:font-semibold [&_dt]:text-muted-foreground [&_dd]:text-right [&_dd]:font-bold [&_dd]:wrap-anywhere [&_dd]:tabular-nums">
+          <dl className="divide-y divide-divider [&>div]:flex [&>div]:items-baseline [&>div]:justify-between [&>div]:gap-3 [&>div]:py-2.5 [&_dt]:font-medium [&_dt]:text-muted-foreground [&_dd]:text-right [&_dd]:font-medium [&_dd]:wrap-anywhere [&_dd]:tabular-nums">
             {version && <div><dt>Version</dt><dd>v{version}</dd></div>}
             {releasedAt && (
               <div>

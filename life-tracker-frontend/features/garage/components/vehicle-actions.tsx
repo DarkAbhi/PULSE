@@ -176,7 +176,7 @@ export function VehicleQuickActions({ vehicle }: { vehicle: ActionVehicle }) {
       <PulseButton
         variant="primary"
         size="lg"
-        className="garage-fuel-action min-w-0 gap-1.5! px-1.5! leading-tight sm:min-h-12 lg:min-h-14"
+        className="garage-fuel-action min-w-0 gap-1.5! px-1.5! sm:min-h-12 lg:min-h-14"
         icon={<Droplet className="size-4 shrink-0" aria-hidden="true" />}
         aria-label={`Add fuel for ${vehicle.name}`}
         aria-haspopup="dialog"
@@ -188,7 +188,7 @@ export function VehicleQuickActions({ vehicle }: { vehicle: ActionVehicle }) {
       <PulseButton
         variant="outline"
         size="lg"
-        className="min-w-0 gap-1.5! px-1.5! leading-tight sm:min-h-12 lg:min-h-14"
+        className="min-w-0 gap-1.5! px-1.5! sm:min-h-12 lg:min-h-14"
         icon={<CircleDot className="size-4 shrink-0" aria-hidden="true" />}
         aria-label={`Mark airfill now for ${vehicle.name}`}
         aria-haspopup="dialog"

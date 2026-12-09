@@ -208,7 +208,7 @@ private fun ProfileScreenContent(
                     val identity: @Composable () -> Unit = {
                         Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
                             PulseCard(Modifier.fillMaxWidth(), highlighted = true) {
-                                PulseText(state.profile?.name ?: username, Modifier.semantics { heading() }, PulseTextStyle.Display)
+                                PulseText(state.profile?.name ?: username, Modifier.semantics { heading() }, PulseTextStyle.Title2)
                                 PulseText(stringResource(R.string.pulse_profile_username, username))
                                 if (state.loading && state.profile == null && !pullRefreshing) {
                                     PulseCenteredLoadingState(
@@ -231,7 +231,7 @@ private fun ProfileScreenContent(
                                 onShowDialog(ProfileDialog.Fixed.Currency)
                             }
                             PulseCard(Modifier.fillMaxWidth()) {
-                                PulseText(stringResource(R.string.pulse_profile_appearance), style = PulseTextStyle.Title)
+                                PulseText(stringResource(R.string.pulse_profile_appearance), style = PulseTextStyle.Title4)
                                 Column(Modifier.selectableGroup()) {
                                     ThemePreference.entries.forEach { choice ->
                                         PulseRadioButton(
@@ -253,7 +253,7 @@ private fun ProfileScreenContent(
                                 PulseText(
                                     stringResource(R.string.pulse_profile_account),
                                     Modifier.semantics { heading() },
-                                    PulseTextStyle.Title,
+                                    PulseTextStyle.Title4,
                                 )
                                 PulseButton(
                                     stringResource(R.string.pulse_profile_password),
@@ -264,14 +264,14 @@ private fun ProfileScreenContent(
                             }
                             APIKeysCard(state, timeZone, pullRefreshing, onAction) { onShowDialog(ProfileDialog.Revoke(it)) }
                             PulseCard(Modifier.fillMaxWidth()) {
-                                PulseText(stringResource(R.string.pulse_profile_about), style = PulseTextStyle.Title)
+                                PulseText(stringResource(R.string.pulse_profile_about), style = PulseTextStyle.Title4)
                                 Image(
                                     painterResource(CoreUiR.drawable.pulse_logo),
                                     contentDescription = null,
                                     modifier = Modifier.size(80.dp),
                                 )
-                                PulseText(stringResource(R.string.pulse_profile_brand), style = PulseTextStyle.Display)
-                                PulseText(stringResource(R.string.pulse_profile_tagline), style = PulseTextStyle.Title)
+                                PulseText(stringResource(R.string.pulse_profile_brand), style = PulseTextStyle.Title2)
+                                PulseText(stringResource(R.string.pulse_profile_tagline), style = PulseTextStyle.Title4)
                             }
                             PulseButton(stringResource(R.string.pulse_profile_logout), {
                                 onShowDialog(ProfileDialog.Fixed.Logout)

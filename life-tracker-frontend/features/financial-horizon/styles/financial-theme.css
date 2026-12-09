@@ -1,6 +1,4 @@
 :root {
-  --finance-section-heading: clamp(1.3rem, 2.2vw, 1.65rem);
-  --finance-pool-value-size: clamp(1.9rem, 3vw, 2.5rem);
   --finance-budget-card-max: 26.25rem;
   --finance-pool-start-from: var(--brand-indigo);
   --finance-pool-start-to: #9b2bd8;

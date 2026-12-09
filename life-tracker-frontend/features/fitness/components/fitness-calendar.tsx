@@ -40,7 +40,7 @@ export default function FitnessCalendar({ today, workoutsByDate, schedule, summa
   const selectedWeekday = parseDate(selectedDate).getUTCDay() || 7;
   const plan = selectedDate >= today && schedule.find((day) => day.weekday === selectedWeekday);
   const selectedDayHeading = (
-    <h2 className="text-title-md font-bold">
+    <h2 className="text-title-5">
       <time dateTime={selectedDate}>{selectedDayFormatter.format(parseDate(selectedDate))}</time>
     </h2>
   );
@@ -59,9 +59,9 @@ export default function FitnessCalendar({ today, workoutsByDate, schedule, summa
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-6">
         <PulseCard as="section" aria-label="Workout calendar" padding="md" className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 aria-live="polite" className="text-headline-sm sm:text-headline-md">
+            <h2 aria-live="polite" className="text-title-3 sm:text-title-2">
               {monthFormatter.format(parseDate(`${month}-01`))}
-              <span className={`${styles.muted} mt-1 block text-label-md`}>{month.slice(0, 4)}</span>
+              <span className={`${styles.muted} mt-1 block text-body-small-strong`}>{month.slice(0, 4)}</span>
             </h2>
             <div className="ml-auto flex items-center gap-2">
               {selectedDate <= today && (
@@ -79,7 +79,7 @@ export default function FitnessCalendar({ today, workoutsByDate, schedule, summa
           </div>
           <div role="group" aria-label="Select a date" className="grid grid-cols-7 gap-1 sm:gap-2">
             {weekdays.map((weekday) => (
-              <span key={weekday} aria-hidden="true" className={`${styles.muted} pb-1 text-center text-label-sm font-bold sm:text-label-md`}>{weekday}</span>
+              <span key={weekday} aria-hidden="true" className={`${styles.muted} pb-1 text-center text-body-xs-strong sm:text-body-small-strong`}>{weekday}</span>
             ))}
             {calendarDays(month).map((date) => {
               const count = workoutsByDate[date]?.workouts.length ?? 0;
@@ -100,7 +100,7 @@ export default function FitnessCalendar({ today, workoutsByDate, schedule, summa
               );
             })}
           </div>
-          <ul aria-hidden="true" className={`${styles.muted} mt-4 flex flex-wrap gap-x-4 gap-y-2 text-label-sm font-semibold sm:text-label-md`}>
+          <ul aria-hidden="true" className={`${styles.muted} mt-4 flex flex-wrap gap-x-4 gap-y-2 text-body-xs-strong sm:text-body-small-strong`}>
             <li className="flex items-center gap-1.5"><span className={styles.legendToday} />Today</li>
             <li className="flex items-center gap-1.5"><span className={styles.legendSelected} />Selected</li>
             <li className="flex items-center gap-1.5"><span className={styles.legendWorkout} />Workout logged</li>
@@ -122,7 +122,7 @@ export default function FitnessCalendar({ today, workoutsByDate, schedule, summa
                       <Link
                         href={`/fitness/${visit.id}`}
                         aria-label={`View workout for ${label ?? "gym visit"} at ${visit.time_label}`}
-                        className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-chip px-4 text-label-md font-bold hover:bg-divider"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-chip px-4 text-body-small-strong hover:bg-divider"
                       >
                         View workout
                         <ChevronRight aria-hidden="true" className="size-4" />
@@ -137,7 +137,7 @@ export default function FitnessCalendar({ today, workoutsByDate, schedule, summa
                 <p className={styles.selectedDateDetails}>No workout logged</p>
               </div>
             )}
-            {plan && <p className="border-t border-divider pt-3 text-label-md wrap-anywhere"><span className={styles.muted}>Scheduled</span> · {workoutLabel(plan)}</p>}
+            {plan && <p className="border-t border-divider pt-3 text-body-small-strong wrap-anywhere"><span className={styles.muted}>Scheduled</span> · {workoutLabel(plan)}</p>}
           </PulseCard>
         </div>
       </div>

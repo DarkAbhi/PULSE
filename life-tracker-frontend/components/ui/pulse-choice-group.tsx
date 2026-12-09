@@ -53,8 +53,8 @@ export default function PulseChoiceGroup(props: Props) {
             if (props.multiple) props.onChange(checked ? props.value.filter(v => v !== option.value) : [...props.value, option.value]);
             else props.onChange(option.value);
           }} />
-          {option.icon && <span aria-hidden="true" className="text-headline-sm">{option.icon}</span>}
-          <span className="text-body-sm font-medium sm:text-body-md">{option.label}</span>
+          {option.icon && <span aria-hidden="true" className="text-title-3">{option.icon}</span>}
+          <span className="text-body-small-strong sm:text-body-base-strong">{option.label}</span>
         </label>;
       })}
     </div>

@@ -172,7 +172,7 @@ private fun GlanceTile(
     ) {
         leading()
         Column {
-            PulseText(value, style = PulseTextStyle.Title)
+            PulseText(value, style = PulseTextStyle.Title4)
             PulseText(label, color = PulseTheme.colors.textSecondary)
             progress?.let {
                 PulseLinearProgressIndicator({ it }, Modifier.fillMaxWidth(), color = progressColor)
@@ -222,7 +222,7 @@ internal fun DashboardSectionHeader(
     onAction: () -> Unit,
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        PulseText(title, Modifier.weight(1f).semantics { heading() }, style = PulseTextStyle.Heading3)
+        PulseText(title, Modifier.weight(1f).semantics { heading() }, style = PulseTextStyle.Title3)
         PulseButton(
             action,
             onAction,

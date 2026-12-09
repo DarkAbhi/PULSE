@@ -35,7 +35,7 @@ fun PulseNumberField(
         singleLine = true,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
-        textStyle = PulseTheme.typography.title2.copy(textAlign = TextAlign.Center, fontFeatureSettings = "tnum"),
+        textStyle = PulseTheme.typography.title4.copy(textAlign = TextAlign.Center, fontFeatureSettings = "tnum"),
         suffix = suffix,
         shape = PulseTheme.shapes.medium,
         colors =

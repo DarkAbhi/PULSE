@@ -46,7 +46,7 @@ internal fun CustomMealTimes(
     }
     times.filterNot { it.isDefault }.forEach { time ->
         PulseCard(Modifier.fillMaxWidth()) {
-            PulseText(time.name, style = PulseTextStyle.Title)
+            PulseText(time.name, style = PulseTextStyle.Title4)
             PulseText(
                 stringResource(
                     if (time.end < time.start) R.string.pulse_mealplan_overnight_time_range else R.string.pulse_mealplan_time_range,

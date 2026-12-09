@@ -41,7 +41,7 @@ fun PulseSelectionField(
     val keyboard = LocalSoftwareKeyboardController.current
     val description = stringResource(R.string.pulse_ui_selection_label, label, selected)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(if (labelAbove) 8.dp else 0.dp)) {
-        if (labelAbove) PulseText(label, style = PulseTextStyle.Label)
+        if (labelAbove) PulseText(label, style = PulseTextStyle.BodySmallStrong)
         Box {
             OutlinedButton(
                 {

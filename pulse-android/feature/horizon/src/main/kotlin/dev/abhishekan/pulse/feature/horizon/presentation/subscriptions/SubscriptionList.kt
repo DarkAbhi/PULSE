@@ -106,17 +106,17 @@ internal fun SubscriptionList(
                                 ) {
                                     if (columns > 1 || group.size == 1) SubscriptionIconBadge(icon)
                                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        PulseText(stringResource(label), style = PulseTextStyle.Body2, color = colors.textSecondary)
+                                        PulseText(stringResource(label), style = PulseTextStyle.BodySmall, color = colors.textSecondary)
                                         FlowRow(
                                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                                             verticalArrangement = Arrangement.spacedBy(4.dp),
                                         ) {
-                                            PulseText(value, style = PulseTextStyle.Heading2)
+                                            PulseText(value, style = PulseTextStyle.Title2)
                                             if (label == R.string.pulse_horizon_subscription_upcoming_count) {
                                                 PulseText(
                                                     stringResource(R.string.pulse_horizon_subscription_next_seven_days),
                                                     Modifier.align(Alignment.CenterVertically),
-                                                    style = PulseTextStyle.Body2,
+                                                    style = PulseTextStyle.BodySmall,
                                                     color = colors.warning,
                                                 )
                                             }
@@ -133,7 +133,7 @@ internal fun SubscriptionList(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalArrangement = Arrangement.spacedBy(PulseTokens.small),
             ) {
-                PulseText(stringResource(R.string.pulse_horizon_subscription_your_subscriptions), style = PulseTextStyle.Heading2)
+                PulseText(stringResource(R.string.pulse_horizon_subscription_your_subscriptions), style = PulseTextStyle.Title2)
                 PulseButton(stringResource(R.string.pulse_horizon_add_subscription), add, enabled = canMutate)
             }
             if (data.subscriptions.isEmpty()) {
@@ -195,12 +195,12 @@ private fun SubscriptionListCard(
                             .trim()
                             .take(1)
                             .uppercase(),
-                        style = PulseTextStyle.Heading2,
+                        style = PulseTextStyle.Title2,
                         color = colors.onPrimarySoft,
                     )
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PulseText(item.name, style = PulseTextStyle.Title3)
+                    PulseText(item.name, style = PulseTextStyle.Title5)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         category?.let { SubscriptionPill(it, colors.surfaceMuted, colors.textSecondary) }
                         SubscriptionPill(horizonOption(item.cycle), colors.surfaceMuted, colors.textSecondary)
@@ -213,7 +213,7 @@ private fun SubscriptionListCard(
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                PulseText(currencyText(item.amount).asString(), style = PulseTextStyle.Heading2)
+                PulseText(currencyText(item.amount).asString(), style = PulseTextStyle.Title2)
                 PulseText(
                     stringResource(
                         if (item.cycle ==
@@ -225,7 +225,7 @@ private fun SubscriptionListCard(
                         },
                     ),
                     Modifier.align(Alignment.CenterVertically),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                 )
             }
@@ -271,7 +271,7 @@ private fun SubscriptionListCard(
                                     },
                                 )
                             },
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                         )
                         if (active && days != null) {
                             PulseText(
@@ -285,14 +285,14 @@ private fun SubscriptionListCard(
                                             days,
                                         )
                                 },
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                                 color = renewalForeground,
                             )
                         }
                         item.billingDay?.let {
                             PulseText(
                                 stringResource(R.string.pulse_horizon_billing_day_1_s, it),
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                                 color = colors.textSecondary,
                             )
                         }
@@ -312,7 +312,7 @@ private fun SubscriptionListCard(
                     stringResource(R.string.pulse_horizon_subscription_monthly_equivalent),
                 )
             }
-            item.notes?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.Body2, color = colors.textSecondary) }
+            item.notes?.takeIf { it.isNotBlank() }?.let { PulseText(it, style = PulseTextStyle.BodySmall, color = colors.textSecondary) }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PulseButton(
                     stringResource(R.string.pulse_horizon_edit),
@@ -361,8 +361,8 @@ private fun SubscriptionDetail(
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(icon), null, Modifier.size(20.dp), tint = colors.textSecondary)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                PulseText(value, style = PulseTextStyle.Label)
-                PulseText(label, style = PulseTextStyle.Body2, color = colors.textSecondary)
+                PulseText(value, style = PulseTextStyle.BodySmallStrong)
+                PulseText(label, style = PulseTextStyle.BodySmall, color = colors.textSecondary)
             }
         }
     }
@@ -375,7 +375,7 @@ private fun SubscriptionPill(
     foreground: Color,
 ) {
     Surface(shape = CircleShape, color = background) {
-        PulseText(text, Modifier.padding(horizontal = 12.dp, vertical = 4.dp), style = PulseTextStyle.Body2, color = foreground)
+        PulseText(text, Modifier.padding(horizontal = 12.dp, vertical = 4.dp), style = PulseTextStyle.BodySmall, color = foreground)
     }
 }
 

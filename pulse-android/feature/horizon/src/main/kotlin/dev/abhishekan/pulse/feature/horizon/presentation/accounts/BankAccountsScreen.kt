@@ -189,10 +189,10 @@ private fun BankAccountRow(
         ) {
             BankAccountInitialsBadge(account.displayName)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
-                PulseText(account.displayName, style = PulseTextStyle.Label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                PulseText(account.displayName, style = PulseTextStyle.BodySmallStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 PulseText(
                     subtitle,
-                    style = PulseTextStyle.Body3,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -217,7 +217,7 @@ private fun BankAccountTag(
         PulseText(
             label,
             modifier = Modifier.padding(horizontal = PulseTokens.small, vertical = PulseTokens.tiny),
-            style = PulseTextStyle.Caption,
+            style = PulseTextStyle.BodyExtraSmall,
             color = foreground,
         )
     }
@@ -288,7 +288,7 @@ private fun BankAccountInitialsBadge(name: String) {
             PulseText(
                 initials,
                 modifier = Modifier.padding(horizontal = PulseTokens.tiny),
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
                 color = PulseTheme.colors.info,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -356,13 +356,13 @@ private fun EmptyBankAccounts(
         PulseText(
             stringResource(R.string.pulse_horizon_no_bank_accounts),
             Modifier.padding(top = PulseSpacing.extraLarge).semantics { heading() },
-            style = PulseTextStyle.Heading3,
+            style = PulseTextStyle.Title3,
             textAlign = TextAlign.Center,
         )
         PulseText(
             stringResource(R.string.pulse_horizon_no_bank_accounts_help),
             Modifier.widthIn(max = PulseTokens.readingWidth / 2).padding(top = PulseSpacing.small, bottom = PulseSpacing.cardPadding),
-            style = PulseTextStyle.Body2,
+            style = PulseTextStyle.BodySmall,
             color = PulseTheme.colors.textSecondary,
             textAlign = TextAlign.Center,
         )

@@ -114,10 +114,10 @@ internal fun WorkoutHero(
                 horizontalArrangement = Arrangement.spacedBy(PulseSpacing.medium),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PulseText(day, style = PulseTextStyle.DisplayXL, color = Color.White)
+                PulseText(day, style = PulseTextStyle.Title1, color = Color.White)
                 Column {
-                    PulseText(weekday, style = PulseTextStyle.Heading2, color = Color.White)
-                    PulseText(monthYear, style = PulseTextStyle.Title3, color = Color.White.copy(alpha = 0.90f))
+                    PulseText(weekday, style = PulseTextStyle.Title2, color = Color.White)
+                    PulseText(monthYear, style = PulseTextStyle.Title5, color = Color.White.copy(alpha = 0.90f))
                 }
             }
             WorkoutHeroMetrics(info, timeZone, wide)
@@ -142,7 +142,7 @@ private fun WorkoutHeroTag(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         symbol?.let { WorkoutGlyph(it, tint, Modifier.size(16.dp)) }
-        PulseText(label, style = PulseTextStyle.Label2, color = tint)
+        PulseText(label, style = PulseTextStyle.BodyExtraSmallStrong, color = tint)
     }
 }
 
@@ -198,11 +198,11 @@ private fun WorkoutHeroMetrics(
                         ) {
                             val labelColor = Color.White.copy(alpha = 0.88f)
                             WorkoutGlyph(metric.symbol, labelColor, Modifier.size(14.dp))
-                            PulseText(stringResource(metric.label), style = PulseTextStyle.Caption, color = labelColor)
+                            PulseText(stringResource(metric.label), style = PulseTextStyle.BodyExtraSmall, color = labelColor)
                         }
                         PulseText(
                             metric.value ?: stringResource(R.string.pulse_fitness_workout_missing_value),
-                            style = PulseTextStyle.Title3,
+                            style = PulseTextStyle.Title5,
                             color = Color.White,
                         )
                     }

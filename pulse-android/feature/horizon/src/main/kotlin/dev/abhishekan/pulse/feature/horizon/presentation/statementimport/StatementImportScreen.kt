@@ -282,7 +282,7 @@ private fun StatementReview(
                     ) {
                         PulseText(
                             stringResource(R.string.pulse_horizon_statement_reconciled, batch.parsed, batch.duplicates),
-                            style = PulseTextStyle.Label,
+                            style = PulseTextStyle.BodySmallStrong,
                         )
                         when {
                             batch.parsed == batch.duplicates -> StatementSupportingText(R.string.pulse_horizon_statement_duplicates_only)
@@ -350,7 +350,7 @@ private fun StatementPagination(
     ) {
         PulseText(
             stringResource(R.string.pulse_horizon_statement_page, page.page, pageCount),
-            style = PulseTextStyle.Label,
+            style = PulseTextStyle.BodySmallStrong,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
             PulseButton(
@@ -396,7 +396,7 @@ private fun StatementImportError(
 
 @Composable
 private fun StatementSupportingText(label: Int) {
-    PulseText(stringResource(label), style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary)
+    PulseText(stringResource(label), style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
 }
 
 @Composable
@@ -415,11 +415,11 @@ private fun ImportRowCard(
     PulseCard(Modifier.fillMaxWidth(), border = BorderStroke(1.dp, colors.border), contentPadding = PulseTokens.medium) {
         PulseText(
             row.description.ifBlank { stringResource(R.string.pulse_horizon_statement_no_description) },
-            style = PulseTextStyle.Title3,
+            style = PulseTextStyle.Title5,
         )
         PulseText(
             stringResource(R.string.pulse_horizon_statement_row_summary, dateLabel, horizonOption(row.type), row.amount, currency),
-            style = PulseTextStyle.Body2,
+            style = PulseTextStyle.BodySmall,
             color = colors.textSecondary,
         )
         if (row.duplicate) {
@@ -433,7 +433,7 @@ private fun ImportRowCard(
                         categories.find { it.id == row.categoryId }?.displayName
                             ?: stringResource(R.string.pulse_horizon_unavailable_selection)
                     }
-                PulseText(categoryName, style = PulseTextStyle.Body2, color = colors.textSecondary)
+                PulseText(categoryName, style = PulseTextStyle.BodySmall, color = colors.textSecondary)
             }
             if ("POSSIBLE_MANUAL_MATCH" in row.warnings) StatementSupportingText(R.string.pulse_horizon_statement_manual_match)
             Row(
@@ -485,7 +485,7 @@ private fun StatementRowFields(
         if (row.originalNarration.isNotBlank()) {
             Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
                 StatementSupportingText(R.string.pulse_horizon_statement_original_narration)
-                PulseText(row.originalNarration, style = PulseTextStyle.Body2)
+                PulseText(row.originalNarration, style = PulseTextStyle.BodySmall)
             }
         }
         SubscriptionInput(

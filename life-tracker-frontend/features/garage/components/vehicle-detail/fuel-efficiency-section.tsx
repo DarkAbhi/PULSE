@@ -61,12 +61,12 @@ export default function FuelEfficiencySection({
           </div>
         );
       })}
-      <div className="flex items-start gap-3 rounded-2xl bg-muted px-4 py-3.5 text-body-sm leading-normal text-muted-foreground">
+      <div className="flex items-start gap-3 rounded-2xl bg-muted px-4 py-3.5 text-body-small text-muted-foreground">
         <Info className="mt-px size-5 flex-none text-action" aria-hidden="true" />
         <p>Add two full tank entries with increasing odometer readings to calculate efficiency.</p>
       </div>
-      <details className="text-muted-foreground text-body-sm">
-        <summary className="w-fit cursor-pointer rounded py-2 font-bold underline focus-visible:outline-2 focus-visible:outline-ring">
+      <details className="text-muted-foreground text-body-small">
+        <summary className="w-fit cursor-pointer rounded py-2 font-medium underline focus-visible:outline-2 focus-visible:outline-ring">
           How fuel economy is calculated
         </summary>
         <p>Efficiency uses complete full-tank intervals, including partial fills. Missed fills reset the calculation. Average is weighted by fuel used, and latest is the most recent complete interval.</p>

@@ -106,7 +106,7 @@ fun ExerciseEditorScreen(
                 }
                 if (editor.queued.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
-                        PulseText(stringResource(R.string.pulse_fitness_queued_exercises), style = PulseTextStyle.Label)
+                        PulseText(stringResource(R.string.pulse_fitness_queued_exercises), style = PulseTextStyle.BodySmallStrong)
                         editor.queued.forEachIndexed { index, draft ->
                             PulseButton(
                                 stringResource(R.string.pulse_fitness_remove_queued_exercise, draft.name),

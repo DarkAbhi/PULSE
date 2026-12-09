@@ -75,13 +75,7 @@ internal fun DashboardGreeting(
             else -> 400.dp
         }
     val titleStyle =
-        with(PulseTheme.typography) {
-            when {
-                dense -> heading1
-                compact -> displayLarge
-                else -> displayXL
-            }
-        }
+        if (dense) PulseTheme.typography.title2 else PulseTheme.typography.title1
     val darkTheme = PulseTheme.isDark
     val greetingInk = if (darkTheme) Color.White else Color(0xFF191633)
     val greetingMuted = if (darkTheme) Color.White.copy(alpha = 0.85f) else Color(0xFF605C78)
@@ -100,7 +94,7 @@ internal fun DashboardGreeting(
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    PulseText(formatDashboardTime(now, zone = timeZone), style = PulseTextStyle.Heading2, color = greetingInk)
+                    PulseText(formatDashboardTime(now, zone = timeZone), style = PulseTextStyle.Title2, color = greetingInk)
                     PulseText(formatDashboardDate(now, zone = timeZone), color = greetingMuted)
                 }
                 val notificationLabel =
@@ -117,7 +111,16 @@ internal fun DashboardGreeting(
                                 containerColor = PulseTheme.colors.primary,
                                 contentColor = PulseTheme.colors.onPrimary,
                             ) {
-                                PulseText(if (notificationCount > 9) "9+" else notificationCount.toString(), style = PulseTextStyle.Caption)
+                                PulseText(
+                                    if (notificationCount >
+                                        9
+                                    ) {
+                                        "9+"
+                                    } else {
+                                        notificationCount.toString()
+                                    },
+                                    style = PulseTextStyle.BodyExtraSmall,
+                                )
                             }
                         }
                     }) {
@@ -132,7 +135,7 @@ internal fun DashboardGreeting(
             }
             Spacer(Modifier.weight(1f).heightIn(min = if (dense) 10.dp else 48.dp))
             Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-                PulseText(stringResource(R.string.pulse_home_good_to_see_you), style = PulseTextStyle.Title2, color = greetingMuted)
+                PulseText(stringResource(R.string.pulse_home_good_to_see_you), style = PulseTextStyle.Title4, color = greetingMuted)
                 PulseText(
                     name,
                     Modifier.fillMaxWidth().semantics { heading() },

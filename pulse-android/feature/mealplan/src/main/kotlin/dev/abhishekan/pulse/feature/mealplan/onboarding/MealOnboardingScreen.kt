@@ -106,7 +106,7 @@ internal fun MealOnboardingScreen(
                             contentDescription = progressLabel
                             liveRegion = LiveRegionMode.Polite
                         },
-                        style = PulseTextStyle.Label,
+                        style = PulseTextStyle.BodySmallStrong,
                         color = PulseTheme.colors.textSecondary,
                     )
                     MealSetupChapterProgress(
@@ -120,7 +120,7 @@ internal fun MealOnboardingScreen(
                             PulseText(
                                 stringResource(if (state.step == 6) R.string.meal_setup_review_title else questionTitles[state.step]),
                                 Modifier.semantics { heading() },
-                                style = if (wide) PulseTextStyle.Heading1 else PulseTextStyle.Heading2,
+                                style = if (wide) PulseTextStyle.Title2 else PulseTextStyle.Title2,
                             )
                             PulseText(
                                 stringResource(
@@ -132,7 +132,7 @@ internal fun MealOnboardingScreen(
                                         questionDescriptions[state.step]
                                     },
                                 ),
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                                 color = PulseTheme.colors.textSecondary,
                             )
                         }

@@ -23,12 +23,12 @@ export default function SectionHeader({
       <div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Icon name={icon} className="size-6 text-brand-blue" />
-          <h2 id={id} className="text-(length:--finance-section-heading) leading-tight font-bold tracking-tight">
+          <h2 id={id} className="text-title-3">
             {title}
           </h2>
           {badges}
         </div>
-        {description && <p className="mt-1 max-w-prose text-body-sm text-muted-foreground">{description}</p>}
+        {description && <p className="mt-1 max-w-prose text-body-small text-muted-foreground">{description}</p>}
       </div>
       {children}
     </header>

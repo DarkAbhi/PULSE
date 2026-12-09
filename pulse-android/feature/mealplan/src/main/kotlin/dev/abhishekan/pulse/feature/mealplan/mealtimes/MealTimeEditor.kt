@@ -131,7 +131,7 @@ private fun MealTimePickerField(
     onClick: () -> Unit,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         PulseButton(
             value,
             onClick,

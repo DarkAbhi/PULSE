@@ -56,7 +56,7 @@ internal fun TransactionPickerField(
 ) {
     val title = stringResource(label)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PulseText(title, style = PulseTextStyle.Label)
+        PulseText(title, style = PulseTextStyle.BodySmallStrong)
         PulseButton(
             value,
             onClick,
@@ -86,8 +86,8 @@ internal fun HorizonFormSection(
                     }
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    PulseText(stringResource(title), Modifier.semantics { heading() }, style = PulseTextStyle.Title3)
-                    hint?.let { PulseText(stringResource(it), style = PulseTextStyle.Body2, color = colors.textSecondary) }
+                    PulseText(stringResource(title), Modifier.semantics { heading() }, style = PulseTextStyle.Title5)
+                    hint?.let { PulseText(stringResource(it), style = PulseTextStyle.BodySmall, color = colors.textSecondary) }
                 }
             }
             content()
@@ -147,7 +147,7 @@ internal fun SubscriptionSegments(
 ) {
     val colors = PulseTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val stacked = maxWidth < (options.size * 80).dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
             val option: @Composable (String, Modifier) -> Unit = { key, modifier ->
@@ -183,7 +183,7 @@ internal fun SubscriptionSegments(
                                 } else {
                                     colors.textPrimary
                                 },
-                            style = PulseTextStyle.Label,
+                            style = PulseTextStyle.BodySmallStrong,
                         )
                     }
                 }
@@ -224,7 +224,7 @@ internal fun SubscriptionRelation(
     val keyboard = LocalSoftwareKeyboardController.current
     var expanded by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PulseText(title, style = PulseTextStyle.Label)
+        PulseText(title, style = PulseTextStyle.BodySmallStrong)
         Box {
             PulseButton(
                 text = selected,

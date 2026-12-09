@@ -99,7 +99,7 @@ private fun GaragePreview() {
                         ).padding(PulseTokens.medium),
                     verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding),
                 ) {
-                    PulseText("Your garage", style = PulseTextStyle.Display)
+                    PulseText("Your garage", style = PulseTextStyle.Title2)
                     if (size ==
                         PulseWindowSize.Compact
                     ) {

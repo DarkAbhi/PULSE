@@ -36,7 +36,7 @@ internal fun APIKeysCard(
     val locale = LocalConfiguration.current.locales[0]
     val formatter = remember(timeZone, locale) { DateTimeFormatter.ofPattern("d MMM yyyy", locale).withZone(timeZone) }
     PulseCard(modifier.fillMaxWidth()) {
-        PulseText(stringResource(R.string.pulse_profile_keys), Modifier.semantics { heading() }, PulseTextStyle.Title)
+        PulseText(stringResource(R.string.pulse_profile_keys), Modifier.semantics { heading() }, PulseTextStyle.Title4)
         PulseText(stringResource(R.string.pulse_profile_keys_description))
         if (state.keysLoading && !state.keysLoaded && !pullRefreshing) {
             PulseCenteredLoadingState(stringResource(R.string.pulse_profile_keys), Modifier.fillMaxWidth())
@@ -48,7 +48,7 @@ internal fun APIKeysCard(
             PulseEmptyState(stringResource(R.string.pulse_profile_no_keys), stringResource(R.string.pulse_profile_no_keys_body))
         }
         state.keys.forEach { key ->
-            PulseText(key.name, style = PulseTextStyle.Label)
+            PulseText(key.name, style = PulseTextStyle.BodySmallStrong)
             PulseText(
                 stringResource(
                     R.string.pulse_profile_key_metadata,

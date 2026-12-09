@@ -43,7 +43,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.abhishekan.pulse.core.ui.PulseTheme
@@ -139,9 +138,8 @@ fun PulseNavigationRail(
                         BasicText(
                             item.label,
                             style =
-                                PulseTheme.typography.label2.copy(
+                                (if (selected) PulseTheme.typography.bodyExtraSmallStrong else PulseTheme.typography.bodyExtraSmall).copy(
                                     color = contentColor,
-                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                     textAlign = TextAlign.Center,
                                 ),
                         )

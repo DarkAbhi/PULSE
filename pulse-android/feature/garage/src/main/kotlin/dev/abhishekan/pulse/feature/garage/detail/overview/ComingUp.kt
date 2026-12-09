@@ -41,7 +41,7 @@ internal fun ComingUp(
     openAir: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        PulseText(stringResource(R.string.pulse_garage_coming_up), Modifier.semantics { heading() }, PulseTextStyle.Title2)
+        PulseText(stringResource(R.string.pulse_garage_coming_up), Modifier.semantics { heading() }, PulseTextStyle.Title4)
         data.upcoming.forEach { item ->
             val lastAt = item.lastAt
             val progress = item.progress
@@ -77,22 +77,26 @@ internal fun ComingUp(
                     )
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    PulseText(title, style = PulseTextStyle.Title3)
-                    PulseText(scheduleSourceLabel(item.source), style = PulseTextStyle.Caption, color = PulseTheme.colors.textSecondary)
+                    PulseText(title, style = PulseTextStyle.Title5)
+                    PulseText(
+                        scheduleSourceLabel(item.source),
+                        style = PulseTextStyle.BodyExtraSmall,
+                        color = PulseTheme.colors.textSecondary,
+                    )
                     PulseText(
                         upcomingText(item),
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = if (item.status == "overdue") PulseTheme.colors.error else PulseTheme.colors.textSecondary,
                     )
                     if (item.distanceUnavailable &&
                         item.status != "needs_odometer"
                     ) {
-                        PulseText(stringResource(R.string.pulse_garage_schedule_needs_odometer), style = PulseTextStyle.Caption)
+                        PulseText(stringResource(R.string.pulse_garage_schedule_needs_odometer), style = PulseTextStyle.BodyExtraSmall)
                     }
                     if (pressure && lastAt != null) {
                         PulseText(
                             stringResource(R.string.pulse_garage_upcoming_last_air, garageDate(lastAt)),
-                            style = PulseTextStyle.Caption,
+                            style = PulseTextStyle.BodyExtraSmall,
                             color = PulseTheme.colors.textSecondary,
                         )
                     }

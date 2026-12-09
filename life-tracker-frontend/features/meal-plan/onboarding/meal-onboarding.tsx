@@ -18,13 +18,13 @@ import { gradientClass, pillClass } from "@/features/meal-plan/onboarding/meal-p
 import { MealPlate, mealSlotColors } from "@/features/meal-plan/components/meal-visuals";
 
 const goalIcons = [Soup, Leaf, Sprout];
-const mutedClass = "text-body-sm text-muted-foreground";
-const errorClass = "text-label-md font-bold text-destructive";
+const mutedClass = "text-body-small text-muted-foreground";
+const errorClass = "text-body-small-strong text-destructive";
 const pillGroupClass = "flex flex-wrap gap-2.5";
 const choiceFocusClass = "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand";
-const timeSelectClass = "h-11 min-w-[74px] cursor-pointer rounded-control border-[1.5px] border-divider bg-card px-3 font-bold tabular-nums max-[401px]:min-w-[50px] max-[401px]:px-1";
+const timeSelectClass = "h-11 min-w-[74px] cursor-pointer rounded-control border-[1.5px] border-divider bg-card px-3 font-medium tabular-nums max-[401px]:min-w-[50px] max-[401px]:px-1";
 const timeRowClass = "flex flex-wrap items-center justify-between gap-4 px-4 py-3.5 max-sheet:flex-col max-sheet:items-start max-sheet:gap-2 max-[401px]:px-2.5";
-const timeNameClass = "flex min-w-0 items-center gap-3 font-bold wrap-anywhere";
+const timeNameClass = "flex min-w-0 items-center gap-3 font-medium wrap-anywhere";
 const dotClass = "size-3 shrink-0 rounded-full bg-(--slot-color)";
 const summaryTimeClass = "shrink-0 text-muted-foreground tabular-nums";
 
@@ -53,7 +53,7 @@ function UsualTime({ label, value, onChange }: { label: string; value: string; o
     onChange(`${twoDigits(nextHour % 12 + (nextPeriod === "PM" ? 12 : 0))}:${nextMinute}`);
   }
 
-  return <div className="flex max-w-full flex-wrap items-center gap-2 font-bold max-[401px]:gap-1" role="group" aria-label={`Usual time for ${label}`}>
+  return <div className="flex max-w-full flex-wrap items-center gap-2 font-medium max-[401px]:gap-1" role="group" aria-label={`Usual time for ${label}`}>
     <select className={timeSelectClass} aria-label={`${label} hour`} value={hour12} onChange={event => update(Number(event.target.value), minute, period)}>
       {hours.map(option => <option key={option}>{option}</option>)}
     </select>
@@ -62,7 +62,7 @@ function UsualTime({ label, value, onChange }: { label: string; value: string; o
       {minutes.map(option => <option key={option}>{option}</option>)}
     </select>
     <div className="ml-1 inline-flex rounded-full bg-chip p-1 max-[401px]:ml-0 max-[401px]:p-0.5">
-      {periods.map(option => <button key={option} className="min-h-9 min-w-11 rounded-full px-2.5 text-label-md font-bold text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-card max-[401px]:px-1" type="button" aria-label={`${label} ${option}`} aria-pressed={period === option} onClick={() => update(hour12, minute, option)}>{option}</button>)}
+      {periods.map(option => <button key={option} className="min-h-9 min-w-11 rounded-full px-2.5 text-body-small-strong text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-card max-[401px]:px-1" type="button" aria-label={`${label} ${option}`} aria-pressed={period === option} onClick={() => update(hour12, minute, option)}>{option}</button>)}
     </div>
   </div>;
 }
@@ -72,12 +72,12 @@ function Question({ index, error, children }: { index: number; error?: string; c
   const id = `meal-question-${index + 1}`;
   return <PulseCard as="fieldset" padding="md" className="grid gap-5" aria-labelledby={id} aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}>
     <div className="flex items-start gap-3.5">
-      <span className={`grid size-10 shrink-0 place-items-center rounded-full font-bold ${gradientClass}`} aria-hidden="true">{index + 1}</span>
+      <span className={`grid size-10 shrink-0 place-items-center rounded-full font-medium ${gradientClass}`} aria-hidden="true">{index + 1}</span>
       <div>
-        <h2 id={id} tabIndex={-1} className="scroll-mt-5 scroll-mb-28 text-headline-sm">{title}</h2>
+        <h2 id={id} tabIndex={-1} className="scroll-mt-5 scroll-mb-28 text-title-3">{title}</h2>
         <p id={`${id}-hint`} className={`mt-[3px] ${mutedClass}`}>{description}</p>
       </div>
-      <span className="ml-auto hidden shrink-0 rounded-full bg-chip px-2.5 py-1 text-label-sm font-bold text-muted-foreground sheet:inline">{questionTags[index]}</span>
+      <span className="ml-auto hidden shrink-0 rounded-full bg-chip px-2.5 py-1 text-body-xs-strong text-muted-foreground sheet:inline">{questionTags[index]}</span>
     </div>
     {children}
     {error && <p className={errorClass} id={`${id}-error`} role="alert">{error}</p>}
@@ -98,12 +98,12 @@ function Choice({ name, value, label, checked, onChange, type = "checkbox", pill
 
   return <PulseChoiceControl type={type} name={name} value={value} checked={checked} onCheckedChange={onChange}>
     {pill
-      ? <span className={`${pillClass} gap-2 px-4 font-semibold ${pillColor} ${choiceFocusClass}`}>
+      ? <span className={`${pillClass} gap-2 px-4 font-medium ${pillColor} ${choiceFocusClass}`}>
           {checked && <Check className="size-4 shrink-0 stroke-3" aria-hidden="true" />}{label}
         </span>
-      : <span className={`flex h-full min-h-17 items-center rounded-[20px] border-2 px-4 py-3.5 leading-tight max-[401px]:px-3 ${icon ? "justify-between gap-3 sheet:min-h-[150px] sheet:flex-col sheet:items-start" : "gap-3.5 max-[401px]:gap-2.5"} ${choiceBorder} ${choiceFocusClass}`}>
+      : <span className={`flex h-full min-h-17 items-center rounded-[20px] border-2 px-4 py-3.5 max-[401px]:px-3 ${icon ? "justify-between gap-3 sheet:min-h-[150px] sheet:flex-col sheet:items-start" : "gap-3.5 max-[401px]:gap-2.5"} ${choiceBorder} ${choiceFocusClass}`}>
           {icon && <span className={`grid size-11 shrink-0 place-items-center rounded-control [&_svg]:size-5 ${checked ? gradientClass : "bg-chip text-(--meal-accent)"}`} aria-hidden="true">{icon}</span>}
-          <strong className={icon ? "flex-1 text-body-md sheet:flex-none" : "flex-1"}>{label}</strong>
+          <strong className={icon ? "flex-1 text-body-base sheet:flex-none" : "flex-1"}>{label}</strong>
           <span className={`grid size-6 shrink-0 place-items-center rounded-full border-2 ${icon ? "sheet:absolute sheet:top-3.5 sheet:right-3.5" : ""} ${checked ? `border-transparent ${gradientClass}` : "border-divider text-transparent"}`} aria-hidden="true">
             <Check className="size-4 stroke-3" />
           </span>
@@ -212,8 +212,8 @@ export default function MealOnboarding({ notifications, initial, editing = false
 
       <header className={`relative isolate flex min-h-[170px] flex-col justify-center gap-2 overflow-hidden rounded-[40px] p-[clamp(22px,3vw,36px)] shadow-(--meal-hero-shadow) ${gradientClass}`}>
         <MealPlate className="absolute top-1/2 -right-5 -z-10 size-[260px] -translate-y-1/2 opacity-15" />
-        <h1 ref={heading} tabIndex={-1} className="text-headline-lg lg:text-display-lg">Meal preferences</h1>
-        <p className="max-w-[46ch] text-body-md font-medium">Six quick questions to shape your meal plan. You can change any of them later.</p>
+        <h1 ref={heading} tabIndex={-1} className="text-title-2 lg:text-title-1">Meal preferences</h1>
+        <p className="max-w-[46ch] text-body-base-strong">Six quick questions to shape your meal plan. You can change any of them later.</p>
       </header>
 
       <form className="grid grid-cols-1 items-start gap-5 min-[1051px]:grid-cols-[minmax(0,1fr)_340px]" aria-label="Meal preference questions" aria-busy={busy} noValidate onSubmit={event => { event.preventDefault(); void commit(false); }}>
@@ -241,9 +241,9 @@ export default function MealOnboarding({ notifications, initial, editing = false
               <div className={pillGroupClass}>
                 {avoidances.map(([value, label]) => <Choice key={value} pill name="avoidances" value={value} label={label} checked={preferences.food_avoidances.includes(value)} onChange={() => patch({ food_avoidances: toggleChoice(preferences.food_avoidances, value) })} />)}
               </div>
-              <div className="mt-1.5 flex min-h-11 items-center justify-between gap-3 text-label-md text-muted-foreground">
+              <div className="mt-1.5 flex min-h-11 items-center justify-between gap-3 text-body-small-strong text-muted-foreground">
                 <span aria-live="polite">{preferences.food_avoidances.length ? `${preferences.food_avoidances.length} selected` : "None selected"}</span>
-                <button type="button" className="min-h-11 px-1.5 font-bold text-(--meal-accent)" disabled={!preferences.food_avoidances.length} onClick={() => patch({ food_avoidances: [] })}>Clear all</button>
+                <button type="button" className="min-h-11 px-1.5 font-medium text-(--meal-accent)" disabled={!preferences.food_avoidances.length} onClick={() => patch({ food_avoidances: [] })}>Clear all</button>
               </div>
             </div>
           </Question>
@@ -272,23 +272,23 @@ export default function MealOnboarding({ notifications, initial, editing = false
         </fieldset>
 
         <aside className={`min-w-0 sticky bottom-[max(12px,env(safe-area-inset-bottom))] z-[8] flex flex-col gap-2 border border-divider bg-card p-2.5 shadow-[0_12px_30px_-10px_rgb(0_0_0/35%)] min-[1051px]:top-4 min-[1051px]:bottom-auto min-[1051px]:z-auto min-[1051px]:max-h-[calc(100dvh-32px)] min-[1051px]:gap-[18px] min-[1051px]:rounded-card min-[1051px]:border-0 min-[1051px]:p-[clamp(16px,2.4vw,24px)] min-[1051px]:shadow-card ${failure && !failure.skip ? "rounded-card" : "rounded-full"}`} aria-label="Your plan so far">
-          <div className="hidden overflow-y-auto border-b border-divider pb-[18px] min-[1051px]:block [&_dt]:text-label-caps [&_dt]:text-muted-foreground [&_dt]:uppercase [&_dd]:mt-[3px] [&_dd]:leading-[1.3] [&_dd]:font-bold">
-            <h2 className="mb-[18px] text-title-lg">Your plan so far</h2>
+          <div className="hidden overflow-y-auto border-b border-divider pb-[18px] min-[1051px]:block [&_dt]:text-body-xs-strong [&_dt]:text-muted-foreground [&_dt]:uppercase [&_dd]:mt-[3px] [&_dd]:font-medium">
+            <h2 className="mb-[18px] text-title-4">Your plan so far</h2>
             <dl className="grid gap-3.5">
               <div><dt>Goal</dt><dd>{preferences.goal ? choiceLabel(goals, preferences.goal) : <span className={mutedClass}>Not chosen yet</span>}</dd></div>
               <div><dt>How you like to eat</dt><dd>{preferences.dietary_pattern ? choiceLabel(diets, preferences.dietary_pattern) : <span className={mutedClass}>Not chosen yet</span>}</dd></div>
               <div>
                 <dt>Avoiding</dt>
                 <dd>{preferences.food_avoidances.length
-                  ? <span className="mt-1.5 flex flex-wrap gap-1.5 [&>span]:rounded-full [&>span]:bg-chip [&>span]:px-2.5 [&>span]:py-[3px] [&>span]:text-label-sm [&>span]:font-semibold">{preferences.food_avoidances.map(value => <span key={value}>{choiceLabel(avoidances, value)}</span>)}</span>
+                  ? <span className="mt-1.5 flex flex-wrap gap-1.5 [&>span]:rounded-full [&>span]:bg-chip [&>span]:px-2.5 [&>span]:py-[3px] [&>span]:text-body-xs-strong [&>span]:font-medium">{preferences.food_avoidances.map(value => <span key={value}>{choiceLabel(avoidances, value)}</span>)}</span>
                   : <span className={mutedClass}>Nothing selected</span>}</dd>
               </div>
               <div>
                 <dt>Meals and usual times</dt>
                 <dd>{enabledMeals.length || customTimes.length
-                  ? <ul className="mt-1.5 grid gap-1.5 text-label-md [&>li]:flex [&>li]:justify-between [&>li]:gap-2.5 [&>li]:wrap-anywhere">
+                  ? <ul className="mt-1.5 grid gap-1.5 text-body-small-strong [&>li]:flex [&>li]:justify-between [&>li]:gap-2.5 [&>li]:wrap-anywhere">
                       {enabledMeals.map(meal => <li key={meal.kind}><span>{meal.label}</span><time className={summaryTimeClass} dateTime={meal.time}>{formatTime(meal.time)}</time></li>)}
-                      {customTimes.map(time => <li key={time.id}><span>{time.name}</span><span className={`leading-[1.4] ${summaryTimeClass}`}>{formatTime(time.start_time)}–{formatTime(time.end_time)}</span></li>)}
+                      {customTimes.map(time => <li key={time.id}><span>{time.name}</span><span className={summaryTimeClass}>{formatTime(time.start_time)}–{formatTime(time.end_time)}</span></li>)}
                     </ul>
                   : <span className={mutedClass}>None selected</span>}</dd>
               </div>
@@ -296,10 +296,10 @@ export default function MealOnboarding({ notifications, initial, editing = false
           </div>
           {failure && !failure.skip && <p className={`${errorClass} max-[1051px]:px-2`} role="alert">{failure.message}</p>}
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 pl-2 min-[1051px]:grid-cols-1 min-[1051px]:gap-[18px] min-[1051px]:pl-0">
-            <span className="flex items-center gap-2 text-label-md text-muted-foreground before:size-2 before:shrink-0 before:rounded-full before:bg-success data-[unsaved=true]:before:bg-warning" data-unsaved={unsaved} role="status">
+            <span className="flex items-center gap-2 text-body-small-strong text-muted-foreground before:size-2 before:shrink-0 before:rounded-full before:bg-success data-[unsaved=true]:before:bg-warning" data-unsaved={unsaved} role="status">
               {unsaved ? "Unsaved changes" : initial ? "All changes saved" : "Ready to customize"}
             </span>
-            <PulseButton variant="primary" size="lg" labelStyle="strong" className="whitespace-nowrap [--button-fill:var(--meal-preferences-gradient)] [--button-foreground:white]" type="submit" disabled={busy}>
+            <PulseButton variant="primary" size="lg" className="whitespace-nowrap [--button-fill:var(--meal-preferences-gradient)] [--button-foreground:white]" type="submit" disabled={busy}>
               {busy ? "Saving…" : "Save preferences"}
             </PulseButton>
           </div>

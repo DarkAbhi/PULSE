@@ -32,7 +32,7 @@ fun PulseBottomNavigationBar(
                 },
                 icon = item.icon,
                 label = {
-                    PulseText(item.label, style = PulseTextStyle.Label)
+                    PulseText(item.label, style = PulseTextStyle.BodySmallStrong)
                 },
                 colors =
                     NavigationBarItemDefaults.colors(

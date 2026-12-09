@@ -54,10 +54,10 @@ export default function QuickActionCard({
         </div>
 
         <div className="min-w-0 wrap-anywhere">
-          <h2 className="text-title-lg font-bold @sm:text-headline-sm @lg:text-headline-md dashboard-compact:text-title-md">
+          <h2 className="text-title-4 @sm:text-title-3 @lg:text-title-2 dashboard-compact:text-title-5">
             {title}
           </h2>
-          <span className="mt-1 block line-clamp-2 max-w-xs text-body-sm leading-snug font-medium opacity-85 @sm:text-body-md dashboard-compact:mt-0 dashboard-compact:text-body-sm">
+          <span className="mt-1 block line-clamp-2 max-w-xs text-body-small-strong opacity-85 @sm:text-body-base-strong dashboard-compact:mt-0 dashboard-compact:text-body-small-strong">
             {description}
           </span>
         </div>

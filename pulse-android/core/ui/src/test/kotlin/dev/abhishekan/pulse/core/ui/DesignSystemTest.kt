@@ -1,6 +1,7 @@
 package dev.abhishekan.pulse.core.ui
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -91,31 +92,21 @@ class DesignSystemTest {
 
     @Test fun semanticTypeScaleAndTouchTargetsStayDistinct() {
         with(PulseTypography) {
-            assertTrue(displayXL.fontSize > displayLarge.fontSize)
-            assertTrue(displayLarge.fontSize > displayMedium.fontSize)
-            assertTrue(heading1.fontSize > heading2.fontSize)
-            assertTrue(heading2.fontSize > heading3.fontSize)
-            assertTrue(body1.fontSize > body2.fontSize)
-            assertTrue(body2.fontSize > body3.fontSize)
-            listOf(
-                displayXL,
-                displayLarge,
-                displayMedium,
-                heading1,
-                heading2,
-                heading3,
-                title1,
-                title2,
-                title3,
-                body1,
-                body2,
-                body3,
-                label1,
-                label2,
-                caption,
-                overline,
-                editorial,
-            ).forEach {
+            val titles = listOf(title1, title2, title3, title4, title5)
+            titles.zipWithNext().forEach { (larger, smaller) -> assertTrue(larger.fontSize > smaller.fontSize) }
+            val body = listOf(bodyBase, bodySmall, bodyExtraSmall, bodyMicro)
+            val strong = listOf(bodyBaseStrong, bodySmallStrong, bodyExtraSmallStrong, bodyMicroStrong)
+            body.zipWithNext().forEach { (larger, smaller) -> assertTrue(larger.fontSize > smaller.fontSize) }
+            body.zip(strong).forEach { (regular, emphasis) ->
+                assertEquals(regular.fontSize, emphasis.fontSize)
+                assertEquals(regular.lineHeight, emphasis.lineHeight)
+                assertEquals(FontWeight.Normal, regular.fontWeight)
+                assertEquals(FontWeight.Medium, emphasis.fontWeight)
+            }
+            titles.forEach { assertEquals(FontWeight.SemiBold, it.fontWeight) }
+            // title1 is the ceiling of the scale.
+            (titles + button + body + strong).forEach {
+                assertTrue(it.fontSize <= title1.fontSize)
                 assertTrue(it.lineHeight >= it.fontSize)
                 assertTrue(it.fontFamily != null)
                 assertTrue(it.fontWeight != null)

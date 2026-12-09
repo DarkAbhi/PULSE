@@ -147,7 +147,7 @@ export default function MealPlanClient({
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 id="meal-agenda-title" className={styles.agendaTitle}>{selectedDay.dayFull}</h2>
-                <div className={`${styles.muted} mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-body-sm sm:text-body-md`}>
+                <div className={`${styles.muted} mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-body-small sm:text-body-base`}>
                   <time dateTime={selectedDate}>{selectedDay.monthDay} {selectedDay.date.getUTCFullYear()}</time>
                   {isToday && <span className={styles.todayBadge}>Today</span>}
                   <span role="status">
@@ -157,13 +157,13 @@ export default function MealPlanClient({
               </div>
               <div className="flex items-center gap-2">
                 {onEditPreferences && (
-                  <PulseButton variant="secondary" size="xl" labelStyle="strong" className="px-3 sm:px-4" type="button"
+                  <PulseButton variant="secondary" size="xl" className="px-3 sm:px-4" type="button"
                     onClick={onEditPreferences} icon={<SlidersHorizontal className="size-5" aria-hidden="true" />}
                   >
                     <span className="sr-only sm:not-sr-only">Meal preferences</span>
                   </PulseButton>
                 )}
-                <PulseButton variant="primary" size="xl" labelStyle="strong" className={`${styles.primaryAction} ${styles.addMeal}`} type="button"
+                <PulseButton variant="primary" size="xl" className={`${styles.primaryAction} ${styles.addMeal}`} type="button"
                   onClick={() => handleOpenAddMeal()} disabled={isLoadingWeek || weekError || !enabledMealTimes.length} icon={<Plus className="size-5" aria-hidden="true" />}
                 >
                   Add meal
@@ -173,7 +173,7 @@ export default function MealPlanClient({
 
             {weekError && (
               <div className="flex flex-wrap items-center gap-3">
-                <p role="alert" className="text-body-sm text-destructive">We couldn’t load meals for this week.</p>
+                <p role="alert" className="text-body-small text-destructive">We couldn’t load meals for this week.</p>
                 <PulseButton type="button" variant="secondary" onClick={retryWeek}>Retry</PulseButton>
               </div>
             )}
@@ -198,7 +198,7 @@ export default function MealPlanClient({
                     addDisabled={isLoadingWeek || weekError}
                   >
                     {items.length ? renderMeals(items) : !isLoadingWeek && !weekError && (
-                      <p className={`${styles.muted} py-1 text-body-sm`}>Nothing planned</p>
+                      <p className={`${styles.muted} py-1 text-body-small`}>Nothing planned</p>
                     )}
                   </MealSlotCard>
                 );

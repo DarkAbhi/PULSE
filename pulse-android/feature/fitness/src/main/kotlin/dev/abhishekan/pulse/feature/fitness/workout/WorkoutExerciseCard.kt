@@ -64,9 +64,9 @@ internal fun WorkoutExerciseCard(
                     WorkoutGlyph(WorkoutSymbol.Weight, Color.White)
                 }
                 Column(Modifier.weight(1f)) {
-                    PulseText(exercise.name, Modifier.semantics { heading() }, PulseTextStyle.Title2)
+                    PulseText(exercise.name, Modifier.semantics { heading() }, PulseTextStyle.Title4)
                     catalog?.name?.takeIf { it != exercise.name }?.let {
-                        PulseText(it, style = PulseTextStyle.Body2, color = colors.textSecondary)
+                        PulseText(it, style = PulseTextStyle.BodySmall, color = colors.textSecondary)
                     }
                 }
             }
@@ -163,7 +163,7 @@ private fun ExerciseFactCell(
             if (value != null && fact.dot != null) {
                 Box(Modifier.size(8.dp).background(fact.dot, PulseTheme.shapes.pill))
             }
-            PulseText(label ?: stringResource(R.string.pulse_fitness_workout_missing_value), style = PulseTextStyle.Label)
+            PulseText(label ?: stringResource(R.string.pulse_fitness_workout_missing_value), style = PulseTextStyle.BodySmallStrong)
         }
     }
 }
@@ -177,7 +177,7 @@ private fun ExerciseSets(exercise: WorkoutExercise) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PulseText(stringResource(R.string.pulse_fitness_workout_sets), style = PulseTextStyle.Label)
+            PulseText(stringResource(R.string.pulse_fitness_workout_sets), style = PulseTextStyle.BodySmallStrong)
             WorkoutChip(pluralStringResource(R.plurals.pulse_fitness_workout_set_count, sets.size, sets.size))
         }
         SetTableRow {
@@ -192,7 +192,7 @@ private fun ExerciseSets(exercise: WorkoutExercise) {
                 PulseText(
                     pluralStringResource(R.plurals.pulse_fitness_workout_reps, set.reps, set.reps),
                     Modifier.weight(1f),
-                    PulseTextStyle.Label,
+                    PulseTextStyle.BodySmallStrong,
                 )
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     val weight = set.weight
@@ -201,7 +201,7 @@ private fun ExerciseSets(exercise: WorkoutExercise) {
                     } else {
                         PulseText(
                             stringResource(R.string.pulse_fitness_weight_kg, formatWorkoutNumber(weight, fractionDigits = 3)),
-                            style = PulseTextStyle.Label,
+                            style = PulseTextStyle.BodySmallStrong,
                             textAlign = TextAlign.End,
                         )
                     }
@@ -229,7 +229,7 @@ private fun WorkoutChip(text: String) {
             .sizeIn(minWidth = 32.dp)
             .background(PulseTheme.colors.surfaceMuted, PulseTheme.shapes.pill)
             .padding(horizontal = PulseSpacing.small, vertical = PulseSpacing.tiny),
-        style = PulseTextStyle.Label2,
+        style = PulseTextStyle.BodyExtraSmallStrong,
         textAlign = TextAlign.Center,
     )
 }
@@ -243,7 +243,7 @@ private fun WorkoutColumnLabel(
     PulseText(
         stringResource(label).uppercase(LocalConfiguration.current.locales[0]),
         modifier,
-        PulseTextStyle.Caption,
+        PulseTextStyle.BodyExtraSmall,
         color = PulseTheme.colors.textSecondary,
         textAlign = textAlign,
     )

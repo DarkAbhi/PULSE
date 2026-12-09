@@ -83,7 +83,7 @@ export function PulseDropdownItem({ onSelect, icon, description, children }: Pul
   return (
     <button
       type="button"
-      className="flex min-h-10 w-full items-center gap-2 rounded-full px-4 py-2 text-body-sm font-medium text-foreground transition hover:bg-primary/10 hover:text-action motion-reduce:transition-none"
+      className="flex min-h-10 w-full items-center gap-2 rounded-full px-4 py-2 text-body-small-strong text-foreground transition hover:bg-primary/10 hover:text-action motion-reduce:transition-none"
       onClick={() => {
         close?.();
         onSelect();
@@ -91,8 +91,8 @@ export function PulseDropdownItem({ onSelect, icon, description, children }: Pul
     >
       {icon}
       <span className="grid text-start">
-        <span className="font-semibold leading-tight">{children}</span>
-        {description && <span className="text-caption text-muted-foreground">{description}</span>}
+        <span className="text-body-small-strong">{children}</span>
+        {description && <span className="text-body-xs text-muted-foreground">{description}</span>}
       </span>
     </button>
   );

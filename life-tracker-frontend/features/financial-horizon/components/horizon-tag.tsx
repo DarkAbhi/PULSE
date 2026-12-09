@@ -21,10 +21,10 @@ export default function HorizonTag({
   className = "",
   children,
 }: HorizonTagProps) {
-  const weight = emphasis ? "px-3 font-bold" : "px-2.5 font-semibold";
+  const padding = emphasis ? "px-3" : "px-2.5";
 
   return (
-    <span data-tone={tone} data-emphasis={emphasis} className={`inline-flex items-center gap-1.5 rounded-full py-1 text-caption ${weight} ${tones[tone]} ${className}`}>
+    <span data-tone={tone} data-emphasis={emphasis} className={`inline-flex items-center gap-1.5 rounded-full py-1 text-body-xs-strong ${padding} ${tones[tone]} ${className}`}>
       {children}
     </span>
   );

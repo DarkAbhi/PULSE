@@ -51,7 +51,7 @@ export default function SignInForm() {
     <form method="post" aria-busy={isSubmitting} className="space-y-5" onSubmit={handleSubmit}>
       <div>
         <label
-          className="mb-2 block text-body-sm font-medium text-muted-foreground"
+          className="mb-2 block text-body-small-strong text-muted-foreground"
           htmlFor="username"
         >
           Username
@@ -59,7 +59,7 @@ export default function SignInForm() {
         <input
           autoComplete="username"
           spellCheck={false}
-          className="w-full rounded-lg bg-secondary px-4 py-3 text-body-md transition placeholder:text-muted-foreground"
+          className="w-full rounded-lg bg-secondary px-4 py-3 text-body-base transition placeholder:text-muted-foreground"
           id="username"
           name="username"
           defaultValue="admin"
@@ -71,14 +71,14 @@ export default function SignInForm() {
 
       <div>
         <label
-          className="mb-2 block text-body-sm font-medium text-muted-foreground"
+          className="mb-2 block text-body-small-strong text-muted-foreground"
           htmlFor="password"
         >
           Password
         </label>
         <input
           autoComplete="current-password"
-          className="w-full rounded-lg bg-secondary px-4 py-3 text-body-md transition placeholder:text-muted-foreground"
+          className="w-full rounded-lg bg-secondary px-4 py-3 text-body-base transition placeholder:text-muted-foreground"
           id="password"
           name="password"
           placeholder="Enter your password"
@@ -97,7 +97,7 @@ export default function SignInForm() {
         {isSubmitting ? "Signing in…" : "Sign in"}
       </PulseButton>
       {error && (
-        <p className="text-center text-body-sm text-destructive" role="alert">{error}</p>
+        <p className="text-center text-body-small text-destructive" role="alert">{error}</p>
       )}
     </form>
   );

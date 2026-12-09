@@ -34,7 +34,7 @@ fun PulseDialog(
             PulseButton(dismissLabel, onDismiss, style = PulseButtonStyle.Text)
         },
         title = {
-            PulseText(title, style = PulseTextStyle.Title)
+            PulseText(title, style = PulseTextStyle.Title4)
         },
         text = { PulseText(message, Modifier.verticalScroll(rememberScrollState())) },
     )

@@ -66,7 +66,7 @@ internal fun PlannedPurchaseList(
                             if (!wide) PurchaseIcon(R.drawable.pulse_purchase_cart)
                             PulseText(
                                 stringResource(R.string.pulse_horizon_purchase_summary_eyebrow),
-                                style = PulseTextStyle.Overline,
+                                style = PulseTextStyle.BodyExtraSmallStrong,
                                 color = colors.textPrimary,
                             )
                         }
@@ -85,13 +85,13 @@ internal fun PlannedPurchaseList(
                                 purchases.items.size,
                                 purchases.items.size,
                             ),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.textSecondary,
                         )
                         if (currency.isBlank()) {
                             PulseText(
                                 stringResource(R.string.pulse_horizon_currency_unavailable),
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                             )
                         }
                     }
@@ -119,7 +119,7 @@ internal fun PlannedPurchaseList(
                 PurchaseTitle(stringResource(R.string.pulse_horizon_nothing_planned_yet), Modifier.semantics { heading() })
                 PulseText(
                     stringResource(R.string.pulse_horizon_purchase_empty_body),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                 )
                 PulseButton(
@@ -169,14 +169,14 @@ private fun PurchaseListCard(
                         PurchaseIcon(R.drawable.pulse_obligation_calendar, secondary = true)
                         PulseText(
                             stringResource(R.string.pulse_horizon_purchase_planned_next_month),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.textSecondary,
                         )
                     }
                     item.url?.takeIf { it.isNotBlank() }?.let { url ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
                             PurchaseIcon(R.drawable.pulse_purchase_link, secondary = true)
-                            PulseText(url, Modifier.weight(1f), style = PulseTextStyle.Body2, color = colors.textSecondary)
+                            PulseText(url, Modifier.weight(1f), style = PulseTextStyle.BodySmall, color = colors.textSecondary)
                         }
                     }
                 }
@@ -259,7 +259,7 @@ private fun PurchaseAmount(
     PulseText(
         text,
         modifier,
-        style = PulseTextStyle.Heading2,
+        style = PulseTextStyle.Title2,
         color = PulseTheme.colors.textPrimary,
     )
 }
@@ -272,7 +272,7 @@ private fun PurchaseTitle(
     PulseText(
         text,
         modifier,
-        style = PulseTextStyle.Title3,
+        style = PulseTextStyle.Title5,
         color = PulseTheme.colors.textPrimary,
     )
 }

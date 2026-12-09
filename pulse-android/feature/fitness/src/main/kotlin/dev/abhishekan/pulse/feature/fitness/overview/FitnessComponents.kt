@@ -126,7 +126,7 @@ internal fun FitnessLogWorkoutButton(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             contentAlignment = Alignment.Center,
         ) {
-            PulseText(stringResource(R.string.pulse_fitness_log_workout), style = PulseTextStyle.Label, color = Color.White)
+            PulseText(stringResource(R.string.pulse_fitness_log_workout), style = PulseTextStyle.BodySmallStrong, color = Color.White)
         }
     }
 }

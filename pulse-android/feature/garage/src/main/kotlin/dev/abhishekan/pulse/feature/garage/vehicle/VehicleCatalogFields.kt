@@ -149,7 +149,7 @@ private fun CatalogPicker(
         open = false
     }
     Column(verticalArrangement = Arrangement.spacedBy(PulseTheme.spacing.small)) {
-        PulseText(label, style = PulseTextStyle.Label)
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         PulseButton(
             display,
             {
@@ -254,7 +254,7 @@ private fun CatalogPicker(
                                     PulseText(
                                         option.name.take(2).uppercase(),
                                         color = PulseTheme.colors.onPrimarySoft,
-                                        style = PulseTextStyle.Label,
+                                        style = PulseTextStyle.BodySmallStrong,
                                     )
                                 }
                                 PulseRadioButton(

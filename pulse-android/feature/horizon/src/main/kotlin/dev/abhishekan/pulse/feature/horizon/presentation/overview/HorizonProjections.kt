@@ -19,7 +19,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.abhishekan.pulse.core.domain.model.HorizonOverview
@@ -57,11 +56,11 @@ internal fun ProjectionCard(data: HorizonOverview) {
                     PulseText(
                         stringResource(R.string.pulse_horizon_future_projections),
                         Modifier.semantics { heading() },
-                        style = typography.title1.copy(fontWeight = FontWeight.Bold),
+                        style = typography.title4,
                     )
                     PulseText(
                         stringResource(R.string.pulse_horizon_projected_savings),
-                        style = PulseTextStyle.Body2,
+                        style = PulseTextStyle.BodySmall,
                         color = colors.textSecondary,
                     )
                 }
@@ -98,10 +97,10 @@ internal fun ProjectionCard(data: HorizonOverview) {
                         tint = colors.action,
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        PulseText(stringResource(R.string.pulse_horizon_projection_assumptions), style = PulseTextStyle.Label)
+                        PulseText(stringResource(R.string.pulse_horizon_projection_assumptions), style = PulseTextStyle.BodySmallStrong)
                         PulseText(
                             stringResource(R.string.pulse_horizon_projection_assumptions_description),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.textSecondary,
                         )
                     }
@@ -128,13 +127,13 @@ private fun ProjectionTile(
     ) {
         PulseText(
             stringResource(R.string.pulse_horizon_projection_months, months),
-            style = PulseTextStyle.Label,
+            style = PulseTextStyle.BodySmallStrong,
             color = colors.textSecondary,
         )
         PulseText(
             amount,
             Modifier.padding(top = 4.dp),
-            style = typography.heading3.copy(fontFeatureSettings = "tnum"),
+            style = typography.title3.copy(fontFeatureSettings = "tnum"),
         )
     }
 }

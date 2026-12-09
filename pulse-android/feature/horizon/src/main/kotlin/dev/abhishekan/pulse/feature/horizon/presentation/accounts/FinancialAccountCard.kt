@@ -98,7 +98,7 @@ internal fun AccountInitialsBadge(
             PulseText(
                 initials,
                 modifier = Modifier.padding(horizontal = PulseTokens.tiny),
-                style = if (compact) PulseTextStyle.Caption else PulseTextStyle.Label,
+                style = if (compact) PulseTextStyle.BodyExtraSmall else PulseTextStyle.BodySmallStrong,
                 color = type.accentColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

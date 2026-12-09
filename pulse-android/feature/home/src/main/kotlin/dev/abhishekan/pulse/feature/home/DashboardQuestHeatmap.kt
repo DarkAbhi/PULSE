@@ -73,7 +73,7 @@ internal fun DashboardQuestHeatmap(
             PulseText(
                 stringResource(R.string.pulse_home_quest_activity),
                 Modifier.weight(1f).semantics { heading() },
-                style = PulseTextStyle.Title,
+                style = PulseTextStyle.Title4,
             )
             PulseButton(
                 stringResource(R.string.pulse_home_view_quests),
@@ -125,7 +125,7 @@ private fun Heatmap(
                         if (label.isNotEmpty()) {
                             PulseText(
                                 label,
-                                style = PulseTextStyle.Caption,
+                                style = PulseTextStyle.BodyExtraSmall,
                                 maxLines = 1,
                                 modifier = Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(40.dp),
                             )
@@ -142,7 +142,7 @@ private fun Heatmap(
                     PulseText(
                         lastSunday.plusDays(weekday.toLong()).dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
                         Modifier.width(DAY_LABEL_WIDTH).clearAndSetSemantics {},
-                        style = PulseTextStyle.Caption,
+                        style = PulseTextStyle.BodyExtraSmall,
                         maxLines = 1,
                     )
                     (0 until weeks).forEach { week ->
@@ -183,16 +183,16 @@ private fun Heatmap(
             day.format(selectedDateFormat),
             pluralStringResource(R.plurals.pulse_home_quests_completed, count, count),
         ),
-        style = PulseTextStyle.Label,
+        style = PulseTextStyle.BodySmallStrong,
     )
     Row(
         Modifier.clearAndSetSemantics {},
         horizontalArrangement = Arrangement.spacedBy(GAP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PulseText(stringResource(R.string.pulse_home_less), style = PulseTextStyle.Caption, color = PulseTheme.colors.textSecondary)
+        PulseText(stringResource(R.string.pulse_home_less), style = PulseTextStyle.BodyExtraSmall, color = PulseTheme.colors.textSecondary)
         (listOf(empty) + levels).forEach { Box(Modifier.size(CELL).background(it, CircleShape)) }
-        PulseText(stringResource(R.string.pulse_home_more), style = PulseTextStyle.Caption, color = PulseTheme.colors.textSecondary)
+        PulseText(stringResource(R.string.pulse_home_more), style = PulseTextStyle.BodyExtraSmall, color = PulseTheme.colors.textSecondary)
     }
     Box(Modifier.height(PulseTokens.tiny))
 }

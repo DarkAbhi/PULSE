@@ -229,7 +229,7 @@ internal fun ServerExercises(exercises: List<WorkoutExercise>) {
     PulseCard(Modifier.fillMaxWidth()) {
         PulseText(
             stringResource(R.string.pulse_fitness_latest_recorded_exercises),
-            style = PulseTextStyle.Title,
+            style = PulseTextStyle.Title4,
         )
         if (exercises.isEmpty()) {
             PulseText(
@@ -237,7 +237,7 @@ internal fun ServerExercises(exercises: List<WorkoutExercise>) {
             )
         }
         exercises.forEach { exercise ->
-            PulseText(exercise.name, style = PulseTextStyle.Label)
+            PulseText(exercise.name, style = PulseTextStyle.BodySmallStrong)
             exercise.sets.forEach {
                 PulseText(
                     pluralStringResource(

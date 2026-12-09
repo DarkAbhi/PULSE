@@ -127,7 +127,7 @@ internal fun MealSetupQuestion(
                 }
             4 -> {
                 if (state.record?.preferences?.planningSlotsConfigured == false && !p.planningSlotsConfigured) {
-                    PulseText(stringResource(R.string.meal_setup_existing_planning_slots), style = PulseTextStyle.Caption)
+                    PulseText(stringResource(R.string.meal_setup_existing_planning_slots), style = PulseTextStyle.BodyExtraSmall)
                 }
                 MealPreferenceChoices.meals.forEach { kind ->
                     PulseCard(Modifier.fillMaxWidth(), contentPadding = PulseTokens.medium) {
@@ -138,7 +138,7 @@ internal fun MealSetupQuestion(
                 }
             }
             5 -> {
-                PulseText(stringResource(R.string.meal_setup_timezone, UserTimeZone.zone.id), style = PulseTextStyle.Caption)
+                PulseText(stringResource(R.string.meal_setup_timezone, UserTimeZone.zone.id), style = PulseTextStyle.BodyExtraSmall)
                 p.meals.forEach { meal ->
                     PulseButton(
                         stringResource(
@@ -193,7 +193,7 @@ internal fun MealSetupQuestion(
                         val editLabel = stringResource(R.string.meal_setup_edit, label)
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-                                PulseText(label, style = PulseTextStyle.Label, color = PulseTheme.colors.textSecondary)
+                                PulseText(label, style = PulseTextStyle.BodySmallStrong, color = PulseTheme.colors.textSecondary)
                                 PulseText(summary)
                             }
                             PulseButton(

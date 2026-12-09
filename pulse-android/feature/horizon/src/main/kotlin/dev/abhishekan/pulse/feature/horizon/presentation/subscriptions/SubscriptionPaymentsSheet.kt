@@ -90,7 +90,7 @@ internal fun SubscriptionPaymentsSheet(
             PulseText(
                 state.subscriptionName ?: stringResource(R.string.pulse_horizon_subscription),
                 Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                style = PulseTextStyle.Body2,
+                style = PulseTextStyle.BodySmall,
                 color = colors.textSecondary,
             )
             Column(
@@ -112,12 +112,12 @@ internal fun SubscriptionPaymentsSheet(
                     PulseCard(Modifier.fillMaxWidth().testTag("subscription-payments-summary"), highlighted = true) {
                         PulseText(
                             stringResource(R.string.pulse_horizon_subscription_total_paid),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.onPrimarySoft,
                         )
                         PulseText(
                             currencyText(linkedPayments.fold(BigDecimal.ZERO) { total, payment -> total + payment.amount }).asString(),
-                            style = PulseTheme.typography.heading2.copy(fontFeatureSettings = "tnum"),
+                            style = PulseTheme.typography.title2.copy(fontFeatureSettings = "tnum"),
                         )
                         PulseText(
                             pluralStringResource(
@@ -125,7 +125,7 @@ internal fun SubscriptionPaymentsSheet(
                                 linkedPayments.size,
                                 linkedPayments.size,
                             ),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                         )
                     }
                     if (linkedPayments.isEmpty()) {
@@ -138,10 +138,10 @@ internal fun SubscriptionPaymentsSheet(
                         key(month) {
                             Surface(shape = PulseTheme.shapes.extraLarge, color = colors.surface) {
                                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                                    PulseText(month.format(DateTimeFormatter.ofPattern("MMMM yyyy")), style = PulseTextStyle.Title)
+                                    PulseText(month.format(DateTimeFormatter.ofPattern("MMMM yyyy")), style = PulseTextStyle.Title4)
                                     PulseText(
                                         pluralStringResource(R.plurals.pulse_horizon_ledger_count, transactions.size, transactions.size),
-                                        style = PulseTextStyle.Caption,
+                                        style = PulseTextStyle.BodyExtraSmall,
                                         color = colors.textSecondary,
                                     )
                                     transactions.forEachIndexed { index, payment ->
@@ -155,10 +155,10 @@ internal fun SubscriptionPaymentsSheet(
                         }
                     }
                 }
-                PulseText(stringResource(R.string.pulse_horizon_link_an_existing_payment), style = PulseTextStyle.Title)
+                PulseText(stringResource(R.string.pulse_horizon_link_an_existing_payment), style = PulseTextStyle.Title4)
                 PulseText(
                     stringResource(R.string.pulse_horizon_only_unlinked_debits_can_be_linked_use_the_search),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                 )
                 TransactionFilters(state.search, state.type, state.busy) { search, type ->
@@ -212,11 +212,11 @@ private fun PaymentRow(payment: HorizonTransaction) {
     payment.budgetName?.let {
         PulseText(
             stringResource(R.string.pulse_horizon_budget_1_s, it),
-            style = PulseTextStyle.Caption,
+            style = PulseTextStyle.BodyExtraSmall,
             color = PulseTheme.colors.textSecondary,
         )
     }
     payment.notes?.takeIf { it.isNotBlank() }?.let {
-        PulseText(it, Modifier.padding(bottom = 12.dp), style = PulseTextStyle.Body2, color = PulseTheme.colors.textSecondary)
+        PulseText(it, Modifier.padding(bottom = 12.dp), style = PulseTextStyle.BodySmall, color = PulseTheme.colors.textSecondary)
     }
 }

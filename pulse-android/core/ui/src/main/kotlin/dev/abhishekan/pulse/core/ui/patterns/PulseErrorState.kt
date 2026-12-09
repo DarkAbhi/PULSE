@@ -30,7 +30,7 @@ fun PulseErrorState(
     ) {
         PulseText(
             stringResource(R.string.pulse_ui_couldn_t_load_this_section),
-            style = PulseTextStyle.Title,
+            style = PulseTextStyle.Title4,
         )
         PulseText(message)
         PulseButton(stringResource(R.string.pulse_ui_try_again), onRetry, style = PulseButtonStyle.Text)

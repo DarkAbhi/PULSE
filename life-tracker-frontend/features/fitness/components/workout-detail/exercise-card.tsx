@@ -46,8 +46,8 @@ export default function ExerciseCard({ visitID, exercise }: { visitID: string; e
       <div className="flex items-center gap-3.5">
         <span className="grid size-12 flex-none place-items-center rounded-2xl bg-(--muscle-color) text-white"><Dumbbell size={24} aria-hidden="true" /></span>
         <div>
-          <h3 className="text-title-lg font-bold wrap-anywhere">{exercise.name}</h3>
-          {catalog && catalog.name !== exercise.name && <p className="mt-1 text-body-sm wrap-anywhere text-muted-foreground">{catalog.name}</p>}
+          <h3 className="text-title-4 wrap-anywhere">{exercise.name}</h3>
+          {catalog && catalog.name !== exercise.name && <p className="mt-1 text-body-small wrap-anywhere text-muted-foreground">{catalog.name}</p>}
         </div>
       </div>
 
@@ -55,13 +55,13 @@ export default function ExerciseCard({ visitID, exercise }: { visitID: string; e
         {metadata.map(({ label, value, dot }) => (
           <div key={label} className="border-divider px-3.5 py-3 not-first:border-s max-[701px]:not-first:border-s-0 max-[701px]:not-first:border-t">
             <dt className={workoutLabelClass}>{label}</dt>
-            <dd className="mt-1 flex items-center gap-2 text-label-md font-bold wrap-anywhere capitalize">{dot && value && <span className="size-2 flex-none rounded-full bg-(--muscle-color)" />}{value || "—"}</dd>
+            <dd className="mt-1 flex items-center gap-2 text-body-small-strong wrap-anywhere capitalize">{dot && value && <span className="size-2 flex-none rounded-full bg-(--muscle-color)" />}{value || "—"}</dd>
           </div>
         ))}
       </dl>
 
       <div>
-        <div className="mb-2 flex items-center justify-between font-bold"><span>Sets</span><span className={workoutChipClass}>{setCount}</span></div>
+        <div className="mb-2 flex items-center justify-between font-medium"><span>Sets</span><span className={workoutChipClass}>{setCount}</span></div>
         <table className="w-full text-start tabular-nums [&_:is(th,td)]:px-1 [&_:is(th,td)]:text-start [&_:is(th,td):first-child]:w-12 [&_:is(th,td):last-child]:w-[calc((100%-48px)/2)] [&_:is(th,td):last-child]:text-end" aria-label={`${exercise.name} sets`}>
           <thead>
             <tr className={`${workoutLabelClass} [&>th]:h-8`}>
@@ -70,7 +70,7 @@ export default function ExerciseCard({ visitID, exercise }: { visitID: string; e
           </thead>
           <tbody>
             {exercise.sets.map((set) => (
-              <tr key={set.id} className="[&>td]:h-11 [&>td]:border-t [&>td]:border-divider [&>td]:font-bold">
+              <tr key={set.id} className="[&>td]:h-11 [&>td]:border-t [&>td]:border-divider [&>td]:font-medium">
                 <td><span className={setNumberClass}>{set.set_number}</span></td>
                 <td>{set.reps} reps</td>
                 <td>{set.weight === null

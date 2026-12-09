@@ -84,11 +84,11 @@ internal fun ExerciseSetEditor(
             PulseText(
                 stringResource(R.string.pulse_fitness_your_sets),
                 Modifier.weight(1f).semantics { heading() },
-                PulseTextStyle.Title2,
+                PulseTextStyle.Title4,
             )
             PulseText(
                 stringResource(R.string.pulse_fitness_editor_set_count, sets.size, MAXIMUM_SETS),
-                style = PulseTextStyle.Label,
+                style = PulseTextStyle.BodySmallStrong,
                 color = PulseTheme.colors.textSecondary,
             )
         }
@@ -127,7 +127,7 @@ internal fun ExerciseSetEditor(
                                     .clearAndSetSemantics { contentDescription = description },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                PulseText(setNumber.toString(), style = PulseTextStyle.Label)
+                                PulseText(setNumber.toString(), style = PulseTextStyle.BodySmallStrong)
                             }
                         }
                         val remove: @Composable () -> Unit = {
@@ -231,7 +231,7 @@ internal fun ExerciseSetEditor(
         PulseText(
             stringResource(R.string.pulse_fitness_repetitions_1_1_000_per_set_leave_weight_blank),
             modifier = Modifier.padding(horizontal = PulseTokens.tiny),
-            style = PulseTextStyle.Caption,
+            style = PulseTextStyle.BodyExtraSmall,
             color = PulseTheme.colors.textSecondary,
         )
     }
@@ -262,7 +262,7 @@ private fun SetColumnHeading(
     PulseText(
         stringResource(label),
         modifier,
-        PulseTextStyle.Overline,
+        PulseTextStyle.BodyExtraSmallStrong,
         color = PulseTheme.colors.textSecondary,
         textAlign = TextAlign.Center,
     )
@@ -295,7 +295,7 @@ private fun SetNumberField(
                     PulseText(
                         stringResource(R.string.pulse_fitness_editor_kg),
                         Modifier.clearAndSetSemantics {},
-                        PulseTextStyle.Label2,
+                        PulseTextStyle.BodyExtraSmallStrong,
                         color = colors.textSecondary,
                     )
                 }

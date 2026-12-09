@@ -83,7 +83,7 @@ private fun AirFillHistory(
     remove: (GarageChange.Delete, UiText) -> Unit,
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(PulseTokens.medium)) {
-        PulseText(stringResource(R.string.pulse_garage_air_fills), Modifier.semantics { heading() }, PulseTextStyle.Title2)
+        PulseText(stringResource(R.string.pulse_garage_air_fills), Modifier.semantics { heading() }, PulseTextStyle.Title4)
         if (entries.isEmpty()) {
             PulseEmptyState(
                 stringResource(R.string.pulse_garage_no_air_fills_recorded),
@@ -124,8 +124,8 @@ internal fun AirFillHistoryCard(
                 Icon(painterResource(R.drawable.garage_air), null, Modifier.size(PulseTokens.cardPadding), tint = colors.info)
             }
             Column(Modifier.weight(1f)) {
-                PulseText(stringResource(R.string.pulse_garage_air_fill_1_s, entry.id), style = PulseTextStyle.Title2)
-                PulseText(garageDate(entry.date), style = PulseTextStyle.Body2, color = colors.textSecondary)
+                PulseText(stringResource(R.string.pulse_garage_air_fill_1_s, entry.id), style = PulseTextStyle.Title4)
+                PulseText(garageDate(entry.date), style = PulseTextStyle.BodySmall, color = colors.textSecondary)
             }
             PulseButton(
                 stringResource(R.string.pulse_garage_delete_air_fill_1_s, entry.id),

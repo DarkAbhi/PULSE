@@ -21,10 +21,10 @@ interface Props {
   onImported: (result: ImportResult) => void;
 }
 
-const inputClass = "block min-w-0 w-full px-2 py-1.5 text-body-md sm:text-body-sm";
+const inputClass = "block min-w-0 w-full px-2 py-1.5 text-body-base sm:text-body-small";
 const previewColumns = "lg:grid-cols-[3.75rem_minmax(0,1fr)_8.5rem_8rem_6rem_9rem]";
-const fieldLabel = "mb-1 block text-label-sm text-muted-foreground lg:sr-only";
-const descriptionClass = `${inputClass} min-h-10 whitespace-pre-wrap [overflow-wrap:anywhere] leading-5`;
+const fieldLabel = "mb-1 block text-body-xs-strong text-muted-foreground lg:sr-only";
+const descriptionClass = `${inputClass} min-h-10 whitespace-pre-wrap [overflow-wrap:anywhere]`;
 
 export default function StatementUploadDialog({ categories, onClose, onManageAccounts, onImported }: Props) {
   const [accounts, setAccounts] = useState<Account[] | null>(null);
@@ -153,7 +153,7 @@ export default function StatementUploadDialog({ categories, onClose, onManageAcc
               This statement belongs to {account?.display_name ?? "the selected account"}.
             </label>
           )}
-          <div className={`hidden gap-3 text-label-md lg:grid ${previewColumns}`} aria-hidden="true">
+          <div className={`hidden gap-3 text-body-small-strong lg:grid ${previewColumns}`} aria-hidden="true">
             <span>Include</span>
             <span>Description</span>
             <span>Date</span>
@@ -161,7 +161,7 @@ export default function StatementUploadDialog({ categories, onClose, onManageAcc
             <span>Type</span>
             <span>Category</span>
           </div>
-          <ul aria-label={`Statement rows, page ${page.page}`} className="text-body-sm">
+          <ul aria-label={`Statement rows, page ${page.page}`} className="text-body-small">
             {page.rows.map(original => {
               const row = { ...original, ...changes[original.id] };
               const duplicate = row.duplicate_status === "skipped";
@@ -169,7 +169,7 @@ export default function StatementUploadDialog({ categories, onClose, onManageAcc
               return (
                 <li key={row.id} className={`grid min-w-0 items-start gap-3 border-t border-divider py-3 min-[23.4375rem]:grid-cols-2 md:grid-cols-4 ${previewColumns}`}>
                   <div className="min-[23.4375rem]:col-span-full lg:col-span-1 lg:pt-2">
-                    {duplicate ? <span className="text-label-sm text-muted-foreground">Duplicate</span> : (
+                    {duplicate ? <span className="text-body-xs-strong text-muted-foreground">Duplicate</span> : (
                       <label className="inline-flex items-center gap-2">
                         <input aria-label={`Include row ${row.id}`} type="checkbox" disabled={disabled} checked={row.included} onChange={e => change({ id: row.id, included: e.target.checked })} />
                         <span className="lg:sr-only">Include in import</span>

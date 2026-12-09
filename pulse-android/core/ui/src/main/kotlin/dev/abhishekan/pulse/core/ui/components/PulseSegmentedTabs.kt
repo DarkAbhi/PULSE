@@ -60,7 +60,7 @@ fun PulseSegmentedTabs(
                 ) {
                     PulseText(
                         label,
-                        style = PulseTextStyle.Label,
+                        style = PulseTextStyle.BodySmallStrong,
                         color =
                             when {
                                 !enabled -> colors.textSecondary

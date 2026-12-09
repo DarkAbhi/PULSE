@@ -155,7 +155,7 @@ internal fun PlannedPurchaseEditor(
                     enabled = !busy,
                     labelAbove = true,
                     error = if (amountError) uiText(R.string.pulse_horizon_purchase_amount_error) else null,
-                    textStyle = PulseTheme.typography.title1,
+                    textStyle = PulseTheme.typography.title4,
                     leadingIcon = {
                         PulseText(
                             if (UserCurrency.code ==
@@ -165,20 +165,20 @@ internal fun PlannedPurchaseEditor(
                             } else {
                                 UserCurrency.symbol()
                             },
-                            style = PulseTextStyle.Title3,
+                            style = PulseTextStyle.Title5,
                         )
                     },
                     placeholder = {
                         PulseText(
                             stringResource(R.string.pulse_horizon_purchase_amount_placeholder),
-                            style = PulseTextStyle.Title,
+                            style = PulseTextStyle.Title4,
                             color = colors.textSecondary,
                         )
                     },
                     supportingText = {
                         PulseText(
                             stringResource(R.string.pulse_horizon_purchase_amount_hint),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = colors.textSecondary,
                         )
                     },
@@ -227,7 +227,7 @@ internal fun PlannedPurchaseEditor(
                                         R.string.pulse_horizon_purchase_link_help
                                     },
                                 ),
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                                 color = colors.textSecondary,
                             )
                         }
@@ -242,7 +242,7 @@ internal fun PlannedPurchaseEditor(
                     stringResource(
                         if (blocked) R.string.pulse_horizon_purchase_review_needed else R.string.pulse_horizon_purchase_loading_needed,
                     ),
-                    style = PulseTextStyle.Body2,
+                    style = PulseTextStyle.BodySmall,
                     color = colors.textSecondary,
                 )
             }

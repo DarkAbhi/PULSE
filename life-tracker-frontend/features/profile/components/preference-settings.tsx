@@ -79,13 +79,13 @@ export default function PreferenceSettings({
       <div className="min-w-0">
         <p className={labelClass}>{title}</p>
         <p className={settingValueClass}>{displayValue}</p>
-        {detail && <p className="text-body-sm text-muted-foreground">{detail}</p>}
-        <p role="status" className="text-body-sm text-success">{message}</p>
+        {detail && <p className="text-body-small text-muted-foreground">{detail}</p>}
+        <p role="status" className="text-body-small text-success">{message}</p>
       </div>
       <PulseButton
         ref={trigger}
         type="button"
-        variant="secondary" size="lg" labelStyle="strong"
+        variant="secondary" size="lg"
         className={settingButtonClass}
         onClick={open}
         aria-label={`Change ${title.toLowerCase()}`}
@@ -100,7 +100,7 @@ export default function PreferenceSettings({
           </PulseDialogHeader>
           <form className="mt-5 space-y-4" onSubmit={submit}>
             <div>
-              <label htmlFor={`${id}-search`} className="text-body-sm font-medium">Search {plural}</label>
+              <label htmlFor={`${id}-search`} className="text-body-small-strong">Search {plural}</label>
               <input
                 autoFocus
                 id={`${id}-search`}
@@ -123,15 +123,15 @@ export default function PreferenceSettings({
                   disabled={pending}
                   onCheckedChange={() => { setDraft(choice.value); setError(""); }}
                 >
-                  <span className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-transparent bg-muted px-3.5 py-2 font-bold wrap-anywhere peer-checked:border-brand peer-checked:bg-[color-mix(in_srgb,var(--brand)_10%,var(--card))] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-brand group-hover:peer-not-checked:border-divider peer-checked:[&_svg]:visible">
+                  <span className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-transparent bg-muted px-3.5 py-2 font-medium wrap-anywhere peer-checked:border-brand peer-checked:bg-[color-mix(in_srgb,var(--brand)_10%,var(--card))] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-brand group-hover:peer-not-checked:border-divider peer-checked:[&_svg]:visible">
                     {choice.label}
                     <Check className="invisible size-5 shrink-0 text-brand" aria-hidden="true" />
                   </span>
                 </PulseChoiceControl>
               ))}
-              {!matches.length && <p className="text-body-sm text-muted-foreground">No matching {plural}.</p>}
+              {!matches.length && <p className="text-body-small text-muted-foreground">No matching {plural}.</p>}
             </div>
-            {error && <p role="alert" className="text-body-sm text-destructive">{error}</p>}
+            {error && <p role="alert" className="text-body-small text-destructive">{error}</p>}
             <PulseDialogActions>
               <PulseDialogAction type="button" variant="secondary" disabled={pending} onClick={close}>Cancel</PulseDialogAction>
               <PulseDialogAction type="submit" disabled={pending || draft === value || !matches.some(choice => choice.value === draft)}>

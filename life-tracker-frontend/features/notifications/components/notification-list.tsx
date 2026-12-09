@@ -51,7 +51,7 @@ function NotificationCard({ notification, onDismiss }: { notification: AppNotifi
 
   return (
     <PulseCard className="relative overflow-hidden [--card-fill:var(--destructive)]">
-      <div aria-hidden="true" className="absolute inset-y-0 right-0 flex w-28 items-center justify-center text-label-md text-destructive-foreground">
+      <div aria-hidden="true" className="absolute inset-y-0 right-0 flex w-28 items-center justify-center text-body-small-strong text-destructive-foreground">
         Dismiss
       </div>
       <PulseCard as="article" elevation="flat" padding="sm"
@@ -78,8 +78,8 @@ function NotificationCard({ notification, onDismiss }: { notification: AppNotifi
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0 wrap-anywhere">
-            <p className="text-label-caps uppercase text-action">{notification.source}</p>
-            <h2 className="mt-1 font-semibold text-foreground">{notification.title}</h2>
+            <p className="text-body-xs-strong uppercase text-action">{notification.source}</p>
+            <h2 className="mt-1 font-medium text-foreground">{notification.title}</h2>
           </div>
           <PulseButton variant="ghost" size="sm"
             aria-label={`Dismiss ${notification.title}`}
@@ -95,8 +95,8 @@ function NotificationCard({ notification, onDismiss }: { notification: AppNotifi
             Dismiss
           </PulseButton>
         </div>
-        {notification.body && <p className="mt-2 text-body-sm leading-6 wrap-anywhere text-muted-foreground">{notification.body}</p>}
-        <p className="mt-3 text-caption text-muted-foreground/80">
+        {notification.body && <p className="mt-2 text-body-small wrap-anywhere text-muted-foreground">{notification.body}</p>}
+        <p className="mt-3 text-body-xs text-muted-foreground/80">
           <LocalDate
             dateString={notification.created_at}
             options={{

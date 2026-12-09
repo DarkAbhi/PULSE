@@ -39,8 +39,8 @@ export async function GarageScreen() {
             </svg>
           </div>
           <div className="relative">
-            <h1 id="garage-title" className="text-headline-lg lg:text-display-xl">Garage</h1>
-            <p className="mt-3 text-body-md font-medium sm:text-title-lg">Vehicles, fuel &amp; maintenance</p>
+            <h1 id="garage-title" className="text-title-2 lg:text-title-1">Garage</h1>
+            <p className="mt-3 text-body-base-strong sm:text-title-4">Vehicles, fuel &amp; maintenance</p>
             <VehicleEditor triggerClassName="mt-5 sm:mt-6" />
           </div>
         </section>
@@ -48,13 +48,13 @@ export async function GarageScreen() {
         <section aria-labelledby="vehicles-title" className="mt-5 sm:mt-7">
           <h2 id="vehicles-title" className="sr-only">Your vehicles</h2>
           {!vehicles ? (
-            <PulseCard as="p" padding="md" className="[--card-fill:var(--destructive-soft)] text-body-sm text-destructive" role="alert">
+            <PulseCard as="p" padding="md" className="[--card-fill:var(--destructive-soft)] text-body-small text-destructive" role="alert">
               {error}
             </PulseCard>
           ) : vehicles.length === 0 ? (
             <PulseCard padding="lg">
-              <p className="font-semibold">Your garage is empty</p>
-              <p className="mt-1 text-body-sm text-muted-foreground">
+              <p className="font-medium">Your garage is empty</p>
+              <p className="mt-1 text-body-small text-muted-foreground">
                 Add your first vehicle to start logging fuel and tire air.
               </p>
             </PulseCard>

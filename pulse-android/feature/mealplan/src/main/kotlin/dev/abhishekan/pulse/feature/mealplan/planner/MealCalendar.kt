@@ -149,9 +149,9 @@ internal fun MealCalendar(
         val weekdayStyle = if (dayWidth < 36.dp * fontScale) TextStyle.NARROW else TextStyle.SHORT
         val dayNumberStyle =
             when {
-                dayWidth < 32.dp * fontScale -> PulseTextStyle.Body2
-                compact -> PulseTextStyle.Title3
-                else -> PulseTextStyle.Title
+                dayWidth < 32.dp * fontScale -> PulseTextStyle.BodySmall
+                compact -> PulseTextStyle.Title5
+                else -> PulseTextStyle.Title4
             }
         val wide = maxWidth / LocalDensity.current.fontScale >= 840.dp
         Column(
@@ -280,7 +280,7 @@ internal fun MealCalendar(
                             ) {
                                 PulseText(
                                     day.dayOfWeek.getDisplayName(weekdayStyle, locale),
-                                    style = if (compact) PulseTextStyle.Caption else PulseTextStyle.Body2,
+                                    style = if (compact) PulseTextStyle.BodyExtraSmall else PulseTextStyle.BodySmall,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )

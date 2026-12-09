@@ -110,7 +110,7 @@ export default function APIKeys({ initialKeys }: { initialKeys: APIKey[] | null 
         <PulseButton
           ref={createTrigger}
           type="button"
-          variant="primary" size="lg" labelStyle="strong"
+          variant="primary" size="lg"
           icon={<Plus className="size-5" aria-hidden="true" />}
           onClick={() => { setError(""); setIsOpen(true); }}
         >
@@ -130,7 +130,7 @@ export default function APIKeys({ initialKeys }: { initialKeys: APIKey[] | null 
         </PulseCard>
       ) : (
         <PulseCard className="overflow-hidden">
-          {error && !isOpen && !revokeKey && <p className="px-6 py-3 text-body-sm text-destructive" role="alert">{error}</p>}
+          {error && !isOpen && !revokeKey && <p className="px-6 py-3 text-body-small text-destructive" role="alert">{error}</p>}
           <table role="table" className="w-full table-fixed border-collapse text-left max-sheet:block" aria-labelledby="profile-api-keys">
             <thead role="rowgroup" className="bg-muted max-sheet:sr-only">
               <tr role="row">
@@ -144,14 +144,14 @@ export default function APIKeys({ initialKeys }: { initialKeys: APIKey[] | null 
               {keys.map((key) => (
                 <tr key={key.id} role="row" className="max-sheet:grid max-sheet:grid-cols-[minmax(0,1fr)_auto] max-sheet:items-center max-sheet:gap-x-4 max-sheet:gap-y-2.5 max-sheet:px-6 max-sheet:py-3.5">
                   <td role="cell" className={`${keyTableCellClass} max-sheet:col-span-full`}>
-                    <div className="flex items-center gap-3 font-bold wrap-anywhere">
+                    <div className="flex items-center gap-3 font-medium wrap-anywhere">
                       <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-chip text-muted-foreground" aria-hidden="true"><KeyRound className="size-4.5" /></span>
                       <span>{key.name}</span>
                     </div>
                   </td>
-                  <td role="cell" className={`${keyTableCellClass} max-sheet:col-span-full`}><code className="inline-block rounded-[10px] bg-muted px-2.5 py-[5px] text-body-sm wrap-anywhere">{key.token_prefix}…</code></td>
+                  <td role="cell" className={`${keyTableCellClass} max-sheet:col-span-full`}><code className="inline-block rounded-[10px] bg-muted px-2.5 py-[5px] text-body-small wrap-anywhere">{key.token_prefix}…</code></td>
                   <td role="cell" className={`${keyTableCellClass} tabular-nums`}>
-                    <span className="text-label-caps text-muted-foreground uppercase sheet:hidden max-sheet:block" aria-hidden="true">Created</span>
+                    <span className="text-body-xs-strong text-muted-foreground uppercase sheet:hidden max-sheet:block" aria-hidden="true">Created</span>
                     <time dateTime={key.created_at}>{formatInstant(key.created_at, timeZone, { dateStyle: "medium" })}</time>
                   </td>
                   <td role="cell" className={`${keyTableCellClass} text-right`}>
@@ -178,7 +178,7 @@ export default function APIKeys({ initialKeys }: { initialKeys: APIKey[] | null 
           </PulseDialogHeader>
           {token ? (
             <div className="mt-4 space-y-4">
-              <p className="flex gap-3 rounded-2xl bg-warning-soft px-4 py-3.5 text-body-sm">
+              <p className="flex gap-3 rounded-2xl bg-warning-soft px-4 py-3.5 text-body-small">
                 <Info className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden="true" />
                 <span>Copy this key now. For your security, it won’t be shown again.</span>
               </p>
@@ -187,7 +187,7 @@ export default function APIKeys({ initialKeys }: { initialKeys: APIKey[] | null 
                 <textarea
                   ref={tokenInput}
                   id="created-api-key"
-                  className="min-h-0! min-w-0 flex-1 field-sizing-content resize-none rounded-none! border-0! font-mono text-body-sm wrap-anywhere"
+                  className="min-h-0! min-w-0 flex-1 field-sizing-content resize-none rounded-none! border-0! font-mono text-body-small wrap-anywhere"
                   readOnly
                   rows={2}
                   value={token}
@@ -199,13 +199,13 @@ export default function APIKeys({ initialKeys }: { initialKeys: APIKey[] | null 
                 </PulseButton>
               </div>
               <span className="sr-only" role="status">{copied ? "API key copied" : ""}</span>
-              {error && <p className="text-label-md text-destructive" role="alert">{error}</p>}
+              {error && <p className="text-body-small-strong text-destructive" role="alert">{error}</p>}
               <PulseDialogActions><PulseDialogAction type="button" onClick={closeDialog}>Done</PulseDialogAction></PulseDialogActions>
             </div>
           ) : (
             <form className="mt-4 space-y-4" onSubmit={createKey}>
               <div>
-                <label htmlFor="api-key-name" className="mb-1.5 block text-label-md font-bold text-muted-foreground">Key name</label>
+                <label htmlFor="api-key-name" className="mb-1.5 block text-body-small-strong text-muted-foreground">Key name</label>
                 <input
                   id="api-key-name"
                   className="w-full px-3.5"
@@ -220,8 +220,8 @@ export default function APIKeys({ initialKeys }: { initialKeys: APIKey[] | null 
                   aria-describedby="api-key-name-hint"
                 />
               </div>
-              <p id="api-key-name-hint" className="text-body-sm text-muted-foreground">Give it a name so you can recognise it later.</p>
-              {error && <p className="text-label-md text-destructive" role="alert">{error}</p>}
+              <p id="api-key-name-hint" className="text-body-small text-muted-foreground">Give it a name so you can recognise it later.</p>
+              {error && <p className="text-body-small-strong text-destructive" role="alert">{error}</p>}
               <PulseDialogActions>
                 <PulseDialogAction type="button" variant="secondary" onClick={closeDialog} disabled={busy}>Cancel</PulseDialogAction>
                 <PulseDialogAction type="submit" disabled={busy}>{busy ? "Creating…" : "Create key"}</PulseDialogAction>

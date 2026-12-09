@@ -110,11 +110,11 @@ internal fun CategoryEditor(
                             PulseText(
                                 stringResource(R.string.pulse_horizon_category_details),
                                 Modifier.semantics { heading() },
-                                style = PulseTextStyle.Title3,
+                                style = PulseTextStyle.Title5,
                             )
                             PulseText(
                                 stringResource(R.string.pulse_horizon_category_details_hint),
-                                style = PulseTextStyle.Body2,
+                                style = PulseTextStyle.BodySmall,
                                 color = colors.textSecondary,
                             )
                         }
@@ -211,14 +211,14 @@ private fun CategoryAppearance(
             PulseText(
                 stringResource(R.string.pulse_horizon_category_appearance),
                 Modifier.semantics { heading() },
-                style = PulseTextStyle.Title3,
+                style = PulseTextStyle.Title5,
             )
             PulseText(
                 stringResource(R.string.pulse_horizon_category_appearance_hint),
-                style = PulseTextStyle.Body2,
+                style = PulseTextStyle.BodySmall,
                 color = colors.textSecondary,
             )
-            PulseText(stringResource(R.string.pulse_horizon_category_icon), style = PulseTextStyle.Label)
+            PulseText(stringResource(R.string.pulse_horizon_category_icon), style = PulseTextStyle.BodySmallStrong)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(spacing.small),
                 verticalArrangement = Arrangement.spacedBy(spacing.small),
@@ -237,7 +237,7 @@ private fun CategoryAppearance(
                     )
                 }
             }
-            PulseText(stringResource(R.string.pulse_horizon_category_color), style = PulseTextStyle.Label)
+            PulseText(stringResource(R.string.pulse_horizon_category_color), style = PulseTextStyle.BodySmallStrong)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(spacing.small),
                 verticalArrangement = Arrangement.spacedBy(spacing.small),

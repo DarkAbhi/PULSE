@@ -34,26 +34,26 @@ export default function MaintenanceHistory({ records, vehicleId, currency }: { r
             <article key={record.id}>
               <div className={`${detail.row} ${detail.stackedRow}`}>
                 <div className={detail.stackAcross}>
-                  <h3 className="font-bold">{record.title}</h3>
-                  {record.provider_name && <p className="text-muted-foreground mt-1 text-body-sm">{record.provider_name}</p>}
+                  <h3 className="font-medium">{record.title}</h3>
+                  {record.provider_name && <p className="text-muted-foreground mt-1 text-body-small">{record.provider_name}</p>}
                 </div>
                 <div>
                   <span className={detail.cellLabel}>Category</span>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-chip px-2.5 py-1 text-label-sm font-bold capitalize before:size-2 before:flex-none before:rounded-full before:bg-current data-[category=tyres]:before:bg-garage-service-blue data-[category=washing]:before:bg-brand-cyan data-[category=insurance]:before:bg-garage-service-violet data-[category=repair]:before:bg-garage-service-orange data-[category=service]:before:bg-garage-service-teal" data-category={record.category}>{record.category}</span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-chip px-2.5 py-1 text-body-xs-strong capitalize before:size-2 before:flex-none before:rounded-full before:bg-current data-[category=tyres]:before:bg-garage-service-blue data-[category=washing]:before:bg-brand-cyan data-[category=insurance]:before:bg-garage-service-violet data-[category=repair]:before:bg-garage-service-orange data-[category=service]:before:bg-garage-service-teal" data-category={record.category}>{record.category}</span>
                 </div>
-                <div className="text-body-sm tabular-nums"><span className={detail.cellLabel}>Date and time</span><LocalDate dateString={record.occurred_at} /></div>
+                <div className="text-body-small tabular-nums"><span className={detail.cellLabel}>Date and time</span><LocalDate dateString={record.occurred_at} /></div>
                 <div className="tabular-nums"><span className={detail.cellLabel}>Odometer</span>{record.odometer_km == null ? "—" : `${record.odometer_km.toLocaleString("en-IN")} km`}</div>
-                <div className="font-bold tabular-nums"><span className={detail.cellLabel}>Amount</span>{formatMoney(record.amount, currency)}</div>
+                <div className="font-medium tabular-nums"><span className={detail.cellLabel}>Amount</span>{formatMoney(record.amount, currency)}</div>
                 <div className={`${detail.rowActions} ${detail.stackAcross}`}><MaintenanceRecordActions vehicleId={vehicleId} recordId={record.id} /></div>
               </div>
               {(record.notes || !!record.actions?.length) && (
-                <div className="mx-garage-detail grid gap-2 pb-3.5 text-body-sm">
+                <div className="mx-garage-detail grid gap-2 pb-3.5 text-body-small">
                   {record.notes && <p className="text-muted-foreground whitespace-pre-wrap wrap-anywhere">{record.notes}</p>}
                   {!!record.actions?.length && (
                     <ul className="grid gap-2" aria-label="Work performed">
                       {record.actions.map((action) => (
                         <li key={`${action.component}:${action.action}`} className="wrap-anywhere">
-                          <p className="font-semibold">{workLabel(action.component)} · {workLabel(action.action)}</p>
+                          <p className="font-medium">{workLabel(action.component)} · {workLabel(action.action)}</p>
                           {action.description && <p className="text-muted-foreground">{action.description}</p>}
                         </li>
                       ))}

@@ -109,10 +109,10 @@ internal fun ExerciseEditor(
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(PulseTokens.tiny)) {
                             PulseText(
                                 stringResource(R.string.pulse_fitness_editor_selected),
-                                style = PulseTextStyle.Overline,
+                                style = PulseTextStyle.BodyExtraSmallStrong,
                                 color = PulseTheme.colors.action,
                             )
-                            PulseText(draft.name, style = PulseTextStyle.Heading3, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                            PulseText(draft.name, style = PulseTextStyle.Title3, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         }
                         PulseButton(
                             stringResource(R.string.pulse_fitness_editor_edit_name),
@@ -126,12 +126,12 @@ internal fun ExerciseEditor(
                     }
                     selected?.let { ExerciseMetadata(it) }
                     if (draft.catalogId == null) {
-                        PulseText(stringResource(R.string.pulse_fitness_editor_custom), style = PulseTextStyle.Body2)
+                        PulseText(stringResource(R.string.pulse_fitness_editor_custom), style = PulseTextStyle.BodySmall)
                     }
                     if (selected != null && draft.name != selected.name) {
                         PulseText(
                             stringResource(R.string.pulse_fitness_editor_matched_to, selected.name),
-                            style = PulseTextStyle.Body2,
+                            style = PulseTextStyle.BodySmall,
                             color = PulseTheme.colors.textSecondary,
                         )
                     }
@@ -203,7 +203,7 @@ internal fun ExerciseEditor(
                             PulseText(
                                 stringResource(R.string.pulse_fitness_editor_remember_body),
                                 modifier = Modifier.padding(start = PulseTokens.large),
-                                style = PulseTextStyle.Caption,
+                                style = PulseTextStyle.BodyExtraSmall,
                                 color = PulseTheme.colors.textSecondary,
                             )
                         }
@@ -229,7 +229,7 @@ internal fun ExerciseEditor(
                                 Modifier.size(PulseTheme.spacing.spacious).background(PulseTheme.colors.primarySoft, CircleShape),
                                 contentAlignment = Alignment.Center,
                             ) { WorkoutGlyph(WorkoutSymbol.Weight, PulseTheme.colors.action) }
-                            PulseText(stringResource(R.string.pulse_fitness_editor_empty_title), style = PulseTextStyle.Title3)
+                            PulseText(stringResource(R.string.pulse_fitness_editor_empty_title), style = PulseTextStyle.Title5)
                             PulseText(stringResource(R.string.pulse_fitness_editor_empty_body), color = PulseTheme.colors.textSecondary)
                         }
                     }

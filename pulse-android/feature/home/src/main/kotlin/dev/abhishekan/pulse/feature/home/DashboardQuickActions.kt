@@ -138,7 +138,7 @@ private fun FinanceTile(
             is Section.Content ->
                 PulseText(
                     UserCurrency.format(displayed.value.remainingAmount, currency),
-                    style = PulseTextStyle.Metric,
+                    style = PulseTextStyle.Title1,
                     color = tone.foreground,
                 )
             is Section.Error -> PulseErrorState(displayed.failure.message, onRetry)
@@ -235,7 +235,7 @@ private fun QuickActionTile(
             }
         }
         Spacer(Modifier.size(PulseTokens.small))
-        PulseText(title, style = PulseTextStyle.Title, color = tone.foreground)
+        PulseText(title, style = PulseTextStyle.Title4, color = tone.foreground)
         content()
     }
 }
@@ -257,7 +257,7 @@ private fun WeekStrip(
             ) {
                 PulseText(
                     day.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()),
-                    style = PulseTextStyle.Caption,
+                    style = PulseTextStyle.BodyExtraSmall,
                     color = if (isToday) PulseTheme.featureTones.meal.end else foreground,
                     modifier = Modifier.padding(0.dp),
                 )

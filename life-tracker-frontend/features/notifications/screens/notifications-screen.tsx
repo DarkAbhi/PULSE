@@ -17,15 +17,15 @@ export async function NotificationsScreen() {
         ) : (
           <>
             <header className="mt-5">
-              <p className="text-label-md text-action">
+              <p className="text-body-small-strong text-action">
                 NOTIFICATIONS
               </p>
-              <h1 className="mt-3 text-headline-md text-foreground sm:text-headline-lg">
+              <h1 className="mt-3 text-title-2 text-foreground">
                 Notification center
               </h1>
             </header>
             <p
-              className="mt-10 rounded-xl bg-destructive-soft p-4 text-body-sm text-destructive"
+              className="mt-10 rounded-xl bg-destructive-soft p-4 text-body-small text-destructive"
               role="alert"
             >
               We couldn&apos;t load your notifications. Please try again.

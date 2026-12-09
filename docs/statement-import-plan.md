@@ -165,10 +165,10 @@ Android paths use prefix `pulse-android/` and standard package `dev/abhishekan/p
 - New tests in matching test packages: `StatementImportApiTest.kt`, `StatementImportRepositoryTest.kt`, `StatementFilesTest.kt`, `AccountsViewModelTest.kt`, `StatementImportViewModelTest.kt`; new `app/src/androidTest/java/dev/abhishekan/pulse/{AccountsDeviceTest.kt,StatementImportDeviceTest.kt}`.
 
 Infrastructure:
-- New `go-backend/data/statement-test-seed.sql`, `maestro/android/statement-import.yaml`.
-- Change `.gitignore` (both `test-statement/` and `test statement/`, private reports), `.dockerignore` (real corpus), `docker-compose.yml`, `docker-compose.dev.yml`, `.env.example`, `.env.dev.example`, `Makefile`, `README.md`, `maestro/README.md`.
+- New `go-backend/data/statement-test-seed.sql`.
+- Change `.gitignore` (both `test-statement/` and `test statement/`, private reports), `.dockerignore` (real corpus), `docker-compose.yml`, `docker-compose.dev.yml`, `.env.example`, `.env.dev.example`, `Makefile`, `README.md`.
 - Change `monitoring/prometheus/{prometheus.yml,alerts.yml,tests/alerts.yml}`, `monitoring/dashboards/pulse-backends.json`.
-- No Rust or Hermes source changes. Do not alter existing auth-only Maestro CI selection to require private corpus credentials; the import flow uses synthetic fixtures/test-stack credentials only.
+- No Rust or Hermes source changes. Import tests use synthetic fixtures/test-stack credentials only.
 
 Android `...` above expands to `src/main/kotlin/dev/abhishekan/pulse/core/network`, `src/main/kotlin/dev/abhishekan/pulse/core/data`, `src/main/kotlin/dev/abhishekan/pulse/core/domain`, or the corresponding feature package. Update this inventory if implementation reveals another necessary caller; do not silently expand scope.
 
@@ -182,7 +182,7 @@ Go: table-driven detection/geometry/wrapping/date/grouping/amount tests; exact r
 
 Python: deterministic words/coordinates with tolerance, font size, page dimensions/tables, original text-layer flags, encrypted rejection, malformed/oversized/page/pixel limits, OCR scan, mixed pages, timeouts, cleanup and sanitized logging. Unit tests follow unittest conventions. No real password fixture is needed; synthetic encrypted rejection fixture covers the unsupported case.
 
-Web: Node pure-state/transport tests, Playwright component interaction/integration journeys for accounts, edits, duplicates-only, failures, cancel/expiry/retry, and accessible keyboard controls. Use existing Playwright rather than adding a component framework. Android: Ktor MockEngine, coroutine ViewModel/repository tests, Compose device tests and Maestro document-picker journey. Verify light/dark and mobile/tablet layouts.
+Web: Node pure-state/transport tests, Playwright component interaction/integration journeys for accounts, edits, duplicates-only, failures, cancel/expiry/retry, and accessible keyboard controls. Use existing Playwright rather than adding a component framework. Android: Ktor MockEngine, coroutine ViewModel/repository tests, and Compose device tests. Verify light/dark and mobile/tablet layouts.
 
 Observability: validate Prometheus rules with existing promtool fixtures; verify extractor scrape, a redacted failure log in Loki, and dashboard panels in the test stack. Logs and metrics must not contain canary sensitive fixture strings.
 

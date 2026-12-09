@@ -81,17 +81,9 @@ the production build.
 
 `make test` covers the module suites above; browser flows and production builds
 run separately because they need additional setup.
-Maestro now runs two native Android smoke flows: the clean sign-in screen and
-required-field validation. They use an installed debug APK on an API 35 emulator,
-with no backend, account or database. Run `maestro test maestro/android/` using
-Java 21; see [Maestro smoke tests](../../maestro/README.md) for build and report commands.
-CI runs these flows after Android instrumentation on a fresh emulator and
-uploads JUnit/debug evidence in `pulse-android-device-reports`.
-
-Browser E2E coverage is paused in CI. Existing Maestro web flows are retained in
-`maestro/web/`, and Playwright journeys remain available for later work. Frontend
-Node unit tests, type checks and the production build continue to run. Select
-`maestro/android/` explicitly so the paused browser flows are not discovered.
+Browser E2E coverage is paused in CI. Playwright journeys remain available for
+later work. Frontend Node unit tests, type checks and the production build
+continue to run.
 
 Seed restore checks separately require `psql`
 and `TEST_SEED_DATABASE_URL`; see [Development seed data](development-seed.md).
@@ -109,8 +101,8 @@ can also be started manually from GitHub Actions. Its independent jobs run:
 - All frontend Node tests through `npm test`, plus TypeScript checks and the
   Next.js production build.
 - All Hermes MCP Python tests and seed exporter tests.
-- Android unit tests, lint and formatting, the full instrumentation suite, and
-  two small native Maestro smoke tests on a fresh API 35 emulator.
+- Android unit tests, lint and formatting, and the full instrumentation suite on
+  an API 35 emulator.
 - Seed restoration, repeat runs, protection of existing data, date rebasing and
   rollback on error against disposable PostgreSQL databases, in a dedicated job.
 

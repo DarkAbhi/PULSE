@@ -45,7 +45,7 @@ script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 timeout --signal=TERM --kill-after=5s 120s bash "$script_dir/prepare-android-emulator.sh" "$reports"
 phase=Instrumentation
 
-# Keep time for diagnostics, emulator shutdown, Maestro and report upload before
+# Keep time for diagnostics, emulator shutdown and report upload before
 # the job's 90-minute cap. The host deadline also covers setup/teardown hangs,
 # which AndroidJUnitRunner's per-test-method timeout cannot interrupt reliably.
 timeout --signal=TERM --kill-after=30s 45m \

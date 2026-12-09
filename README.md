@@ -16,7 +16,6 @@ A personal-data hub for fitness, meals, finances, and vehicle care, with web and
 | [pulse-android/](pulse-android/README.md) | Native Kotlin/Compose Android app. |
 | [hermes-mcp/](hermes-mcp/README.md) | MCP server connecting Hermes to gym and garage tools. |
 | [monitoring/](monitoring/) | Grafana, Prometheus, Jaeger, Loki and Alloy configuration. |
-| [maestro/](maestro/README.md) | Android smoke tests and retained browser flows. |
 | [scripts/](scripts/) | Test reports, seed export, vehicle catalog and CI helpers. |
 | [docs/](docs/README.md) | Operating guides and categorized development history. |
 
@@ -230,7 +229,6 @@ All root Make targets are listed here. Component commands below run from the nam
 | `pulse-android/` | `./gradlew :app:assembleRelease` | Build a release APK; [signing setup](docs/guides/android-release.md). |
 | `pulse-android/` | `./gradlew :app:assembleDebugAndroidTest` | Build the instrumentation test APK. |
 | `pulse-android/` | `./gradlew :app:connectedDebugAndroidTest` | Run device tests on an emulator/device. |
-| Repository root | `maestro test maestro/android/` | Native smoke flows; installed debug APK and Java 21 required. See [Maestro](maestro/README.md). |
 
 See [testing and CI](docs/guides/testing.md), [seed data](docs/guides/development-seed.md), and [pre-commit setup](docs/guides/pre-commit.md) for detailed workflows. CI-only emulator helpers and catalog maintenance are described in [maintenance commands](docs/guides/maintenance-commands.md).
 

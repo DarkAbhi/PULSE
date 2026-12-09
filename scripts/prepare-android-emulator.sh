@@ -19,7 +19,7 @@ timeout 60s adb install -r -g app/build/outputs/apk/debug/app-debug.apk
 timeout 30s adb shell am start -W -n dev.abhishekan.pulse/.MainActivity
 
 # sys.boot_completed alone does not guarantee an interactive emulator. Require
-# the installed app to own input focus before starting instrumentation/Maestro.
+# the installed app to own input focus before starting instrumentation.
 for attempt in {1..30}; do
   timeout 15s adb shell dumpsys window > "$reports/startup-window-current.txt"
   focus=$(sed -n '/mCurrentFocus=/p' "$reports/startup-window-current.txt")

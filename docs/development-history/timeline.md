@@ -13,7 +13,7 @@ This is an index reconstructed from committed documentation and Git history, not
 | 2026-11-01–02 | Account ownership rollout records data isolation, deployment ordering and rollback. | [Ownership](features/user-ownership.md) |
 | 2026-11-06 | Meal onboarding moves from proposal to shared account-level web/Android state, with implementation and captured verification. | [Plan](features/meal-plan-onboarding-plan.md), [Implementation](features/meal-plan-onboarding.md), [Android](android/meal-plan-onboarding.md), [Web captures](verification/meal-plan-onboarding/README.md) |
 | 2026-11-07 | Dependency refresh and usage audit record version choices, removals and verification limits. | [Refresh](reviews/dependency-refresh-2026-11-07.md), [Audit](reviews/dependency-usage-audit-2026-11-07.md) |
-| 2026-11-08–11 | Android CI/device-test investigation records emulator focus, instrumentation stability and native smoke-test work. | [CI verification](android/ci-test-verification.md), [Current Maestro guide](../../maestro/README.md) |
+| 2026-11-08–11 | Android CI/device-test investigation records emulator focus, instrumentation stability and native smoke-test work. | [CI verification](android/ci-test-verification.md) |
 | 2026-11-11 | Documentation refactor separates checkout/setup from operating guides and consolidates build records into this categorized archive. | [Documentation conventions and references](../README.md) |
 
 ## Dated document inventory

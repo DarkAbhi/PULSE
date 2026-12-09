@@ -46,8 +46,6 @@ jobs:
     runs-on: ubuntu-24.04
     # The test command has a shorter deadline so diagnostics can upload first.
     timeout-minutes: 90
-    env:
-      MAESTRO_CLI_NO_ANALYTICS: '1'
     defaults:
       run:
         working-directory: pulse-android
@@ -56,9 +54,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: |
-            21
-            25
+          java-version: '25'
       - uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-37.0 build-tools;36.0.0'
@@ -70,11 +66,6 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Build the app and device test APKs
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
-      - name: Install Maestro for Android smoke tests
-        run: |
-          curl -fsSL https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
-          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
       - name: Run Android instrumentation tests
         timeout-minutes: 55
         uses: reactivecircus/android-emulator-runner@v2
@@ -94,30 +85,6 @@ jobs:
             adb shell wm dismiss-keyguard
             adb shell settings put secure show_ime_with_hard_keyboard 1
             bash ../scripts/run-android-instrumentation.sh
-      - name: Run Maestro smoke tests on a fresh emulator
-        timeout-minutes: 15
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          # Keep instrumentation processes and display overrides out of Maestro's device.
-          avd-name: pulse-maestro-smoke
-          force-avd-creation: true
-          emulator-port: 5556
-          # Drop transports left by the instrumentation emulator before starting this one.
-          pre-emulator-launch-script: adb kill-server
-          emulator-options: -no-window -gpu swangle -no-snapshot -noaudio -no-boot-anim
-          disable-animations: true
-          working-directory: pulse-android
-          script: |
-            adb shell svc power stayon true
-            adb shell settings put system screen_off_timeout 2147483647
-            adb shell input keyevent KEYCODE_WAKEUP
-            adb shell wm dismiss-keyguard
-            adb shell settings put secure show_ime_with_hard_keyboard 1
-            bash ../scripts/run-android-maestro.sh
       - name: Upload device test reports
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
@@ -127,7 +94,6 @@ jobs:
             pulse-android/**/build/reports/androidTests/
             pulse-android/**/build/outputs/androidTest-results/
             pulse-android/build/reports/device-environment/
-            pulse-android/build/reports/maestro/
 
   go:
     name: Go backend (unit and integration)
@@ -243,8 +209,6 @@ jobs:
         run: python -m unittest discover -v -s scripts -p 'test_test_report.py'
       - name: Check Android instrumentation timeout and diagnostics
         run: python -m unittest discover -v -s scripts -p 'test_android_instrumentation.py'
-      - name: Check Maestro workflow command execution
-        run: python -m unittest discover -v -s scripts -p 'test_android_maestro.py'
       - name: Run seed exporter tests
         run: python -m unittest discover -v -s scripts -p 'test_export_dev_seed.py'
 

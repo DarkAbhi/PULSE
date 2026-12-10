@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Leaf, Soup, Sprout } from "lucide-react";
+import { Check, ChevronDown, Leaf, Soup, Sprout } from "lucide-react";
 import PulseAppBar from "@/components/layout/pulse-app-bar";
 import PulseButton from "@/components/ui/pulse-button";
 import { PulseChoiceControl } from "@/components/ui/pulse-choice-group";
@@ -23,7 +23,8 @@ const mutedClass = "text-body-small text-muted-foreground";
 const errorClass = "text-body-small-strong text-destructive";
 const pillGroupClass = "flex flex-wrap gap-2.5";
 const choiceFocusClass = "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand";
-const timeSelectClass = "h-11 min-w-[74px] cursor-pointer rounded-control border-[1.5px] border-divider bg-card px-3 font-medium tabular-nums max-[401px]:min-w-[50px] max-[401px]:px-1";
+const timeSelectClass = "h-11 min-w-[76px] cursor-pointer appearance-none rounded-control border-[1.5px] border-divider bg-card pr-9 pl-3.5 font-medium tabular-nums hover:border-[color-mix(in_srgb,var(--meal-accent)_45%,var(--divider))] max-[401px]:min-w-[60px] max-[401px]:pr-7 max-[401px]:pl-2.5";
+const timeSelectChevronClass = "pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground max-[401px]:right-2";
 const timeRowClass = "flex flex-wrap items-center justify-between gap-4 px-4 py-3.5 max-sheet:flex-col max-sheet:items-start max-sheet:gap-2 max-[401px]:px-2.5";
 const timeNameClass = "flex min-w-0 items-center gap-3 font-medium wrap-anywhere";
 const dotClass = "size-3 shrink-0 rounded-full bg-(--slot-color)";
@@ -55,13 +56,19 @@ function UsualTime({ label, value, onChange }: { label: string; value: string; o
   }
 
   return <div className="flex max-w-full flex-wrap items-center gap-2 font-medium max-[401px]:gap-1" role="group" aria-label={`Usual time for ${label}`}>
-    <select className={timeSelectClass} aria-label={`${label} hour`} value={hour12} onChange={event => update(Number(event.target.value), minute, period)}>
-      {hours.map(option => <option key={option}>{option}</option>)}
-    </select>
+    <span className="relative inline-flex">
+      <select className={timeSelectClass} aria-label={`${label} hour`} value={hour12} onChange={event => update(Number(event.target.value), minute, period)}>
+        {hours.map(option => <option key={option}>{option}</option>)}
+      </select>
+      <ChevronDown className={timeSelectChevronClass} aria-hidden="true" />
+    </span>
     <span aria-hidden="true">:</span>
-    <select className={timeSelectClass} aria-label={`${label} minutes`} value={minute} onChange={event => update(hour12, event.target.value, period)}>
-      {minutes.map(option => <option key={option}>{option}</option>)}
-    </select>
+    <span className="relative inline-flex">
+      <select className={timeSelectClass} aria-label={`${label} minutes`} value={minute} onChange={event => update(hour12, event.target.value, period)}>
+        {minutes.map(option => <option key={option}>{option}</option>)}
+      </select>
+      <ChevronDown className={timeSelectChevronClass} aria-hidden="true" />
+    </span>
     <div className="ml-1 inline-flex rounded-full bg-chip p-1 max-[401px]:ml-0 max-[401px]:p-0.5">
       {periods.map(option => <button key={option} className="min-h-9 min-w-11 rounded-full px-2.5 text-body-small-strong text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-card max-[401px]:px-1" type="button" aria-label={`${label} ${option}`} aria-pressed={period === option} onClick={() => update(hour12, minute, option)}>{option}</button>)}
     </div>
@@ -251,10 +258,9 @@ export default function MealOnboarding({ notifications, initial, editing = false
           <Question index={4} error={validationError(4)}>
             {initial && !initial.planning_slots_configured && !preferences.planning_slots_configured &&
               <p className={mutedClass}>All meal times are currently available in Add Meal. Change a switch and save to use these selections.</p>}
-            <div className={pillGroupClass}>
+            <CustomMealTimes times={customTimes} onCreated={onCreated} onDeleted={onDeleted} className={pillGroupClass}>
               {mealKinds.map(({ kind, label }) => <Choice key={kind} pill type="switch" name="meals" value={kind} label={label} checked={preferences.meals.some(meal => meal.kind === kind)} onChange={selected => toggleMeal(kind, selected)} />)}
-              <CustomMealTimes times={customTimes} onCreated={onCreated} onDeleted={onDeleted} />
-            </div>
+            </CustomMealTimes>
           </Question>
           <Question index={5} error={validationError(5)}>
             <p className={mutedClass}>Local times in {timeZone}</p>

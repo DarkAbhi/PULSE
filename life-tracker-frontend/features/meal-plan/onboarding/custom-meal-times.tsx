@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Clock, Loader2, Plus, X } from "lucide-react";
 import PulseButton from "@/components/ui/pulse-button";
@@ -10,8 +10,10 @@ import PulseConfirmationDialog from "@/components/ui/pulse-confirmation-dialog";
 import { createMealTimeAction, deleteMealTimeAction, type MealTime } from "@/features/meal-plan/api/meal-plan-actions";
 import { gradientClass, pillClass } from "@/features/meal-plan/onboarding/meal-preference-classes";
 
-export default function CustomMealTimes({ times, onCreated, onDeleted }: {
+export default function CustomMealTimes({ times, onCreated, onDeleted, className, children }: {
   times: MealTime[];
+  className?: string;
+  children?: ReactNode;
   onCreated: (time: MealTime) => void;
   onDeleted: (id: number) => void;
 }) {
@@ -90,7 +92,9 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
     });
   };
 
-  return <>
+  return <div className="grid justify-items-start gap-3">
+    <div className={className}>
+    {children}
     {times.map(time => (
       <span key={time.id} className={`${pillClass} border-transparent pr-0.5 pl-4 font-medium wrap-anywhere ${gradientClass}`}>
         <span>{time.name}</span>
@@ -100,7 +104,8 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
         </PulseIconButton>
       </span>
     ))}
-    <PulseButton variant="outline" size="lg" className="max-w-full border-dashed text-left hover:border-(--meal-accent)" type="button"
+    </div>
+    <PulseButton variant="ghost" className="-ml-3 max-w-full text-left text-(--meal-accent)" type="button"
       onClick={handleOpenAddMealTime} icon={<Plus className="size-4 shrink-0" aria-hidden="true" />}>
       Add custom meal time
     </PulseButton>
@@ -232,5 +237,5 @@ export default function CustomMealTimes({ times, onCreated, onDeleted }: {
         isLoading={isPending}
         variant="destructive"
       />, document.body)}
-  </>;
+  </div>;
 }

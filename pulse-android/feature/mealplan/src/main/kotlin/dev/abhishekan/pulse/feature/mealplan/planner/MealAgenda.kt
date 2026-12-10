@@ -47,7 +47,6 @@ import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.feature.mealplan.R
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
 
 private val mealRangeTime = DateTimeFormatter.ofPattern("h:mm a")
 
@@ -108,23 +107,6 @@ internal fun MealAgenda(
                     )
                 }
             } else {
-                val locale = LocalLocale.current.platformLocale
-                Column(verticalArrangement = Arrangement.spacedBy(PulseTheme.spacing.tiny)) {
-                    PulseText(
-                        date.dayOfWeek.getDisplayName(TextStyle.FULL, locale),
-                        Modifier.semantics { heading() },
-                        style = PulseTextStyle.Title2,
-                    )
-                    val emptyLabel = if (date == today) R.string.pulse_mealplan_empty_today else R.string.pulse_mealplan_empty_day
-                    PulseText(
-                        if (meals.isEmpty()) {
-                            stringResource(emptyLabel)
-                        } else {
-                            stringResource(R.string.pulse_mealplan_meals_eaten, meals.count(PlannedMeal::consumed), meals.size)
-                        },
-                        color = PulseTheme.colors.textSecondary,
-                    )
-                }
                 slots.chunked(columns).forEach { row ->
                     Row(
                         Modifier.fillMaxWidth().then(if (columns == 2) Modifier.height(IntrinsicSize.Min) else Modifier),

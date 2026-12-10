@@ -115,7 +115,6 @@
         <item quantity="one">%1$s, %2$d meal planned</item>
         <item quantity="other">%1$s, %2$d meals planned</item>
     </plurals>
-    <string name="pulse_mealplan_meals_eaten">%1$d of %2$d meals eaten</string>
     <string name="pulse_mealplan_nothing_planned">Nothing planned</string>
     <string name="pulse_mealplan_add_to_slot">Add meal to %1$s</string>
 </resources>

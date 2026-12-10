@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, LocateFixed } from "lucide-react";
+import { ChevronLeft, ChevronRight, LocateFixed, SlidersHorizontal } from "lucide-react";
 import PulseButton from "@/components/ui/pulse-button";
 import PulseCard from "@/components/ui/pulse-card";
 import PulseIconButton from "@/components/ui/pulse-icon-button";
@@ -14,7 +14,8 @@ export interface PlannedDay {
 }
 
 export default function MealWeekCalendar({
-  weekDays, plannedByDay, calendarSlots, currentMonday, weekEnd, isToday, isLoadingWeek, onMoveWeek, onToday, onSelectDate,
+  weekDays, plannedByDay, calendarSlots, currentMonday, weekEnd, isToday, isLoadingWeek, weekError,
+  onMoveWeek, onToday, onSelectDate, onEditPreferences,
 }: {
   weekDays: MealWeekDay[];
   plannedByDay: PlannedDay[];
@@ -23,10 +24,16 @@ export default function MealWeekCalendar({
   weekEnd: Date;
   isToday: boolean;
   isLoadingWeek: boolean;
+  weekError: boolean;
   onMoveWeek: (days: number) => void;
   onToday: () => void;
   onSelectDate: (dateStr: string) => void;
+  onEditPreferences?: () => void;
 }) {
+  const selectedIndex = weekDays.findIndex(day => day.isSelected);
+  const selectedDay = weekDays[selectedIndex];
+  const plannedSlots = calendarSlots.filter(slot => plannedByDay[selectedIndex]?.slots.has(slot)).length;
+
   const weekRange = new Intl.DateTimeFormat("en-IN", {
     timeZone: "UTC",
     month: "short",
@@ -44,6 +51,16 @@ export default function MealWeekCalendar({
           )}
         </h2>
         <div className="flex items-center gap-2">
+          {onEditPreferences && (
+            <>
+              <PulseButton variant="secondary" size="xl" className={`${styles.weekArrow} px-3 sm:px-5`} type="button"
+                onClick={onEditPreferences} icon={<SlidersHorizontal className="size-5" aria-hidden="true" />}
+              >
+                <span className="sr-only sm:not-sr-only">Meal preferences</span>
+              </PulseButton>
+              <span className={styles.headerDivider} aria-hidden="true" />
+            </>
+          )}
           <PulseIconButton variant="secondary" size="xl" className={styles.weekArrow} type="button" onClick={() => onMoveWeek(-7)} aria-label="Previous week">
             <ChevronLeft className="size-5" aria-hidden="true" />
           </PulseIconButton>
@@ -83,6 +100,19 @@ export default function MealWeekCalendar({
           );
         })}
       </div>
+
+      {selectedDay && (
+        <div className={styles.calendarFooter}>
+          <span className={styles.dayBadge} data-today={selectedDay.isToday}>
+            {selectedDay.isToday ? "Today" : `${selectedDay.dayShort} ${selectedDay.date.getUTCDate()}`}
+          </span>
+          <p role="status" className={`${styles.muted} text-body-base`}>
+            {isLoadingWeek ? "Loading meals…" : weekError ? "Meals unavailable" : (
+              <><strong className="text-foreground">{plannedSlots} of {calendarSlots.length}</strong> meals planned</>
+            )}
+          </p>
+        </div>
+      )}
     </PulseCard>
   );
 }

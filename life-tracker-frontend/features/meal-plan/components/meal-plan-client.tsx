@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition, type ReactNode } from "react";
-import { Clock, Coffee, Moon, Plus, SlidersHorizontal, Sun, Sunrise, Utensils } from "lucide-react";
+import { Clock, Coffee, Moon, Sun, Sunrise, Utensils } from "lucide-react";
 import { frame } from "@/components/layout/page-frame";
 import PulseButton from "@/components/ui/pulse-button";
 import PulseConfirmationDialog from "@/components/ui/pulse-confirmation-dialog";
@@ -63,7 +63,6 @@ export default function MealPlanClient({
   const orderedMealTimes = [...mealTimes].sort((a, b) => a.start_time.localeCompare(b.start_time));
   const enabledMealTimes = orderedMealTimes.filter(time => isMealTimeEnabled(time, preferences));
   const otherMeals = dayMeals.filter((meal) => !mealTimes.some((time) => time.id === meal.meal_time_id));
-  const eatenCount = dayMeals.filter((meal) => meal.is_consumed).length;
   const slotKindByID = new Map<number | undefined, MealKind | undefined>(
     mealTimes.map(time => [time.id, standardMealKind(time)])
   );
@@ -138,39 +137,17 @@ export default function MealPlanClient({
             weekEnd={weekEnd}
             isToday={isToday}
             isLoadingWeek={isLoadingWeek}
+            weekError={weekError}
             onMoveWeek={moveWeek}
             onToday={goToToday}
             onSelectDate={setSelectedDate}
+            onEditPreferences={onEditPreferences}
           />
 
           <section aria-labelledby="meal-agenda-title">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2 id="meal-agenda-title" className={styles.agendaTitle}>{selectedDay.dayFull}</h2>
-                <div className={`${styles.muted} mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-body-small sm:text-body-base`}>
-                  <time dateTime={selectedDate}>{selectedDay.monthDay} {selectedDay.date.getUTCFullYear()}</time>
-                  {isToday && <span className={styles.todayBadge}>Today</span>}
-                  <span role="status">
-                    {isLoadingWeek ? "Loading meals…" : weekError ? "Meals unavailable" : dayMeals.length ? `${eatenCount} of ${dayMeals.length} meals eaten` : "No meals planned yet"}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                {onEditPreferences && (
-                  <PulseButton variant="secondary" size="xl" className="px-3 sm:px-4" type="button"
-                    onClick={onEditPreferences} icon={<SlidersHorizontal className="size-5" aria-hidden="true" />}
-                  >
-                    <span className="sr-only sm:not-sr-only">Meal preferences</span>
-                  </PulseButton>
-                )}
-                <PulseButton variant="primary" size="xl" className={`${styles.primaryAction} ${styles.addMeal}`} type="button"
-                  onClick={() => handleOpenAddMeal()} disabled={isLoadingWeek || weekError || !enabledMealTimes.length} icon={<Plus className="size-5" aria-hidden="true" />}
-                >
-                  Add meal
-                </PulseButton>
-              </div>
-            </div>
-
+            <h2 id="meal-agenda-title" className="sr-only">
+              Meals for {selectedDay.dayFull}, {selectedDay.monthDay} {selectedDay.date.getUTCFullYear()}
+            </h2>
             {weekError && (
               <div className="flex flex-wrap items-center gap-3">
                 <p role="alert" className="text-body-small text-destructive">We couldn’t load meals for this week.</p>

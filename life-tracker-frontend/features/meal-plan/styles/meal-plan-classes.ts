@@ -1,17 +1,17 @@
 export const mealPlanStyles = {
   layout: "mt-3 grid gap-4",
   muted: "text-muted-foreground",
-  agendaTitle:
-    "text-title-2",
   weekRange:
     "text-title-3 lg:text-title-2",
   primaryAction: "[--button-fill:var(--meal-action-gradient)] [--button-foreground:white]",
-  weekArrow: "[--secondary:var(--meal-calendar-inset)]",
+  weekArrow: "[--btn-cancel-bg:var(--meal-calendar-inset)] [--secondary:var(--meal-calendar-inset)]",
+  headerDivider: "mx-1 h-8 w-px bg-divider sm:mx-2",
+  calendarFooter: "mt-5 flex flex-wrap items-center gap-3 border-t border-divider pt-5",
+  dayBadge:
+    "flex-none py-1.5 px-3.5 rounded-full uppercase tracking-wide text-body-small-strong " +
+    "bg-(--meal-calendar-inset) text-foreground " +
+    "data-[today=true]:bg-(image:--meal-action-gradient) data-[today=true]:text-white",
   slotAdd: "mt-auto w-full border-2 border-dashed border-(--meal-calendar-outline) [--action:var(--foreground)]",
-  todayBadge:
-    "bg-(image:--meal-action-gradient) text-white " +
-    "flex-none py-1 px-2.5 rounded-full text-body-xs-strong",
-  addMeal: "shadow-(--meal-action-shadow)",
   calendar: "p-[clamp(12px,2.2vw,28px)]",
   slotCard: "flex min-w-0 flex-col gap-4 p-4 sm:p-5",
   weekDays: "grid grid-cols-7 gap-[clamp(4px,1vw,14px)]",

@@ -54,7 +54,6 @@ internal fun WorkoutClassificationDialog(
                     selected = type.label(),
                     options = options.map { it.label() },
                     onSelect = { type = options[it] },
-                    labelAbove = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (hasFocus) {

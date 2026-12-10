@@ -59,7 +59,6 @@ internal fun MaintenanceWorkEditor(
                         )
                     },
                     enabled = enabled,
-                    labelAbove = true,
                 )
                 if (a.component == "custom" || a.component !in garageMaintenanceComponents) {
                     PulseTextField(
@@ -84,7 +83,6 @@ internal fun MaintenanceWorkEditor(
                         update(a.copy(action = garageMaintenanceActions[it]))
                     },
                     enabled = enabled,
-                    labelAbove = true,
                 )
                 PulseTextField(
                     a.description,

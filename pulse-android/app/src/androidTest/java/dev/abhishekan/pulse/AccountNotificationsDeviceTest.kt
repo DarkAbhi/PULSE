@@ -20,7 +20,6 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -386,9 +385,8 @@ class AccountNotificationsDeviceTest {
         label: String,
         value: String,
     ) {
-        // Fields with the label above the input expose it as a content description instead of text.
         compose
-            .onNode(hasSetTextAction() and (hasText(label) or hasContentDescription(label)))
+            .onInput(label)
             .performScrollTo()
             .performTextReplacement(value)
     }
@@ -478,7 +476,7 @@ class AccountNotificationsDeviceTest {
         launch()
         openProfile()
         tap("Choose currency")
-        compose.onNodeWithText("Search currencies").performTextReplacement("INR")
+        compose.onInput("Search currencies").performTextReplacement("INR")
         hideKeyboard()
         compose.onNodeWithText("INR — Indian Rupee").performClick()
         screenshot("currency-picker")
@@ -495,7 +493,7 @@ class AccountNotificationsDeviceTest {
         launch()
         openProfile()
         tap("Change time zone")
-        compose.onNodeWithText("Search time zones").performTextReplacement("New_York")
+        compose.onInput("Search time zones").performTextReplacement("New_York")
         hideKeyboard()
         compose.onNodeWithText("America/New York").performClick()
         screenshot("timezone-picker")

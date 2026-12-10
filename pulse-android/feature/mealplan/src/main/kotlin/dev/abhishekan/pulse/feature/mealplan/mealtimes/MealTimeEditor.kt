@@ -62,7 +62,6 @@ internal fun MealTimeEditor(
                 label = stringResource(R.string.pulse_mealplan_meal_time_name),
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !busy,
-                labelAbove = true,
                 error = error,
                 placeholder = {
                     PulseText(stringResource(R.string.pulse_mealplan_meal_time_name_hint), color = colors.textSecondary)

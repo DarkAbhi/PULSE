@@ -405,7 +405,7 @@ class MealPlanDeviceTest {
         label: String,
         value: String,
     ) {
-        compose.onNodeWithText(label).performScrollTo().performTextReplacement(value)
+        compose.onInput(label).performScrollTo().performTextReplacement(value)
     }
 
     private fun confirm(text: String) {
@@ -450,7 +450,7 @@ class MealPlanDeviceTest {
         awaitText("Welcome back")
         field("Username", "meal-fixture")
         field("Password", "test-only")
-        compose.onNodeWithText("Password").performImeAction()
+        compose.onInput("Password").performImeAction()
         awaitText("Home")
         tap("Meals")
     }
@@ -1085,7 +1085,7 @@ class MealPlanDeviceTest {
         awaitText("Unsaved bowl")
         compose.assertNestedNavigationForLayout()
         field("Meal name", "")
-        compose.onNodeWithText("Meal name").performImeAction()
+        compose.onInput("Meal name").performImeAction()
         compose.waitForIdle()
         assertEquals(0, mutations)
         field("Meal name", "Unsaved bowl")

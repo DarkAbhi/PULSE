@@ -2,8 +2,6 @@ package dev.abhishekan.pulse.core.ui.components
 
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
@@ -26,30 +24,15 @@ fun PulseNumberField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     suffix: (@Composable () -> Unit)? = null,
 ) {
-    val colors = PulseTheme.colors
-    OutlinedTextField(
+    PulseInputBox(
         value,
         onValueChange,
         modifier.semantics { contentDescription = label },
         enabled = enabled,
-        singleLine = true,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
+        trailingIcon = suffix,
         textStyle = PulseTheme.typography.title4.copy(textAlign = TextAlign.Center, fontFeatureSettings = "tnum"),
-        suffix = suffix,
         shape = PulseTheme.shapes.medium,
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedTextColor = colors.textPrimary,
-                unfocusedTextColor = colors.textPrimary,
-                disabledTextColor = colors.textSecondary,
-                focusedContainerColor = colors.surfaceMuted,
-                unfocusedContainerColor = colors.surfaceMuted,
-                disabledContainerColor = colors.surfaceMuted,
-                focusedBorderColor = colors.ring,
-                unfocusedBorderColor = colors.outline,
-                disabledBorderColor = colors.border,
-                cursorColor = colors.action,
-            ),
     )
 }

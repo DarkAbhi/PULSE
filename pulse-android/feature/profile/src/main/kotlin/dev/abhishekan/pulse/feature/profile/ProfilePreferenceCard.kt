@@ -25,8 +25,8 @@ import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseCard
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseText
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.core.ui.patterns.PulseFormAction
 import dev.abhishekan.pulse.core.ui.patterns.PulseFormActions
@@ -117,7 +117,7 @@ internal fun ProfilePreferenceSheet(
             Modifier.fillMaxWidth().weight(1f).padding(horizontal = spacing.medium),
             verticalArrangement = Arrangement.spacedBy(spacing.compact),
         ) {
-            PulseTextField(search, { search = it }, stringResource(preference.searchLabel), Modifier.fillMaxWidth())
+            PulseSearchField(search, { search = it }, stringResource(preference.searchLabel), Modifier.fillMaxWidth())
             val matches =
                 remember(preference, search) {
                     val query = search.trim().replace('_', ' ')

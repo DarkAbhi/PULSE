@@ -23,7 +23,7 @@ import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.components.PulseBottomSheet
 import dev.abhishekan.pulse.core.ui.components.PulseFilterChip
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.message
 import dev.abhishekan.pulse.core.ui.patterns.PulseErrorState
 import dev.abhishekan.pulse.core.ui.patterns.PulseLoadingState
@@ -94,7 +94,7 @@ internal fun LedgerFilters(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 if (sheet == "category") {
-                    PulseTextField(categorySearch, {
+                    PulseSearchField(categorySearch, {
                         categorySearch = it
                     }, stringResource(R.string.pulse_horizon_filter_search_categories), Modifier.fillMaxWidth())
                     LazyColumn(

@@ -283,7 +283,6 @@ private fun QuestTargetField(
                     color = if (off) PulseTheme.colors.textSecondary else palette.green,
                 )
             },
-            labelAbove = true,
             accessibilityLabel = listOfNotNull(label, accessibilityHint).joinToString(". "),
         )
     }

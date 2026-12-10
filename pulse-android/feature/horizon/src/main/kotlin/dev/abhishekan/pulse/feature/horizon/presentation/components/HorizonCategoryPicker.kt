@@ -18,7 +18,7 @@ import dev.abhishekan.pulse.core.domain.model.HorizonCategory
 import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.components.PulseBottomSheet
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.feature.horizon.R
 import dev.abhishekan.pulse.feature.horizon.presentation.editor.TransactionPickerField
 
@@ -57,7 +57,7 @@ internal fun HorizonCategoryPicker(
                 Modifier.fillMaxWidth().padding(horizontal = spacing.medium),
                 verticalArrangement = Arrangement.spacedBy(spacing.compact),
             ) {
-                PulseTextField(
+                PulseSearchField(
                     search,
                     { search = it },
                     stringResource(R.string.pulse_horizon_filter_search_categories),

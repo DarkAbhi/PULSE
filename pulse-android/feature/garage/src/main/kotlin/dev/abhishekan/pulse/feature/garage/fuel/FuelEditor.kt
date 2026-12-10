@@ -214,7 +214,6 @@ private fun FuelTankDetails(
             onSelect = { change(draft.set("type$tank", garageFuelTypes[it])) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
-            labelAbove = true,
         )
         FuelFillSelector(fill, enabled) { selection ->
             focus.clearFocus()
@@ -320,7 +319,6 @@ private fun FuelInput(
             label = label,
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
-            labelAbove = true,
             accessibilityLabel = accessibilityLabel,
             leadingIcon = currency?.let { { PulseText(it, color = PulseTheme.colors.textSecondary) } },
             singleLine = !multiline,

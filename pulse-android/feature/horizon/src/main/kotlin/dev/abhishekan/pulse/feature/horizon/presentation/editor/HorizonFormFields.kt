@@ -130,7 +130,6 @@ internal fun SubscriptionInput(
         label,
         Modifier.fillMaxWidth(),
         enabled,
-        labelAbove = true,
         placeholder = { PulseText(hint, color = PulseTheme.colors.textSecondary) },
         keyboardOptions = KeyboardOptions(keyboardType = type, imeAction = ImeAction.Next),
         leadingIcon = leadingIcon,

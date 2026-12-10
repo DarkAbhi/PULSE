@@ -17,8 +17,6 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
-import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -143,9 +141,9 @@ class ExerciseEditorRedesignTest {
         compose.onNodeWithText("Sets").assertDoesNotExist()
         screenshot("empty")
         compose.onNodeWithText("Save").assertIsNotEnabled()
-        compose.onNodeWithText("Search for an exercise").performScrollTo().performClick()
-        compose.onNode(hasSetTextAction() and hasText("Search for an exercise")).assertIsFocused()
-        compose.onNode(hasSetTextAction() and hasText("Search for an exercise")).performTextInput("My custom exercise")
+        compose.onInput("Search for an exercise").performScrollTo().performClick()
+        compose.onInput("Search for an exercise").assertIsFocused()
+        compose.onInput("Search for an exercise").performTextInput("My custom exercise")
         compose.onNodeWithText("Use My custom exercise as a custom exercise").performClick()
         compose.onNodeWithText("Custom exercise").assertExists()
         compose.onNodeWithContentDescription("Reps, set 1").performScrollTo().performTextInput("12")
@@ -168,7 +166,7 @@ class ExerciseEditorRedesignTest {
             )
         show(ExerciseEditorState(draft, selectedCatalog = catalogue))
         compose.onNodeWithText("Change").performScrollTo().performClick()
-        compose.onNode(hasSetTextAction() and hasText("Search for an exercise")).performTextReplacement("Another exercise")
+        compose.onInput("Search for an exercise").performTextReplacement("Another exercise")
         compose.onNodeWithContentDescription("Close sheet").performSemanticsAction(SemanticsActions.OnClick) { it() }
         compose.runOnIdle { check(editor.value.draft == draft) }
         compose.onNodeWithText("How to do it").performScrollTo().performClick()
@@ -181,8 +179,8 @@ class ExerciseEditorRedesignTest {
 
     @Test fun immediateCatalogueSelectionAndSetControls() {
         show()
-        compose.onNodeWithText("Search for an exercise").performClick()
-        compose.onNode(hasSetTextAction() and hasText("Search for an exercise")).performTextInput("curl")
+        compose.onInput("Search for an exercise").performClick()
+        compose.onInput("Search for an exercise").performTextInput("curl")
         compose.onNodeWithText("Dumbbell • Biceps").assertIsDisplayed()
         screenshot("search")
         compose.onNodeWithText("Dumbbell curl").performClick()

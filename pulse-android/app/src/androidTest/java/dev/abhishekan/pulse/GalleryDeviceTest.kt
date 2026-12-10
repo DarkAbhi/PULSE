@@ -69,7 +69,7 @@ class GalleryDeviceTest {
     }
 
     @Test fun inputRetainsValueAcrossTabs() {
-        compose.onNodeWithText("Sample username").performScrollTo().performTextInput("alex")
+        compose.onInput("Sample username").performScrollTo().performTextInput("alex")
         selectTab("Cards")
         selectTab("Inputs")
         compose.onNodeWithText("Sample username").assertTextContains("alex")
@@ -99,7 +99,7 @@ class GalleryDeviceTest {
             "Images" to "Pulse logo · 48dp",
             "Foundations" to "Color palette",
             "Appearance" to "Theme · applies to every gallery tab",
-            "Inputs" to "Text fields · default, filled, supporting text",
+            "Inputs" to "Text fields · default, filled, search, supporting text",
         ).forEach { (tab, sample) ->
             selectTab(tab)
             compose.onNodeWithText(sample).performScrollTo().assertIsDisplayed()
@@ -109,7 +109,7 @@ class GalleryDeviceTest {
     @Test fun customDialogAndMenuAreInteractive() {
         selectTab("Dialogs")
         compose.onNodeWithText("Preview form dialog").performScrollTo().performClick()
-        compose.onNodeWithText("Note").performTextInput("Sample note text")
+        compose.onInput("Note").performTextInput("Sample note text")
         compose.onNodeWithText("Done").performClick()
         selectTab("Menus")
         compose.onNodeWithText("Open sample menu").performClick()

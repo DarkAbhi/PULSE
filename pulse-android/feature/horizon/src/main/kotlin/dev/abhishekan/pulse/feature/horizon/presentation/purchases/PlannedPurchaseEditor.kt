@@ -136,7 +136,6 @@ internal fun PlannedPurchaseEditor(
                         .testTag("purchase-name")
                         .semantics { stateDescription = required },
                     enabled = !busy,
-                    labelAbove = true,
                     error = if (nameError) uiText(R.string.pulse_horizon_purchase_name_error) else null,
                     placeholder = { PulseText(stringResource(R.string.pulse_horizon_purchase_name_hint), color = colors.textSecondary) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -153,7 +152,6 @@ internal fun PlannedPurchaseEditor(
                         ).testTag("purchase-amount")
                         .semantics { stateDescription = required },
                     enabled = !busy,
-                    labelAbove = true,
                     error = if (amountError) uiText(R.string.pulse_horizon_purchase_amount_error) else null,
                     textStyle = PulseTheme.typography.title4,
                     leadingIcon = {
@@ -195,7 +193,6 @@ internal fun PlannedPurchaseEditor(
                         urlFocused = it.isFocused
                     },
                     enabled = !busy,
-                    labelAbove = true,
                     error = if (urlError) uiText(R.string.pulse_horizon_purchase_link_error) else null,
                     leadingIcon = { PurchaseIcon(if (urlError) R.drawable.pulse_purchase_error else R.drawable.pulse_purchase_link) },
                     trailingIcon = {

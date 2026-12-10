@@ -199,8 +199,8 @@ class AuthNavigationDeviceTest {
 
     private fun login() {
         awaitText("Welcome back")
-        compose.onNodeWithText("Username").performScrollTo().performTextInput("fixture-user")
-        compose.onNodeWithText("Password").performScrollTo().performTextInput("test-only-password")
+        compose.onInput("Username").performScrollTo().performTextInput("fixture-user")
+        compose.onInput("Password").performScrollTo().performTextInput("test-only-password")
         compose.onNodeWithText("Continue").performClick()
         awaitText("Asha")
     }
@@ -261,12 +261,12 @@ class AuthNavigationDeviceTest {
     @Test fun recreationKeepsTransientLoginStateAndSessionRestoresFromDisk() {
         launch()
         awaitText("Welcome back")
-        compose.onNodeWithText("Username").performScrollTo().performTextInput("fixture-user")
-        compose.onNodeWithText("Password").performScrollTo().performTextInput("test-only-password")
+        compose.onInput("Username").performScrollTo().performTextInput("fixture-user")
+        compose.onInput("Password").performScrollTo().performTextInput("test-only-password")
         scenario!!.recreate()
         compose.hideAppKeyboard(scenario!!)
         compose.scrollToDisplayed(compose.onNodeWithText("fixture-user"))
-        compose.onNodeWithText("Password").performScrollTo().performImeAction()
+        compose.onInput("Password").performScrollTo().performImeAction()
         awaitText("Asha")
         scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.waitUntil(10_000) { scenario!!.state == Lifecycle.State.DESTROYED }
@@ -317,10 +317,10 @@ class AuthNavigationDeviceTest {
         rejectLogin = true
         launch()
         awaitText("Welcome back")
-        compose.onNodeWithText("Username").performScrollTo().performTextInput("fixture-user")
-        compose.onNodeWithText("Username").performImeAction()
-        compose.onNodeWithText("Password").assertIsFocused().performTextInput("wrong-password")
-        compose.onNodeWithText("Password").performImeAction()
+        compose.onInput("Username").performScrollTo().performTextInput("fixture-user")
+        compose.onInput("Username").performImeAction()
+        compose.onInput("Password").assertIsFocused().performTextInput("wrong-password")
+        compose.onInput("Password").performImeAction()
         awaitText(
             Failure.InvalidCredentials.message.resolve(
                 InstrumentationRegistry.getInstrumentation().targetContext.resources,

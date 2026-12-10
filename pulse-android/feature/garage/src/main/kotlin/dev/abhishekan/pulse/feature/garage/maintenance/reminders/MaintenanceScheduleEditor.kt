@@ -102,7 +102,6 @@ internal fun MaintenanceScheduleEditor(
             stringResource(if (months) R.string.pulse_garage_schedule_time else R.string.pulse_garage_schedule_km),
             Modifier.fillMaxWidth().testTag("schedule-${setting.kind}-$key"),
             enabled = enabled,
-            labelAbove = true,
             error =
                 if (reminderNumber(value, max) == null) {
                     uiText(
@@ -247,7 +246,6 @@ internal fun MaintenanceScheduleEditor(
                     stringResource(R.string.pulse_garage_schedule_reference),
                     Modifier.fillMaxWidth(),
                     enabled = enabled,
-                    labelAbove = true,
                     error = if (!referenceValid) uiText(R.string.pulse_garage_schedule_reference_error) else null,
                     placeholder = {
                         PulseText(stringResource(R.string.pulse_garage_schedule_reference_example), color = colors.textSecondary)

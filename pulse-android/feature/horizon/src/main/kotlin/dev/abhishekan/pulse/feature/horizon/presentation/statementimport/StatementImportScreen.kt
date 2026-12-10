@@ -241,7 +241,6 @@ private fun StatementSetup(
                     options = accounts.map { "${it.displayName} · ${it.institutionName}" },
                     onSelect = { onAction(StatementImportAction.SelectAccount(accounts[it])) },
                     enabled = !state.busy,
-                    labelAbove = true,
                 )
             }
         }

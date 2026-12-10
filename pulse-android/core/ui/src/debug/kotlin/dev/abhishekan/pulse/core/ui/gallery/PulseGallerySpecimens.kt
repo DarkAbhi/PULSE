@@ -59,6 +59,7 @@ import dev.abhishekan.pulse.core.ui.components.PulseNavigationItem
 import dev.abhishekan.pulse.core.ui.components.PulseNavigationRail
 import dev.abhishekan.pulse.core.ui.components.PulsePasswordField
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseSelectionField
 import dev.abhishekan.pulse.core.ui.components.PulseSwitch
 import dev.abhishekan.pulse.core.ui.components.PulseText
@@ -98,10 +99,11 @@ private fun SampleIcon(
 internal fun GalleryInputs() {
     var text by rememberSaveable { mutableStateOf("") }
     var filled by rememberSaveable { mutableStateOf("Morning routine") }
+    var search by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("sample-password") }
     var choice by rememberSaveable { mutableIntStateOf(0) }
     val options = listOf("One", "Two", "Three")
-    Specimen("Text fields · default, filled, supporting text") {
+    Specimen("Text fields · default, filled, search, supporting text") {
         PulseTextField(
             text,
             { text = it },
@@ -110,7 +112,8 @@ internal fun GalleryInputs() {
             placeholder = { PulseText("Enter a username") },
             supportingText = { PulseText("A little guidance below the field.") },
         )
-        PulseTextField(filled, { filled = it }, "Label above", Modifier.fillMaxWidth(), labelAbove = true)
+        PulseTextField(filled, { filled = it }, "Routine name", Modifier.fillMaxWidth())
+        PulseSearchField(search, { search = it }, "Search currencies", Modifier.fillMaxWidth())
         PulseTextField(
             text,
             { text = it },
@@ -131,7 +134,6 @@ internal fun GalleryInputs() {
     }
     Specimen("Selection fields") {
         PulseSelectionField("Sample selection", options[choice], options, { choice = it })
-        PulseSelectionField("Label above", options[choice], options, { choice = it }, labelAbove = true)
         PulseSelectionField("Disabled selection", "One", options, {}, enabled = false)
     }
 }

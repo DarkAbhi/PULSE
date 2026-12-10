@@ -43,6 +43,7 @@ import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonVariant
 import dev.abhishekan.pulse.core.ui.components.PulseCard
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseText
 import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
@@ -185,7 +186,7 @@ private fun CatalogPicker(
                     .testTag("garage-catalog-$fieldKey"),
                 verticalArrangement = Arrangement.spacedBy(PulseTheme.spacing.medium),
             ) {
-                PulseTextField(
+                PulseSearchField(
                     query,
                     { if (it.codePointCount(0, it.length) <= 100) search(it) },
                     searchLabel,

@@ -44,8 +44,8 @@ import dev.abhishekan.pulse.core.ui.PulseTokens
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseHorizontalDivider
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseText
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.core.ui.components.PulseTopAppBar
 import dev.abhishekan.pulse.core.ui.message
@@ -127,7 +127,7 @@ internal fun TransactionHistoryScreen(
     }
     val searchField: @Composable (Modifier) -> Unit = { modifier ->
         val label = stringResource(R.string.pulse_horizon_search_transactions)
-        PulseTextField(
+        PulseSearchField(
             search,
             { search = it },
             label,

@@ -84,7 +84,6 @@ internal fun AccountEditorScreen(
                         ),
                     enabled = enabled,
                     modifier = Modifier.fillMaxWidth(),
-                    labelAbove = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
                 )
                 PulseTextField(
@@ -93,7 +92,6 @@ internal fun AccountEditorScreen(
                     label = stringResource(R.string.pulse_horizon_account_institution),
                     enabled = enabled,
                     modifier = Modifier.fillMaxWidth(),
-                    labelAbove = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
                 )
                 if (draft.id != null) {
@@ -103,7 +101,6 @@ internal fun AccountEditorScreen(
                         options = AccountType.entries.map { stringResource(it.label) },
                         onSelect = { onAction(AccountsAction.SelectType(AccountType.entries[it])) },
                         enabled = enabled,
-                        labelAbove = true,
                     )
                 }
                 if (draftType == AccountType.Bank) {
@@ -116,7 +113,6 @@ internal fun AccountEditorScreen(
                         options = listOf("savings", "current").map { stringResource(accountSubtypeLabels.getValue(it)) },
                         onSelect = { onAction(AccountsAction.SelectSubtype(listOf("savings", "current")[it])) },
                         enabled = enabled,
-                        labelAbove = true,
                     )
                 }
             }
@@ -140,7 +136,6 @@ internal fun AccountEditorScreen(
                         ),
                     enabled = enabled,
                     modifier = Modifier.fillMaxWidth(),
-                    labelAbove = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
                 )
                 if (draftType == AccountType.Bank) {
@@ -150,7 +145,6 @@ internal fun AccountEditorScreen(
                         label = stringResource(R.string.pulse_horizon_holder_email),
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
-                        labelAbove = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                     )
                     PulseTextField(
@@ -159,7 +153,6 @@ internal fun AccountEditorScreen(
                         label = stringResource(R.string.pulse_horizon_account_number),
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
-                        labelAbove = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, imeAction = ImeAction.Done),
                     )
                 } else {
@@ -169,7 +162,6 @@ internal fun AccountEditorScreen(
                         label = stringResource(R.string.pulse_horizon_card_type),
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
-                        labelAbove = true,
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
                     )
                     PulseSelectionField(
@@ -178,7 +170,6 @@ internal fun AccountEditorScreen(
                         options = cardNetworkLabels.values.map { stringResource(it) },
                         onSelect = { onAction(AccountsAction.SelectNetwork(cardNetworkLabels.keys.elementAt(it))) },
                         enabled = enabled,
-                        labelAbove = true,
                     )
                     PulseTextField(
                         value = draft.lastFour,
@@ -186,7 +177,6 @@ internal fun AccountEditorScreen(
                         label = stringResource(R.string.pulse_horizon_account_last_four),
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
-                        labelAbove = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next),
                     )
                     PulseTextField(
@@ -195,7 +185,6 @@ internal fun AccountEditorScreen(
                         label = stringResource(R.string.pulse_horizon_credit_limit, currency),
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
-                        labelAbove = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next),
                     )
                     PulseTextField(
@@ -204,7 +193,6 @@ internal fun AccountEditorScreen(
                         label = stringResource(R.string.pulse_horizon_statement_day),
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
-                        labelAbove = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
                     )
                 }

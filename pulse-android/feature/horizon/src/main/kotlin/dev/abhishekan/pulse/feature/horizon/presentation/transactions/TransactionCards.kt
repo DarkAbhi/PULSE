@@ -20,9 +20,9 @@ import dev.abhishekan.pulse.core.ui.asString
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseCard
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseSelectionField
 import dev.abhishekan.pulse.core.ui.components.PulseText
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.core.ui.currencyText
 import dev.abhishekan.pulse.core.ui.pulseDescription
@@ -113,7 +113,7 @@ import java.time.format.DateTimeFormatter
 ) {
     var search by rememberSaveable(committedSearch) { mutableStateOf(committedSearch) }
     PulseCard(Modifier.fillMaxWidth()) {
-        PulseTextField(
+        PulseSearchField(
             search,
             {
                 search = it

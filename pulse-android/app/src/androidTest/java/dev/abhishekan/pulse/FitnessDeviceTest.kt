@@ -17,7 +17,6 @@ import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -491,8 +490,8 @@ class FitnessDeviceTest {
     private fun launchFitness() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         awaitText("Welcome back")
-        compose.onNodeWithText("Username").performScrollTo().performTextInput("fitness-fixture")
-        compose.onNodeWithText("Password").performScrollTo().performTextInput("test-only-password")
+        compose.onInput("Username").performScrollTo().performTextInput("fitness-fixture")
+        compose.onInput("Password").performScrollTo().performTextInput("test-only-password")
         tap("Continue")
         awaitText("Asha")
         tap("Fitness")
@@ -511,12 +510,8 @@ class FitnessDeviceTest {
     }
 
     private fun chooseCustomName(name: String) {
-        tap("Search for an exercise")
-        compose
-            .onNode(
-                hasText("Search for an exercise") and
-                    hasSetTextAction(),
-            ).performTextInput(name)
+        compose.onInput("Search for an exercise").performScrollTo().performClick()
+        compose.onInput("Search for an exercise").performTextInput(name)
         val custom = hasText("Use $name as a custom exercise") and hasClickAction() and isEnabled()
         compose.waitUntil(15_000) { compose.onAllNodes(custom).fetchSemanticsNodes().isNotEmpty() }
         compose
@@ -648,20 +643,15 @@ class FitnessDeviceTest {
         awaitWorkoutDetail()
         enterOwnExercise("Squat")
         tap("Change")
-        compose
-            .onNode(
-                hasText("Search for an exercise") and
-                    hasSetTextAction(),
-            ).performTextReplacement("Squat")
+        compose.onInput("Search for an exercise").performTextReplacement("Squat")
         tap("Fixture barbell squat")
         tap("Save")
         awaitWorkoutDetail()
         tap("Edit")
         compose.onNodeWithContentDescription("Edit name").performScrollTo().performClick()
         compose
-            .onNodeWithText(
-                "Exercise name",
-            ).performScrollTo()
+            .onInput("Exercise name")
+            .performScrollTo()
             .performTextReplacement("Personal squat")
         compose.onNodeWithContentDescription("Reps, set 1").performScrollTo().performTextReplacement("8")
         compose

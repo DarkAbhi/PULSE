@@ -20,7 +20,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.PulseTokens
 import dev.abhishekan.pulse.core.ui.R
@@ -34,14 +33,13 @@ fun PulseSelectionField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     triggerModifier: Modifier = Modifier,
-    labelAbove: Boolean = false,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val description = stringResource(R.string.pulse_ui_selection_label, label, selected)
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(if (labelAbove) 8.dp else 0.dp)) {
-        if (labelAbove) PulseText(label, style = PulseTextStyle.BodySmallStrong)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
+        PulseText(label, style = PulseTextStyle.BodySmallStrong)
         Box {
             OutlinedButton(
                 {
@@ -51,9 +49,8 @@ fun PulseSelectionField(
                 },
                 triggerModifier
                     .fillMaxWidth()
-                    .then(
-                        if (labelAbove) Modifier.semantics { contentDescription = description } else Modifier,
-                    ).heightIn(
+                    .semantics { contentDescription = description }
+                    .heightIn(
                         min = PulseTokens.target,
                     ),
                 enabled = enabled,
@@ -66,7 +63,7 @@ fun PulseSelectionField(
                         disabledContentColor = PulseTheme.colors.textSecondary,
                     ),
             ) {
-                PulseText(if (labelAbove) selected else description)
+                PulseText(selected)
             }
             DropdownMenu(
                 expanded && enabled,

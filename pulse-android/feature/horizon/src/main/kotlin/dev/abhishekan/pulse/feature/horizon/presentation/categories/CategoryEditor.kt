@@ -125,7 +125,6 @@ internal fun CategoryEditor(
                         stringResource(R.string.pulse_horizon_category_name),
                         Modifier.fillMaxWidth().focusRequester(nameFocus).testTag("category-name"),
                         enabled = !busy,
-                        labelAbove = true,
                         accessibilityLabel = stringResource(R.string.pulse_horizon_name),
                         error = if (nameError) uiText(R.string.pulse_horizon_category_name_error) else null,
                         placeholder = {

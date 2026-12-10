@@ -29,8 +29,8 @@ import dev.abhishekan.pulse.core.ui.components.PulseBottomSheet
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseText
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.core.ui.patterns.PulseCenteredLoadingState
 import dev.abhishekan.pulse.feature.fitness.R
 
@@ -58,7 +58,7 @@ internal fun ExerciseSelector(
                 .padding(bottom = PulseTheme.spacing.cardPadding),
             verticalArrangement = Arrangement.spacedBy(PulseTokens.small),
         ) {
-            PulseTextField(
+            PulseSearchField(
                 query,
                 onQuery,
                 stringResource(R.string.pulse_fitness_editor_search_placeholder),

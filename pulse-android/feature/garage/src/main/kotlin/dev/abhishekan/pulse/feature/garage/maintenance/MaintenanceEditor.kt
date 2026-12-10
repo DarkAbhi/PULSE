@@ -91,7 +91,6 @@ internal fun MaintenanceEditor(
             stringResource(label),
             Modifier.fillMaxWidth().testTag("maintenance-$key"),
             enabled = enabled,
-            labelAbove = true,
             placeholder = placeholder?.let { { PulseText(stringResource(it), color = colors.textSecondary) } },
             keyboardOptions =
                 KeyboardOptions(
@@ -120,7 +119,6 @@ internal fun MaintenanceEditor(
                 stringResource(R.string.pulse_garage_amount, UserCurrency.symbol()),
                 Modifier.fillMaxWidth().testTag("maintenance-amount"),
                 enabled = enabled,
-                labelAbove = true,
                 textStyle = PulseTheme.typography.title2,
                 leadingIcon = { PulseText(UserCurrency.symbol(), style = PulseTextStyle.Title5) },
                 placeholder = {
@@ -185,7 +183,6 @@ internal fun MaintenanceEditor(
                 stringResource(R.string.pulse_garage_notes_optional),
                 Modifier.fillMaxWidth().testTag("maintenance-notes"),
                 enabled = enabled,
-                labelAbove = true,
                 singleLine = false,
                 minLines = 3,
                 maxLines = 6,

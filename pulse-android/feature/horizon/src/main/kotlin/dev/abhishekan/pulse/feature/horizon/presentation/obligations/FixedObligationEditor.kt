@@ -205,7 +205,6 @@ private fun ObligationInput(
         label,
         Modifier.fillMaxWidth().semantics { contentDescription = accessibilityLabel },
         enabled = enabled,
-        labelAbove = true,
         accessibilityLabel = accessibilityLabel,
         placeholder = { PulseText(hint, color = colors.textSecondary) },
         leadingIcon = {
@@ -324,7 +323,6 @@ private fun ObligationBudget(
         onSelect = { index -> onChange(draft.copy(budgetId = budgets.getOrNull(index - 1)?.id)) },
         modifier = Modifier.fillMaxWidth(),
         triggerModifier = Modifier.heightIn(min = 56.dp).testTag("obligation-budget"),
-        labelAbove = true,
         enabled = enabled,
     )
 }

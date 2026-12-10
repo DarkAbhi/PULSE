@@ -22,8 +22,8 @@ import dev.abhishekan.pulse.core.domain.model.GarageReceipt
 import dev.abhishekan.pulse.core.domain.model.VehicleHistory
 import dev.abhishekan.pulse.core.ui.PulseTokens
 import dev.abhishekan.pulse.core.ui.UiText
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseText
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.core.ui.patterns.PulseEmptyState
 import dev.abhishekan.pulse.feature.garage.R
 import dev.abhishekan.pulse.feature.garage.editor.GarageDraft
@@ -43,7 +43,7 @@ internal fun MaintenanceCards(
     progress: Float?,
 ) {
     var workQuery by rememberSaveable(vehicle) { mutableStateOf("") }
-    PulseTextField(workQuery, { workQuery = it }, stringResource(R.string.pulse_garage_filter_work), Modifier.fillMaxWidth())
+    PulseSearchField(workQuery, { workQuery = it }, stringResource(R.string.pulse_garage_filter_work), Modifier.fillMaxWidth())
     val query = workQuery.trim()
     val matches =
         remember(data.maintenance, query) {

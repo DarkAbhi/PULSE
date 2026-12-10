@@ -32,8 +32,8 @@ import dev.abhishekan.pulse.core.ui.PulseTokens
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseDialog
+import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseText
-import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.feature.mealplan.R
 import kotlinx.coroutines.delay
@@ -62,7 +62,7 @@ internal fun MealRecipePicker(
         title = { PulseText(stringResource(R.string.pulse_mealplan_recipe_catalog), style = PulseTextStyle.Title4) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.small)) {
-                PulseTextField(
+                PulseSearchField(
                     value = search,
                     onValueChange = {
                         if (it.codePointCount(0, it.length) <= 100 && '\u0000' !in it) {
@@ -70,7 +70,7 @@ internal fun MealRecipePicker(
                             page = 1
                         }
                     },
-                    label = stringResource(R.string.pulse_mealplan_search_recipes),
+                    hint = stringResource(R.string.pulse_mealplan_search_recipes),
                     modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 )

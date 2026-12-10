@@ -176,7 +176,6 @@ private fun CreateAPIKeyScreenContent(
                     enabled = state.canSubmit,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { onAction(CreateAPIKeyAction.Create) }),
-                    labelAbove = true,
                     placeholder = {
                         PulseText(stringResource(R.string.pulse_profile_key_name_hint), color = PulseTheme.colors.textSecondary)
                     },

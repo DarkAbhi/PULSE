@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import PulseAppBar from "@/components/layout/pulse-app-bar";
 import PulseButton from "@/components/ui/pulse-button";
 import { frame } from "@/components/layout/page-frame";
@@ -10,16 +11,24 @@ import type { MealPlan, MealTime } from "@/features/meal-plan/api/meal-plan-acti
 import { getMealOnboardingAction } from "@/features/meal-plan/onboarding/meal-onboarding-actions";
 import { shouldShowOnboarding } from "@/features/meal-plan/onboarding/questionnaire";
 import type { OnboardingState } from "@/features/meal-plan/onboarding/onboarding-types";
+import { mealPlanNoticeParam, mealPlanNotices } from "@/features/meal-plan/onboarding/meal-plan-notices";
 
 const MealOnboarding = dynamic(() => import("@/features/meal-plan/onboarding/meal-onboarding"));
 
-export default function MealPlanGate({ initialState, notifications, ...plannerProps }: { notifications: ReactNode; initialState: OnboardingState | null; initialMeals: MealPlan[] | null; initialMealTimes: MealTime[]; initialTodayStr: string }) {
+export default function MealPlanGate({ initialState, initialNotice, notifications, ...plannerProps }: { notifications: ReactNode; initialState: OnboardingState | null; initialNotice: string; initialMeals: MealPlan[] | null; initialMealTimes: MealTime[]; initialTodayStr: string }) {
   const [state, setState] = useState(initialState);
-  const [editing, setEditing] = useState(false);
-  const [notice, setNotice] = useState("");
+  const router = useRouter();
+  const [notice, setNotice] = useState(initialNotice);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [mealTimes, setMealTimes] = useState(plannerProps.initialMealTimes);
+  useEffect(() => {
+    // Drop the one-time notice from the URL so a reload or share doesn't repeat it.
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has(mealPlanNoticeParam)) return;
+    url.searchParams.delete(mealPlanNoticeParam);
+    window.history.replaceState(null, "", url);
+  }, []);
   useEffect(() => {
     if (state?.status !== "pending") return;
     let active = true;
@@ -49,13 +58,13 @@ export default function MealPlanGate({ initialState, notifications, ...plannerPr
       </div>
     </main>
   );
-  if (shouldShowOnboarding(state) || editing) return <MealOnboarding notifications={notifications} key={editing ? "edit" : "setup"} initial={state.preferences} editing={editing} onDone={next => { setState(next); setEditing(false); setNotice(current => current || (next.preferences ? "Meal preferences saved. You can edit them anytime." : "Setup skipped. You can add meal preferences anytime.")); }} onCancel={() => setEditing(false)} onNotice={setNotice}
+  if (shouldShowOnboarding(state)) return <MealOnboarding notifications={notifications} initial={state.preferences} onDone={next => { setState(next); setNotice(current => current || (next.preferences ? mealPlanNotices.saved : mealPlanNotices.skipped)); }} onNotice={setNotice}
     times={mealTimes}
     onCreated={time => setMealTimes(current => [...current.filter(slot => slot.id !== time.id), time])}
     onDeleted={id => setMealTimes(current => current.filter(time => time.id !== id))}
   />;
   return <>
     {notice && <div role="status" className="flex items-center justify-center gap-3 bg-success-soft px-4 py-2 text-body-small text-success">{notice}<PulseButton size="sm" variant="ghost" aria-label="Dismiss message" onClick={() => setNotice("")}>Dismiss</PulseButton></div>}
-    <MealPlanClient appBar={appBar} {...plannerProps} initialMealTimes={mealTimes} preferences={state.preferences} onEditPreferences={() => { setNotice(""); setEditing(true); }} />
+    <MealPlanClient appBar={appBar} {...plannerProps} initialMealTimes={mealTimes} preferences={state.preferences} onEditPreferences={() => router.push("/meal-plan/preferences")} />
   </>;
 }

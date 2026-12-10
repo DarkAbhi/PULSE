@@ -8,8 +8,9 @@ import MealPlanGate from "@/features/meal-plan/onboarding/meal-plan-gate";
 import { getMealOnboardingAction } from "@/features/meal-plan/onboarding/meal-onboarding-actions";
 import { getMealPlansAction } from "@/features/meal-plan/api/meal-plan-actions";
 import { mealWeekBounds } from "@/features/meal-plan/utils/meal-week";
+import { mealPlanNotice } from "@/features/meal-plan/onboarding/meal-plan-notices";
 
-export async function MealPlanScreen() {
+export async function MealPlanScreen({ notice }: { notice?: string | string[] }) {
   const [session, timeZone] = await Promise.all([getSession(), getUserTimeZone()]);
   if (!session) redirect("/");
 
@@ -29,6 +30,7 @@ export async function MealPlanScreen() {
       initialMeals={meals.ok ? meals.meals ?? [] : null}
       initialMealTimes={mealTimes}
       initialTodayStr={today}
+      initialNotice={mealPlanNotice(notice)}
     />
   );
 }

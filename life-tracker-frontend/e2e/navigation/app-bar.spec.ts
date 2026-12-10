@@ -41,7 +41,9 @@ test("meal preference editing returns one level to the planner", async ({ page }
   await page.goto("/meal-plan");
   await page.getByRole("button", { name: "Skip setup" }).click();
   await page.getByRole("button", { name: "Meal preferences" }).click();
-  await page.getByRole("button", { name: "Back to Meal Plan" }).click();
+  await expect(page).toHaveURL("/meal-plan/preferences");
+  await page.getByRole("link", { name: "Back to Meal Plan" }).click();
+  await expect(page).toHaveURL("/meal-plan");
   await expect(page.getByRole("heading", { name: "Meal Plan", exact: true })).toBeVisible();
 });
 

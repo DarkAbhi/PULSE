@@ -12,6 +12,7 @@ import { getMealOnboardingAction, resolveMealOnboardingAction, saveMealPreferenc
 import { avoidances, barriers, choiceLabel, diets, firstInvalidStep, goals, initialPreferences, mealKinds, questions, stepError, toggleChoice } from "@/features/meal-plan/onboarding/questionnaire";
 import type { MealKind, MealPreferences, OnboardingState } from "@/features/meal-plan/onboarding/onboarding-types";
 import type { MealTime } from "@/features/meal-plan/api/meal-plan-actions";
+import { mealPlanNotices } from "@/features/meal-plan/onboarding/meal-plan-notices";
 import CustomMealTimes from "@/features/meal-plan/onboarding/custom-meal-times";
 import { gradientClass, pillClass } from "@/features/meal-plan/onboarding/meal-preference-classes";
 
@@ -111,9 +112,9 @@ function Choice({ name, value, label, checked, onChange, type = "checkbox", pill
   </PulseChoiceControl>;
 }
 
-export default function MealOnboarding({ notifications, initial, editing = false, onDone, onCancel, onNotice, times, onCreated, onDeleted }: {
+export default function MealOnboarding({ notifications, initial, editing = false, onDone, onNotice, times, onCreated, onDeleted }: {
   notifications: ReactNode;
-  initial: MealPreferences | null; editing?: boolean; onDone: (state: OnboardingState) => void; onCancel: () => void; onNotice: (message: string) => void;
+  initial: MealPreferences | null; editing?: boolean; onDone: (state: OnboardingState) => void; onNotice: (message: string) => void;
   times: MealTime[]; onCreated: (time: MealTime) => void; onDeleted: (id: number) => void;
 }) {
   const [baseline] = useState(() => initialPreferences(initial));
@@ -180,7 +181,7 @@ export default function MealOnboarding({ notifications, initial, editing = false
         : await resolveMealOnboardingAction(skip ? "skipped" : "completed", skip ? undefined : preferences);
       if (result.ok) { onDone(result.state); return; }
       if (result.state && result.state.status !== "pending") {
-        onNotice("Meal setup was already finished in another tab. You can edit your preferences here anytime.");
+        onNotice(mealPlanNotices.elsewhere);
         onDone(result.state);
         return;
       }
@@ -201,7 +202,7 @@ export default function MealOnboarding({ notifications, initial, editing = false
   return <main id="main-content" tabIndex={-1} className={`${frame.page} [&_:is(button,select):focus-visible]:outline-3 [&_:is(button,select):focus-visible]:outline-offset-2 [&_:is(button,select):focus-visible]:outline-brand`}>
     <div id="meal-setup-journey" className={`${frame.content} grid gap-5`}>
       <PulseAppBar
-        back={editing ? { onClick: onCancel, disabled: busy } : { href: "/dashboard" }}
+        back={{ href: editing ? "/meal-plan" : "/dashboard" }}
         backLabel={editing ? "Back to Meal Plan" : "Back to Dashboard"}
         notifications={notifications}
       />

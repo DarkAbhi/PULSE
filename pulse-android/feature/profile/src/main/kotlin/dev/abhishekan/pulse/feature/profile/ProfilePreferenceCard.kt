@@ -1,8 +1,9 @@
 package dev.abhishekan.pulse.feature.profile
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
@@ -15,15 +16,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import dev.abhishekan.pulse.core.domain.model.Profile
 import dev.abhishekan.pulse.core.domain.model.UserCurrency
 import dev.abhishekan.pulse.core.domain.model.UserTimeZone
 import dev.abhishekan.pulse.core.ui.PulseTheme
+import dev.abhishekan.pulse.core.ui.components.PulseBottomSheet
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseCard
-import dev.abhishekan.pulse.core.ui.components.PulseDialog
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
 import dev.abhishekan.pulse.core.ui.components.PulseText
 import dev.abhishekan.pulse.core.ui.components.PulseTextField
@@ -100,8 +100,9 @@ internal fun ProfilePreferenceCard(
     }
 }
 
+/** Opens fully expanded so the search field and the whole option list are visible at once. */
 @Composable
-internal fun ProfilePreferenceDialog(
+internal fun ProfilePreferenceSheet(
     preference: ProfilePreference,
     current: String,
     canSave: Boolean,
@@ -110,37 +111,36 @@ internal fun ProfilePreferenceDialog(
 ) {
     var search by rememberSaveable { mutableStateOf("") }
     var selected by rememberSaveable { mutableStateOf(current) }
-    PulseDialog(
-        onDismissRequest = onDismiss,
-        title = { PulseText(stringResource(preference.title), style = PulseTextStyle.Title4) },
-        text = {
-            Column {
-                PulseTextField(search, { search = it }, stringResource(preference.searchLabel), Modifier.fillMaxWidth())
-                val matches =
-                    remember(preference, search) {
-                        val query = search.trim().replace('_', ' ')
-                        preference.options.filter { preference.label(it).contains(query, ignoreCase = true) }
-                    }
-                if (matches.isEmpty()) PulseText(stringResource(preference.emptyLabel))
-                LazyColumn(Modifier.heightIn(max = 360.dp).selectableGroup()) {
-                    items(matches, key = { it }) { option ->
-                        PulseRadioButton(selected == option, { selected = option }, preference.label(option), Modifier.fillMaxWidth())
-                    }
+    val spacing = PulseTheme.spacing
+    PulseBottomSheet(stringResource(preference.title), onDismiss, fullScreen = true) {
+        Column(
+            Modifier.fillMaxWidth().weight(1f).padding(horizontal = spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(spacing.compact),
+        ) {
+            PulseTextField(search, { search = it }, stringResource(preference.searchLabel), Modifier.fillMaxWidth())
+            val matches =
+                remember(preference, search) {
+                    val query = search.trim().replace('_', ' ')
+                    preference.options.filter { preference.label(it).contains(query, ignoreCase = true) }
+                }
+            if (matches.isEmpty()) PulseText(stringResource(preference.emptyLabel))
+            LazyColumn(Modifier.weight(1f).fillMaxWidth().selectableGroup()) {
+                items(matches, key = { it }) { option ->
+                    PulseRadioButton(selected == option, { selected = option }, preference.label(option), Modifier.fillMaxWidth())
                 }
             }
-        },
-        confirmButton = {
-            PulseFormActions(
-                primary =
-                    PulseFormAction(
-                        stringResource(CoreUiR.string.pulse_ui_save),
-                        { onSave(selected) },
-                        enabled = canSave && selected != current,
-                    ),
-                secondary = PulseFormAction(stringResource(CoreUiR.string.pulse_ui_cancel), onDismiss),
-            )
-        },
-    )
+        }
+        PulseFormActions(
+            primary =
+                PulseFormAction(
+                    stringResource(CoreUiR.string.pulse_ui_save),
+                    { onSave(selected) },
+                    enabled = canSave && selected != current,
+                ),
+            secondary = PulseFormAction(stringResource(CoreUiR.string.pulse_ui_cancel), onDismiss),
+            modifier = Modifier.fillMaxWidth().padding(spacing.medium),
+        )
+    }
 }
 
 @Preview(showBackground = true)

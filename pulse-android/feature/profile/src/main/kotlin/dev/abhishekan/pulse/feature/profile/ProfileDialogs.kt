@@ -78,7 +78,7 @@ internal fun ProfileDialogs(
                     else -> ProfilePreference.TimeZone
                 }
             key(preference) {
-                ProfilePreferenceDialog(
+                ProfilePreferenceSheet(
                     preference = preference,
                     current = preference.value(state),
                     canSave = state.canEditPreferences,

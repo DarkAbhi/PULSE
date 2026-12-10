@@ -6,6 +6,7 @@ import dev.abhishekan.pulse.core.domain.usecase.SaveProfileCurrency
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileName
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileTimeZone
 import dev.abhishekan.pulse.feature.profile.ProfileViewModel
+import dev.abhishekan.pulse.feature.profile.apikey.CreateAPIKeyViewModel
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -21,4 +22,5 @@ val profileModule =
         factoryOf(::CreateAPIKey)
         factoryOf(::RevokeAPIKey)
         viewModelOf(::ProfileViewModel)
+        viewModelOf(::CreateAPIKeyViewModel)
     }

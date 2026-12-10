@@ -16,6 +16,7 @@ internal enum class AppDestination(
     Garage("garage", R.string.pulse_app_garage, UiR.drawable.pulse_garage),
     MealPlan("mealplan", R.string.pulse_app_meals, UiR.drawable.pulse_meals),
     Profile("you?editName={editName}&fromHome={fromHome}", R.string.pulse_app_you, UiR.drawable.pulse_person),
+    CreateAPIKey("you/api-keys/new"),
     Workout("workout/{id}"),
     WorkoutExercise("workout/{id}/exercise"),
     Vehicle("vehicle/{id}"),
@@ -29,6 +30,7 @@ internal enum class AppDestination(
         when (this) {
             Workout, WorkoutExercise -> Fitness
             Vehicle -> Garage
+            CreateAPIKey -> Profile
             Notifications, Quests -> Home
             else -> this
         }

@@ -19,10 +19,6 @@ internal sealed interface ProfileAction {
         val value: String,
     ) : ProfileAction
 
-    data class ChangeKeyName(
-        val value: String,
-    ) : ProfileAction
-
     class ChangePasswordField(
         val field: PasswordField,
         val value: String,
@@ -48,9 +44,7 @@ internal sealed interface ProfileAction {
 
     data object ClearSecrets : ProfileAction
 
-    data object CloseToken : ProfileAction
-
-    data class TokenCopied(
-        val success: Boolean,
+    data class KeyCreationFinished(
+        val needsReview: Boolean,
     ) : ProfileAction
 }

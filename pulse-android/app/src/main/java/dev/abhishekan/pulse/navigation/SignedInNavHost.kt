@@ -9,6 +9,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -28,6 +29,8 @@ import dev.abhishekan.pulse.feature.mealplan.MealPlanRoute
 import dev.abhishekan.pulse.feature.notifications.NotificationsRoute
 import dev.abhishekan.pulse.feature.profile.ProfileRoute
 import dev.abhishekan.pulse.feature.profile.ProfileSetupPrompt
+import dev.abhishekan.pulse.feature.profile.apikey.CreateAPIKeyResult
+import dev.abhishekan.pulse.feature.profile.apikey.CreateAPIKeyRoute
 import dev.abhishekan.pulse.feature.quests.QuestRoute
 import dev.abhishekan.pulse.shell.OnboardingPrompt
 import dev.abhishekan.pulse.shell.ShellState
@@ -151,6 +154,9 @@ internal fun SignedInNavHost(
                     },
                 ),
         ) { profileEntry ->
+            val createKeyResult by profileEntry.savedStateHandle
+                .getStateFlow<String?>(CREATE_KEY_RESULT, null)
+                .collectAsStateWithLifecycle()
             ProfileRoute(
                 username,
                 currentAppearance.value.theme,
@@ -160,8 +166,24 @@ internal fun SignedInNavHost(
                 hasOtherDrafts,
                 { logout() },
                 profileEntry.arguments?.getBoolean("editName") == true,
+                onCreateKey = {
+                    if (nav.currentBackStackEntry == profileEntry) nav.navigateSingleTop(AppDestination.CreateAPIKey.path)
+                },
+                createKeyResult = createKeyResult?.let(CreateAPIKeyResult::valueOf),
+                onCreateKeyResultConsumed = { profileEntry.savedStateHandle.remove<String>(CREATE_KEY_RESULT) },
                 backLabel = if (tablet) null else stringResource(R.string.pulse_app_back_to_home),
             ) { DebugGalleryAction { nav.navigateSingleTop(AppDestination.Gallery.path) } }
+        }
+        composable(AppDestination.CreateAPIKey.route) { createKey ->
+            CreateAPIKeyRoute(
+                onBack = { if (nav.currentBackStackEntry == createKey) nav.popBackStack() },
+                onFinished = { result ->
+                    if (nav.currentBackStackEntry == createKey) {
+                        nav.previousBackStackEntry?.savedStateHandle?.set(CREATE_KEY_RESULT, result.name)
+                        nav.popBackStack()
+                    }
+                },
+            )
         }
         composable(AppDestination.Notifications.route) { notifications ->
             NotificationsRoute(
@@ -184,3 +206,5 @@ internal fun SignedInNavHost(
         debugGalleryDestination(currentAppearance, { updateTheme(it) }) { nav.popBackStack() }
     }
 }
+
+private const val CREATE_KEY_RESULT = "createApiKeyResult"

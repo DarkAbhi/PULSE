@@ -20,6 +20,7 @@ import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -385,7 +386,11 @@ class AccountNotificationsDeviceTest {
         label: String,
         value: String,
     ) {
-        compose.onNodeWithText(label).performScrollTo().performTextReplacement(value)
+        // Fields with the label above the input expose it as a content description instead of text.
+        compose
+            .onNode(hasSetTextAction() and (hasText(label) or hasContentDescription(label)))
+            .performScrollTo()
+            .performTextReplacement(value)
     }
 
     private fun confirm(text: String) {
@@ -752,16 +757,16 @@ class AccountNotificationsDeviceTest {
         openProfile()
         loseKey = true
         createKeyLost()
+        // An unconfirmed creation returns to the profile, where the key list must be reviewed first.
         awaitText("I reviewed the server records")
-        compose.onNodeWithText("Create").assertIsNotEnabled()
+        compose.onNodeWithText("Create API key").performScrollTo().assertIsNotEnabled()
         assertEquals(1, keyWrites)
         compose.waitUntil(15_000) {
             runCatching { compose.onNodeWithText("I reviewed the server records").assertIsEnabled() }.isSuccess
         }
         tap("I reviewed the server records")
-        tap("Cancel")
-        confirm("Discard changes")
         awaitText("Lost reader")
+        compose.onNodeWithText("Create API key").performScrollTo().assertIsEnabled()
     }
 
     private fun createKeyLost() {

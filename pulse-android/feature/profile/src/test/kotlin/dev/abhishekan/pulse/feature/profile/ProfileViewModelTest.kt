@@ -7,7 +7,6 @@ import dev.abhishekan.pulse.core.domain.model.Outcome
 import dev.abhishekan.pulse.core.domain.model.Profile
 import dev.abhishekan.pulse.core.domain.repository.ProfileRepository
 import dev.abhishekan.pulse.core.domain.usecase.ChangePassword
-import dev.abhishekan.pulse.core.domain.usecase.CreateAPIKey
 import dev.abhishekan.pulse.core.domain.usecase.RevokeAPIKey
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileCurrency
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileName
@@ -120,7 +119,6 @@ class ProfileViewModelTest {
         repo,
         SaveProfileName(repo),
         ChangePassword(repo),
-        CreateAPIKey(repo),
         RevokeAPIKey(repo),
         saved,
         SaveProfileCurrency(repo),
@@ -359,96 +357,6 @@ class ProfileViewModelTest {
             assertEquals("", vm.uiState.value.passwords.next)
         }
 
-    @Test fun oneTimeTokenSurvivesStateReadsAndIsClearedOnFlowClose() =
-        runTest {
-            val repo = Repo()
-            val saved = SavedStateHandle()
-            val vm = vm(repo, saved)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Key))
-            vm.onAction(ProfileAction.ChangeKeyName(" Personal "))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertEquals(
-                repo.token,
-                vm.uiState.value.token
-                    ?.token,
-            )
-            assertFalse(
-                vm.uiState.value
-                    .toString()
-                    .contains(repo.token),
-            )
-            assertFalse(saved.keys().any { saved.get<Any?>(it).toString().contains(repo.token) })
-            vm.onAction(ProfileAction.CloseToken)
-            assertNull(vm.uiState.value.token)
-        }
-
-    @Test fun closedFlowCannotReceiveATokenFromLateCreationResponse() =
-        runTest {
-            val repo = Repo().apply { gate = CompletableDeferred() }
-            val vm = vm(repo)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Key))
-            vm.onAction(ProfileAction.ChangeKeyName("Late"))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            vm.onAction(ProfileAction.ClearSecrets)
-            repo.gate!!.complete(Unit)
-            runCurrent()
-            assertNull(vm.uiState.value.token)
-            assertEquals(ProfileMutation.Key, vm.uiState.value.review)
-        }
-
-    @Test fun leavingAnOpenTokenRequiresKeyReviewOnReturn() =
-        runTest {
-            val saved = SavedStateHandle()
-            val vm = vm(Repo(), saved)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Key))
-            vm.onAction(ProfileAction.ChangeKeyName("Personal"))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-
-            vm.onAction(ProfileAction.ClearSecrets)
-
-            assertNull(vm.uiState.value.token)
-            assertEquals(ProfileMutation.Key, vm.uiState.value.review)
-            assertTrue(saved.get<Boolean>("tokenNeedsReview") == true)
-            vm.onAction(ProfileAction.AcknowledgeReview)
-            assertNull(saved.get<Boolean>("tokenNeedsReview"))
-        }
-
-    @Test fun lostCreationResponseRefreshesAndRequiresReviewBeforeAnotherMutation() =
-        runTest {
-            val repo = Repo().apply { failure = Failure.Timeout }
-            val vm = vm(repo)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Key))
-            vm.onAction(ProfileAction.ChangeKeyName("Lost"))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertTrue(vm.uiState.value.uncertain)
-            assertEquals(1, vm.uiState.value.keys.size)
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertEquals(1, repo.writes)
-            vm.onAction(ProfileAction.AcknowledgeReview)
-            assertFalse(vm.uiState.value.uncertain)
-        }
-
-    @Test fun processRecreationCannotRestoreFullTokenOrPasswordsAndRequiresReviewForLostToken() =
-        runTest {
-            val repo = Repo()
-            val saved = SavedStateHandle(mapOf("tokenNeedsReview" to true))
-            val vm = vm(repo, saved)
-            runCurrent()
-            assertNull(vm.uiState.value.token)
-            assertEquals("", vm.uiState.value.passwords.current)
-            assertTrue(vm.uiState.value.uncertain)
-            assertTrue(vm.uiState.value.reviewed)
-        }
-
     @Test fun olderProfileReadCannotOverwriteASavedName() =
         runTest {
             val repo = Repo().apply { profileReadGate = CompletableDeferred() }
@@ -468,25 +376,6 @@ class ProfileViewModelTest {
             assertFalse(vm.uiState.value.loading)
         }
 
-    @Test fun olderKeyReadCannotHideANewlyCreatedKey() =
-        runTest {
-            val repo = Repo().apply { keysReadGate = CompletableDeferred() }
-            val vm = vm(repo)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Key))
-            vm.onAction(ProfileAction.ChangeKeyName("New"))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            repo.keysReadGate!!.complete(Unit)
-            runCurrent()
-            assertEquals(
-                listOf("Fixture", "New"),
-                vm.uiState.value.keys
-                    .map { it.name },
-            )
-            assertFalse(vm.uiState.value.keysLoading)
-        }
-
     @Test fun repeatedIdenticalSuccessMessagesAreDeliveredAsSeparateEvents() =
         runTest {
             val vm = vm(Repo())
@@ -501,23 +390,52 @@ class ProfileViewModelTest {
             assertEquals(expected, vm.events.first())
         }
 
-    @Test fun copyFailureCannotBeReportedAsSuccess() =
+    @Test fun keyCreationThatNeedsReviewBlocksMutationsUntilAcknowledged() =
         runTest {
-            val vm = vm(Repo())
+            val repo = Repo()
+            val saved = SavedStateHandle()
+            val vm = vm(repo, saved)
             runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Key))
-            vm.onAction(ProfileAction.ChangeKeyName("Personal"))
-            vm.onAction(ProfileAction.SaveEditor)
+            val reads = repo.keyReads
+            vm.onAction(ProfileAction.KeyCreationFinished(needsReview = true))
             runCurrent()
-            vm.onAction(ProfileAction.TokenCopied(false))
+            assertEquals(ProfileMutation.Key, vm.uiState.value.review)
+            assertTrue(saved.get<Boolean>("tokenNeedsReview") == true)
+            assertEquals(reads + 1, repo.keyReads)
+            assertFalse(vm.uiState.value.canMutate)
+            vm.onAction(ProfileAction.Edit(AccountEditor.Name))
+            assertNull(vm.uiState.value.editor)
+            vm.onAction(ProfileAction.AcknowledgeReview)
+            assertFalse(vm.uiState.value.uncertain)
+            assertNull(saved.get<Boolean>("tokenNeedsReview"))
+        }
+
+    @Test fun processRecreationRequiresReviewForALostToken() =
+        runTest {
+            val saved = SavedStateHandle(mapOf("tokenNeedsReview" to true))
+            val vm = vm(Repo(), saved)
+            runCurrent()
+            assertEquals("", vm.uiState.value.passwords.current)
+            assertTrue(vm.uiState.value.uncertain)
+            assertTrue(vm.uiState.value.reviewed)
+        }
+
+    @Test fun olderKeyReadCannotHideANewlyCreatedKey() =
+        runTest {
+            val repo = Repo().apply { keysReadGate = CompletableDeferred() }
+            val vm = vm(repo)
+            runCurrent()
+            repo.keyValues = repo.keyValues + APIKey(2, "New", "lt_aaaa", Instant.EPOCH)
+            vm.onAction(ProfileAction.KeyCreationFinished(needsReview = false))
+            runCurrent()
+            repo.keysReadGate!!.complete(Unit)
+            runCurrent()
             assertEquals(
-                uiText(R.string.pulse_profile_copy_failed),
-                vm.uiState.value.tokenCopyMessage,
+                listOf("Fixture", "New"),
+                vm.uiState.value.keys
+                    .map { it.name },
             )
-            vm.onAction(ProfileAction.TokenCopied(true))
-            assertEquals(
-                uiText(R.string.pulse_profile_copied),
-                vm.uiState.value.tokenCopyMessage,
-            )
+            assertFalse(vm.uiState.value.keysLoading)
+            assertFalse(vm.uiState.value.uncertain)
         }
 }

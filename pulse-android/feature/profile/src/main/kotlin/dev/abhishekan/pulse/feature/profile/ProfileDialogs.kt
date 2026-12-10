@@ -33,7 +33,6 @@ internal fun ProfileDialogs(
     onLogout: () -> Unit,
     onAction: (ProfileAction) -> Unit,
 ) {
-    if (state.token != null) return
     when (dialog) {
         ProfileDialog.Fixed.Discard ->
             PulseDialog(

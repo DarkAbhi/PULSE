@@ -47,16 +47,6 @@ internal fun AccountForm(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { onAction(ProfileAction.SaveEditor) }),
                 )
-            AccountEditor.Key ->
-                PulseTextField(
-                    state.keyName,
-                    { onAction(ProfileAction.ChangeKeyName(it)) },
-                    stringResource(R.string.pulse_profile_key_name),
-                    Modifier.fillMaxWidth(),
-                    enabled = state.canMutate,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { onAction(ProfileAction.SaveEditor) }),
-                )
             AccountEditor.Password -> {
                 PulsePasswordField(
                     state.passwords.current,

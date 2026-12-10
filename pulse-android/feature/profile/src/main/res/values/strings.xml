@@ -13,6 +13,8 @@
     <string name="pulse_profile_keys_description">"Connect your own integrations to Pulse. Revoked keys immediately lose access."</string>
     <string name="pulse_profile_create_key">"Create API key"</string>
     <string name="pulse_profile_key_name">"Key name"</string>
+    <string name="pulse_profile_key_name_hint">"e.g. Home Assistant"</string>
+    <string name="pulse_profile_key_name_helper">"Give it a name so you can recognise it later"</string>
     <string name="pulse_profile_key_metadata">"Prefix: %1$s · Created %2$s"</string>
     <string name="pulse_profile_no_keys">"No API keys yet"</string>
     <string name="pulse_profile_no_keys_body">"Create a named key when you need to connect an integration."</string>

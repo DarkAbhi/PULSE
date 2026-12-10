@@ -1,13 +1,12 @@
 package dev.abhishekan.pulse.feature.profile
 
 import dev.abhishekan.pulse.core.domain.model.APIKey
-import dev.abhishekan.pulse.core.domain.model.CreatedAPIKey
 import dev.abhishekan.pulse.core.domain.model.Failure
 import dev.abhishekan.pulse.core.domain.model.Profile
 import dev.abhishekan.pulse.core.ui.UiText
 import dev.abhishekan.pulse.core.ui.uiText
 
-internal enum class AccountEditor { Name, Password, Key }
+internal enum class AccountEditor { Name, Password }
 
 internal enum class PasswordField { Current, Next, Confirmation }
 
@@ -54,7 +53,7 @@ internal enum class ProfileMutation(
 ) {
     Name("Name", AccountEditor.Name),
     Password("Password", AccountEditor.Password),
-    Key("Key", AccountEditor.Key),
+    Key("Key"),
     Revoke("revoke"),
     Currency("Currency"),
     TimeZone("TimeZone"),
@@ -84,15 +83,12 @@ internal data class ProfileUiState(
     val keysLoad: ProfileLoad<List<APIKey>> = ProfileLoad.Loading(),
     val editor: AccountEditor? = null,
     val name: String = "",
-    val keyName: String = "",
     val passwords: PasswordFields = PasswordFields(),
     val busy: Boolean = false,
     val error: UiText? = null,
     val currencyError: UiText? = null,
     val timeZoneError: UiText? = null,
     val review: ProfileMutation? = null,
-    val token: CreatedAPIKey? = null,
-    val tokenCopyMessage: UiText? = null,
 ) {
     val profile get() = profileLoad.data
     val loading get() = profileLoad is ProfileLoad.Loading
@@ -112,14 +108,13 @@ internal data class ProfileUiState(
                 null -> false
             }
 
-    val canMutate get() = !busy && !uncertain && token == null
+    val canMutate get() = !busy && !uncertain
     val canEditPreferences get() = canMutate && !loading && profile != null
     val editorDirty: Boolean
         get() =
             when (editor) {
                 AccountEditor.Name -> name != profile?.name.orEmpty()
                 AccountEditor.Password -> passwords.isDirty
-                AccountEditor.Key -> keyName.isNotBlank()
                 null -> false
             }
 }

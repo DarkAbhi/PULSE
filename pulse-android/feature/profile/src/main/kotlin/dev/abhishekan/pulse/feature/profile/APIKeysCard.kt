@@ -30,6 +30,7 @@ internal fun APIKeysCard(
     timeZone: ZoneId,
     pullRefreshing: Boolean,
     onAction: (ProfileAction) -> Unit,
+    onCreateKey: () -> Unit,
     modifier: Modifier = Modifier,
     revoke: (APIKey) -> Unit,
 ) {
@@ -65,7 +66,7 @@ internal fun APIKeysCard(
         }
         PulseButton(
             stringResource(R.string.pulse_profile_create_key),
-            { onAction(ProfileAction.Edit(AccountEditor.Key)) },
+            onCreateKey,
             enabled = state.canMutate,
         )
     }
@@ -80,6 +81,7 @@ private fun APIKeysCardPreview() {
             timeZone = ZoneId.of("UTC"),
             pullRefreshing = false,
             onAction = {},
+            onCreateKey = {},
             revoke = {},
         )
     }

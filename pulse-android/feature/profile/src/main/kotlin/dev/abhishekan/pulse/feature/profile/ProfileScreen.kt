@@ -68,6 +68,7 @@ internal fun ProfileScreen(
     onTheme: (ThemePreference) -> Unit,
     onLogout: () -> Unit,
     onAction: (ProfileAction) -> Unit,
+    onCreateKey: () -> Unit,
     dashboardSettings: @Composable () -> Unit = {},
     debugContent: @Composable () -> Unit,
 ) {
@@ -79,12 +80,8 @@ internal fun ProfileScreen(
             onAction(ProfileAction.CloseEditor)
         }
     }
-    BackHandler(state.editor != null || state.busy || state.token != null) {
-        when {
-            state.busy -> Unit
-            state.token != null -> onAction(ProfileAction.CloseToken)
-            else -> cancel()
-        }
+    BackHandler(state.editor != null || state.busy) {
+        if (!state.busy) cancel()
     }
 
     val refreshing = state.loading || state.keysLoading
@@ -105,6 +102,7 @@ internal fun ProfileScreen(
         canRefresh = canRefresh,
         onTheme = onTheme,
         onAction = onAction,
+        onCreateKey = onCreateKey,
         onRefresh = refresh,
         cancel = cancel,
         onShowDialog = { dialog = it },
@@ -133,6 +131,7 @@ private fun ProfileScreenContent(
     canRefresh: Boolean,
     onTheme: (ThemePreference) -> Unit,
     onAction: (ProfileAction) -> Unit,
+    onCreateKey: () -> Unit,
     onRefresh: () -> Unit,
     cancel: () -> Unit,
     onShowDialog: (ProfileDialog) -> Unit,
@@ -164,7 +163,6 @@ private fun ProfileScreenContent(
                 state.profile == null &&
                 !state.keysLoaded &&
                 state.editor == null &&
-                state.token == null &&
                 !state.uncertain &&
                 !pullRefreshing
             ) {
@@ -175,13 +173,11 @@ private fun ProfileScreenContent(
                 modifier = Modifier.widthIn(max = PulseTokens.contentWidth),
                 scrollContentModifier = Modifier.padding(size.pagePadding),
                 footer = {
-                    state.editor?.let { editor ->
+                    state.editor?.let {
                         PulseFormActions(
                             primary =
                                 PulseFormAction(
-                                    stringResource(
-                                        if (editor == AccountEditor.Key) CoreUiR.string.pulse_ui_create else CoreUiR.string.pulse_ui_save,
-                                    ),
+                                    stringResource(CoreUiR.string.pulse_ui_save),
                                     { onAction(ProfileAction.SaveEditor) },
                                     enabled = state.canMutate,
                                     loading = state.busy,
@@ -199,7 +195,7 @@ private fun ProfileScreenContent(
                 ProfileReviewCard(state, onAction)
                 if (state.editor != null) {
                     AccountForm(state, onAction)
-                    if (state.editor != AccountEditor.Password) {
+                    if (state.editor == AccountEditor.Name) {
                         PulseButton(stringResource(R.string.pulse_profile_logout), {
                             onShowDialog(ProfileDialog.Fixed.Logout)
                         }, enabled = !state.busy && !loggingOut, style = PulseButtonStyle.Text)
@@ -262,7 +258,7 @@ private fun ProfileScreenContent(
                                     style = PulseButtonStyle.Text,
                                 )
                             }
-                            APIKeysCard(state, timeZone, pullRefreshing, onAction) { onShowDialog(ProfileDialog.Revoke(it)) }
+                            APIKeysCard(state, timeZone, pullRefreshing, onAction, onCreateKey) { onShowDialog(ProfileDialog.Revoke(it)) }
                             PulseCard(Modifier.fillMaxWidth()) {
                                 PulseText(stringResource(R.string.pulse_profile_about), style = PulseTextStyle.Title4)
                                 Image(
@@ -315,6 +311,7 @@ private fun ProfileScreenContentPreview() {
             canRefresh = true,
             onTheme = {},
             onAction = {},
+            onCreateKey = {},
             onRefresh = {},
             cancel = {},
             onShowDialog = {},

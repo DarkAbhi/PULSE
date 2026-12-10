@@ -8,7 +8,6 @@ import dev.abhishekan.pulse.core.domain.model.Outcome
 import dev.abhishekan.pulse.core.domain.repository.ProfileRepository
 import dev.abhishekan.pulse.core.domain.usecase.AccountValidation
 import dev.abhishekan.pulse.core.domain.usecase.ChangePassword
-import dev.abhishekan.pulse.core.domain.usecase.CreateAPIKey
 import dev.abhishekan.pulse.core.domain.usecase.RevokeAPIKey
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileCurrency
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileName
@@ -32,7 +31,6 @@ class ProfileViewModel(
     private val profile: ProfileRepository,
     private val saveName: SaveProfileName,
     private val password: ChangePassword,
-    private val createKey: CreateAPIKey,
     private val revokeKey: RevokeAPIKey,
     private val saved: SavedStateHandle,
     private val saveCurrency: SaveProfileCurrency,
@@ -45,7 +43,6 @@ class ProfileViewModel(
     private val eventChannel = Channel<ProfileEvent>(Channel.BUFFERED)
     internal val events = eventChannel.receiveAsFlow()
 
-    private var secretGeneration = 0L
     private var profileJob: Job? = null
     private var keysJob: Job? = null
 
@@ -67,7 +64,6 @@ class ProfileViewModel(
             ProfileAction.OpenInitialNameEditor -> openInitialNameEditor()
             is ProfileAction.Edit -> edit(action.editor)
             is ProfileAction.ChangeName -> changeName(action.value)
-            is ProfileAction.ChangeKeyName -> changeKeyName(action.value)
             is ProfileAction.ChangePasswordField -> changePasswordField(action)
             ProfileAction.SaveEditor -> saveEditor()
             ProfileAction.CloseEditor -> closeEditor()
@@ -76,8 +72,7 @@ class ProfileViewModel(
             is ProfileAction.RevokeKey -> revoke(action.id)
             ProfileAction.AcknowledgeReview -> acknowledgeReview()
             ProfileAction.ClearSecrets -> clearSecrets()
-            ProfileAction.CloseToken -> closeToken()
-            is ProfileAction.TokenCopied -> tokenCopied(action.success)
+            is ProfileAction.KeyCreationFinished -> keyCreationFinished(action.needsReview)
         }
     }
 
@@ -92,7 +87,6 @@ class ProfileViewModel(
         return ProfileUiState(
             editor = if (saved.get<Boolean>("editingName") == true) AccountEditor.Name else null,
             name = saved["name"] ?: "",
-            keyName = saved["keyName"] ?: "",
             review = review,
         )
     }
@@ -172,12 +166,6 @@ class ProfileViewModel(
         state.update { it.copy(name = value, error = null) }
     }
 
-    private fun changeKeyName(value: String) {
-        if (state.value.editor != AccountEditor.Key || !state.value.canMutate) return
-        saved["keyName"] = value
-        state.update { it.copy(keyName = value, error = null) }
-    }
-
     private fun changePasswordField(action: ProfileAction.ChangePasswordField) {
         if (state.value.editor != AccountEditor.Password || !state.value.canMutate) return
         state.update { it.copy(passwords = it.passwords.change(action.field, action.value), error = null) }
@@ -186,39 +174,30 @@ class ProfileViewModel(
     private fun clearSavedDraft() {
         saved.remove<Boolean>("editingName")
         saved.remove<String>("name")
-        saved.remove<String>("keyName")
     }
 
     private fun closeEditor() {
         if (state.value.busy) return
         clearSavedDraft()
-        state.update { it.copy(editor = null, name = "", keyName = "", passwords = PasswordFields(), error = null) }
+        state.update { it.copy(editor = null, name = "", passwords = PasswordFields(), error = null) }
     }
 
     private fun clearSecrets() {
-        secretGeneration++
-        val hadToken = state.value.token != null
         state.update {
             it.copy(
-                token = null,
-                tokenCopyMessage = null,
                 passwords = PasswordFields(),
                 editor = it.editor.takeIf { editor -> editor == AccountEditor.Name },
-                review = if (hadToken) ProfileMutation.Key else it.review,
             )
         }
     }
 
-    private fun closeToken() {
-        saved.remove<Boolean>("tokenNeedsReview")
-        state.update { it.copy(token = null, tokenCopyMessage = null) }
-    }
-
-    private fun tokenCopied(success: Boolean) {
-        if (state.value.token == null) return
-        state.update {
-            it.copy(tokenCopyMessage = uiText(if (success) R.string.pulse_profile_copied else R.string.pulse_profile_copy_failed))
+    private fun keyCreationFinished(needsReview: Boolean) {
+        if (needsReview) {
+            // The create screen may have made a key the user never saw; block mutations until reviewed.
+            saved["tokenNeedsReview"] = true
+            state.update { it.copy(review = ProfileMutation.Key, error = null) }
         }
+        refreshKeys(restart = true)
     }
 
     private fun saveEditor() {
@@ -243,15 +222,6 @@ class ProfileViewModel(
                 mutate(ProfileMutation.Password, R.string.pulse_profile_password_changed, {
                     password(draft.current, draft.next, draft.confirmation)
                 }) { this }
-            }
-            AccountEditor.Key -> {
-                if (!AccountValidation.validName(current.keyName)) {
-                    showEditorError(R.string.pulse_profile_name_validation)
-                    return
-                }
-                mutate(ProfileMutation.Key, request = { createKey(current.keyName) }) { created ->
-                    copy(token = created.takeIf { review == null })
-                }
             }
             null -> Unit
         }
@@ -291,23 +261,20 @@ class ProfileViewModel(
     ) {
         saved["pending"] = mutation.savedValue
         state.update { it.withError(mutation, null).copy(busy = true) }
-        val generation = secretGeneration
         viewModelScope.launch {
             val result = request()
             ensureActive()
             when (result) {
                 is Outcome.Success -> {
-                    val lostToken = mutation == ProfileMutation.Key && generation != secretGeneration
-                    if (mutation == ProfileMutation.Key) saved["tokenNeedsReview"] = true
                     saved.remove<String>("pending")
                     if (mutation.editor != null) clearSavedDraft()
                     state.update {
-                        val next = it.copy(busy = false, review = mutation.takeIf { lostToken })
+                        val next = it.copy(busy = false, review = null)
                         val updated = next.applySuccess(result.value)
                         if (mutation.editor == null) {
                             updated
                         } else {
-                            updated.copy(editor = null, name = "", keyName = "", passwords = PasswordFields())
+                            updated.copy(editor = null, name = "", passwords = PasswordFields())
                         }
                     }
                     refreshProfile(restart = true)

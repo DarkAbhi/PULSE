@@ -57,6 +57,8 @@ import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.core.ui.components.PulseTimePickerDialog
 import dev.abhishekan.pulse.feature.garage.R
 import dev.abhishekan.pulse.feature.garage.editor.GarageDraft
+import dev.abhishekan.pulse.feature.garage.editor.GarageEditorAction
+import dev.abhishekan.pulse.feature.garage.maintenance.work.MaintenanceWorkSection
 import dev.abhishekan.pulse.feature.garage.shared.garageOption
 import java.time.LocalDate
 import java.time.LocalTime
@@ -69,6 +71,7 @@ internal fun MaintenanceEditor(
     busy: Boolean,
     error: UiText?,
     change: (GarageDraft) -> Unit,
+    onWorkAction: (GarageEditorAction.Work) -> Unit,
 ) {
     var picker by rememberSaveable { mutableStateOf<String?>(null) }
     val focus = LocalFocusManager.current
@@ -173,7 +176,7 @@ internal fun MaintenanceEditor(
                 }
             }
         }
-        MaintenanceWorkEditor(draft, enabled, change)
+        MaintenanceWorkSection(draft.maintenanceActions, enabled, onWorkAction)
         MaintenanceSection(R.string.pulse_garage_care_extra, R.string.pulse_garage_care_extra_hint, R.drawable.garage_document) {
             input("odometer", R.string.pulse_garage_odometer_km_optional, true)
             input("provider", R.string.pulse_garage_provider_optional, placeholder = R.string.pulse_garage_care_provider_hint)

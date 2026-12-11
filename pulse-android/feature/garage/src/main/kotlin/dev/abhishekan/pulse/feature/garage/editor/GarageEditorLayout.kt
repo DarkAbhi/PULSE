@@ -51,6 +51,11 @@ import dev.abhishekan.pulse.core.ui.patterns.PulseLoadingState
 import dev.abhishekan.pulse.core.ui.patterns.PulseScreenScaffold
 import dev.abhishekan.pulse.feature.garage.R
 import dev.abhishekan.pulse.feature.garage.fuel.fuelFormWidth
+import dev.abhishekan.pulse.feature.garage.maintenance.work.MaintenanceWorkFooter
+import dev.abhishekan.pulse.feature.garage.maintenance.work.editingWork
+import dev.abhishekan.pulse.feature.garage.maintenance.work.editingWorkIndex
+import dev.abhishekan.pulse.feature.garage.maintenance.work.pendingWorkChanged
+import dev.abhishekan.pulse.feature.garage.maintenance.work.pendingWorkValid
 import dev.abhishekan.pulse.core.ui.R as CoreUiR
 
 @Composable
@@ -92,23 +97,56 @@ internal fun GarageEditorLayout(
         draft?.let { onAction(GarageEditorAction.UpdateDraft(it.withVehicleStep(step))) }
     }
     val vehicleStep = draft?.takeIf { it.kind == GarageForm.Vehicle && !records }?.vehicleStep
+    val workPage = draft?.editingWork == true && !records
+    var discardWork by rememberSaveable { mutableStateOf(false) }
+    val closeWork: () -> Unit = {
+        focus.clearFocus()
+        when {
+            draft == null -> Unit
+            draft.pendingWorkChanged -> discardWork = true
+            else -> onAction(GarageEditorAction.Work.Close)
+        }
+    }
     BackHandler(active && (draft != null || editor.busy)) {
         if (!editor.busy) {
-            if (vehicleStep != null && vehicleStep > 0) changeStep(vehicleStep - 1) else cancel()
+            when {
+                workPage -> closeWork()
+                vehicleStep != null && vehicleStep > 0 -> changeStep(vehicleStep - 1)
+                else -> cancel()
+            }
         }
+    }
+    // The form and the work page are separate screens; keep the form's scroll position while the work page is open.
+    LaunchedEffect(draft == null, workPage) {
+        if (draft == null) scrollStates.removeState(FORM_STATE_KEY)
+        if (!workPage) scrollStates.removeState(WORK_STATE_KEY)
     }
 
     val editorTitle =
         draft?.let {
-            val action = if (it.id == null && it.kind != GarageForm.Pressure) EditorAction.Add else EditorAction.Edit
-            stringResource(it.kind.editorLabel(action))
+            if (workPage) {
+                stringResource(if (it.editingWorkIndex == null) R.string.pulse_garage_add_work else R.string.pulse_garage_edit_work)
+            } else {
+                val action = if (it.id == null && it.kind != GarageForm.Pressure) EditorAction.Add else EditorAction.Edit
+                stringResource(it.kind.editorLabel(action))
+            }
         }
     PulseScreenScaffold(
         title = editorTitle ?: title,
         showTopBar = draft != null || backLabel != null,
-        backLabel = if (draft != null) stringResource(R.string.pulse_garage_back_to_garage) else backLabel,
+        backLabel =
+            when {
+                workPage -> stringResource(R.string.pulse_garage_work_back)
+                draft != null -> stringResource(R.string.pulse_garage_back_to_garage)
+                else -> backLabel
+            },
         backEnabled = active && !editor.busy,
-        onBack = if (vehicleStep != null) cancel else null,
+        onBack =
+            when {
+                workPage -> closeWork
+                vehicleStep != null -> cancel
+                else -> null
+            },
     ) {
         PulseAdaptiveLayout(Modifier.fillMaxSize()) { size ->
             val body: @Composable (Int?) -> Unit = { page ->
@@ -159,6 +197,7 @@ internal fun GarageEditorLayout(
                                     editor.busy,
                                     editor.error,
                                     { onAction(GarageEditorAction.UpdateDraft(it)) },
+                                    onWorkAction = onAction,
                                     makes = editor.makes,
                                     models = editor.models,
                                     retryCatalog = { onAction(GarageEditorAction.RetryCatalog) },
@@ -178,7 +217,15 @@ internal fun GarageEditorLayout(
                                 PulseLoadingState(stringResource(R.string.pulse_garage_working_on_your_garage))
                             }
                         }
-                        if (draft != null && !showingRecords) {
+                        if (workPage && draft != null) {
+                            MaintenanceWorkFooter(
+                                draft.pendingWorkValid,
+                                editor.busy,
+                                { onAction(GarageEditorAction.Work.Save) },
+                                closeWork,
+                                Modifier.align(Alignment.Start).padding(horizontal = size.pagePadding),
+                            )
+                        } else if (draft != null && !showingRecords) {
                             GarageFormFooter(
                                 draft,
                                 editor.busy,
@@ -204,7 +251,10 @@ internal fun GarageEditorLayout(
                                 stringResource(R.string.pulse_garage_loading_your_garage),
                                 Modifier.fillMaxSize().padding(LocalPulseContentPadding.current).padding(size.pagePadding),
                             )
-                        draft != null && !showingRecords -> key(draft.kind, draft.id) { body(null) }
+                        draft != null && !showingRecords ->
+                            key(draft.kind, draft.id) {
+                                scrollStates.SaveableStateProvider(if (workPage) WORK_STATE_KEY else FORM_STATE_KEY) { body(null) }
+                            }
                         recordsPager != null -> {
                             HorizontalPager(
                                 state = recordsPager,
@@ -243,7 +293,22 @@ internal fun GarageEditorLayout(
             { discard = false },
         )
     }
+    if (active && discardWork) {
+        PulseDialog(
+            stringResource(R.string.pulse_garage_work_discard_title),
+            stringResource(R.string.pulse_garage_work_discard_message),
+            stringResource(R.string.pulse_garage_discard_edits),
+            {
+                discardWork = false
+                onAction(GarageEditorAction.Work.Close)
+            },
+            { discardWork = false },
+        )
+    }
 }
+
+private const val FORM_STATE_KEY = "editor-form"
+private const val WORK_STATE_KEY = "editor-work"
 
 @Composable
 internal fun GarageFormFooter(

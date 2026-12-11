@@ -335,7 +335,14 @@
     <string name="pulse_garage_work_action">Action</string>
     <string name="pulse_garage_work_description">Invoice wording or notes (optional)</string>
     <string name="pulse_garage_add_work">Add work performed</string>
-    <string name="pulse_garage_remove_work">Remove this action</string>
+    <string name="pulse_garage_remove_work">Remove work</string>
+    <string name="pulse_garage_edit_work">Edit work performed</string>
+    <string name="pulse_garage_work_details">Work details</string>
+    <string name="pulse_garage_work_section_hint">Each part or job done on this visit.</string>
+    <string name="pulse_garage_work_empty">No work added yet.</string>
+    <string name="pulse_garage_work_back">Back to maintenance record</string>
+    <string name="pulse_garage_work_discard_title">Discard this work?</string>
+    <string name="pulse_garage_work_discard_message">Your changes to this work entry have not been saved.</string>
     <string name="pulse_garage_custom_component">Custom component</string>
     <string name="pulse_garage_custom_component_hint">Use a short name, for example left switch. Names use letters, numbers and underscores.</string>
     <string name="pulse_garage_coming_up">Coming up</string>

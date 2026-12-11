@@ -25,6 +25,10 @@ import dev.abhishekan.pulse.core.ui.components.PulseTextField
 import dev.abhishekan.pulse.feature.garage.R
 import dev.abhishekan.pulse.feature.garage.fuel.FuelEditor
 import dev.abhishekan.pulse.feature.garage.maintenance.MaintenanceEditor
+import dev.abhishekan.pulse.feature.garage.maintenance.work.MaintenanceWorkScreen
+import dev.abhishekan.pulse.feature.garage.maintenance.work.editingWork
+import dev.abhishekan.pulse.feature.garage.maintenance.work.editingWorkIndex
+import dev.abhishekan.pulse.feature.garage.maintenance.work.pendingWork
 import dev.abhishekan.pulse.feature.garage.shared.GarageSection
 import dev.abhishekan.pulse.feature.garage.vehicle.VehicleEditor
 
@@ -34,6 +38,7 @@ internal fun GarageEditor(
     busy: Boolean,
     error: UiText?,
     change: (GarageDraft) -> Unit,
+    onWorkAction: (GarageEditorAction.Work) -> Unit,
     makes: GarageSection<List<VehicleCatalogOption>> = GarageSection.Idle,
     models: GarageSection<List<VehicleCatalogOption>> = GarageSection.Idle,
     retryCatalog: () -> Unit = {},
@@ -42,7 +47,12 @@ internal fun GarageEditor(
     when (draft.kind) {
         GarageForm.Vehicle -> VehicleEditor(draft, busy, error, change, makes, models, retryCatalog, match)
         GarageForm.Fuel -> FuelEditor(draft, busy, error, change)
-        GarageForm.Care -> MaintenanceEditor(draft, busy, error, change)
+        GarageForm.Care ->
+            if (draft.editingWork) {
+                MaintenanceWorkScreen(draft.pendingWork, draft.editingWorkIndex, !busy, onWorkAction)
+            } else {
+                MaintenanceEditor(draft, busy, error, change, onWorkAction)
+            }
         GarageForm.Pressure -> PressureEditor(draft, busy, error, change)
     }
 }

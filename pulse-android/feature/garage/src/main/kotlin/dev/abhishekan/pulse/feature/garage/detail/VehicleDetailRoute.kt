@@ -21,6 +21,7 @@ import dev.abhishekan.pulse.feature.garage.detail.receipts.rememberReceiptPicker
 import dev.abhishekan.pulse.feature.garage.editor.GarageEditorAction
 import dev.abhishekan.pulse.feature.garage.maintenance.reminders.ReminderPage
 import dev.abhishekan.pulse.feature.garage.maintenance.reminders.reminderPageTitle
+import dev.abhishekan.pulse.feature.garage.maintenance.work.editingWork
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -63,7 +64,13 @@ fun VehicleDetailRoute(
                     ReminderPage.List -> 1
                     else -> 2
                 }
-            reminderDepth + if (edit.draft == null) 0 else 1
+            val editorDepth =
+                when {
+                    edit.draft == null -> 0
+                    edit.draft.editingWork -> 2
+                    else -> 1
+                }
+            reminderDepth + editorDepth
         },
     ) { (detail, edit), active ->
         val title =

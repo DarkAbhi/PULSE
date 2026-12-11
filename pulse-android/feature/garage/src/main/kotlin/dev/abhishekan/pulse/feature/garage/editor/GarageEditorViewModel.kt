@@ -14,6 +14,11 @@ import dev.abhishekan.pulse.core.ui.UnsavedChanges
 import dev.abhishekan.pulse.core.ui.message
 import dev.abhishekan.pulse.core.ui.uiText
 import dev.abhishekan.pulse.feature.garage.R
+import dev.abhishekan.pulse.feature.garage.maintenance.work.closeWork
+import dev.abhishekan.pulse.feature.garage.maintenance.work.openWork
+import dev.abhishekan.pulse.feature.garage.maintenance.work.removeWork
+import dev.abhishekan.pulse.feature.garage.maintenance.work.savePendingWork
+import dev.abhishekan.pulse.feature.garage.maintenance.work.updatePendingWork
 import dev.abhishekan.pulse.feature.garage.shared.GarageSection
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -68,7 +73,21 @@ internal abstract class GarageEditorViewModel(
             GarageEditorAction.RetryCatalog -> refreshCatalog(force = true)
             GarageEditorAction.ConsumeMessage -> consumeMessage()
             is GarageEditorAction.UpdateDraft -> update(action.draft)
+            is GarageEditorAction.Work -> onWorkAction(action)
         }
+    }
+
+    private fun onWorkAction(action: GarageEditorAction.Work) {
+        val draft = editor.value.draft?.takeIf { it.kind == GarageForm.Care } ?: return
+        update(
+            when (action) {
+                is GarageEditorAction.Work.Open -> draft.openWork(action.index)
+                is GarageEditorAction.Work.Update -> draft.updatePendingWork(action.work)
+                GarageEditorAction.Work.Save -> draft.savePendingWork()
+                GarageEditorAction.Work.Close -> draft.closeWork()
+                is GarageEditorAction.Work.Remove -> draft.removeWork(action.index)
+            },
+        )
     }
 
     private fun consumeMessage() {

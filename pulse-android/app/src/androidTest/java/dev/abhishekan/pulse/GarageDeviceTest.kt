@@ -1466,6 +1466,10 @@ class GarageDeviceTest {
         field("Title", "Brake service")
         field("Amount (₹)", "1250")
         compose.onNode(hasTestTag("maintenance-add-work")).performScrollTo().performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("maintenance-work-editor")).fetchSemanticsNodes().isNotEmpty() }
+        screenshot("maintenance-work-page")
+        compose.onNode(hasTestTag("maintenance-work-save")).performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("maintenance-work-0")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasTestTag("maintenance-category")).performScrollTo().performClick()
         awaitText("Choose maintenance category")
         screenshot("maintenance-category-sheet")

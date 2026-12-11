@@ -25,13 +25,12 @@ import dev.abhishekan.pulse.core.ui.asString
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseDialog
+import dev.abhishekan.pulse.core.ui.components.rememberPulseTabPagerState
 import dev.abhishekan.pulse.core.ui.message
 import dev.abhishekan.pulse.core.ui.patterns.PulseErrorState
 import dev.abhishekan.pulse.core.ui.patterns.PulseScreenScaffold
 import dev.abhishekan.pulse.core.ui.uiText
 import dev.abhishekan.pulse.feature.horizon.R
-import dev.abhishekan.pulse.feature.horizon.presentation.accounts.AccountType
-import dev.abhishekan.pulse.feature.horizon.presentation.accounts.AccountsTabRoute
 import dev.abhishekan.pulse.feature.horizon.presentation.accounts.BankAccountsScreen
 import dev.abhishekan.pulse.feature.horizon.presentation.accounts.CreditCardsScreen
 import dev.abhishekan.pulse.feature.horizon.presentation.budgets.BudgetEditorScreen
@@ -155,43 +154,34 @@ internal fun HorizonHost(
                                 resumeDraft()
                             }
                         }
-                    } else if (recordsDestination is HorizonDestination.Tabs && recordsDestination.tab == HorizonTab.Accounts) {
-                        AccountsTabRoute(
-                            enabled = !state.busy,
-                            width = width,
-                            header = {
-                                HorizonTabs(HorizonTab.Accounts, !state.busy, width) { onAction(HorizonAction.SelectTab(it)) }
-                            },
-                            notice = {
+                    } else if (recordsDestination is HorizonDestination.Tabs) {
+                        val pager =
+                            rememberPulseTabPagerState(
+                                selectedIndex = recordsDestination.tab.ordinal,
+                                pageCount = HorizonTab.entries.size,
+                                active = active,
+                                swipeSelectionEnabled = !state.busy,
+                                onPageSettled = { onAction(HorizonAction.SelectTab(HorizonTab.entries[it])) },
+                            )
+                        HorizonTabs(recordsDestination.tab, pager, !state.busy, width) { onAction(HorizonAction.SelectTab(it)) }
+                        HorizonTabPager(pager, swipeEnabled = !state.busy, Modifier.weight(1f).fillMaxWidth()) { tab, settled ->
+                            HorizonTabContent(
+                                tab = tab,
+                                state = state,
+                                onAction = onAction,
+                                width = width,
+                                currency = currency,
+                                canMutate = canMutate,
+                                active = active,
+                                reviewingDraft = draft != null,
+                                scrollStates = scrollStates,
+                                settled = settled,
+                            ) {
                                 review()
                                 resumeDraft()
-                            },
-                            onOpen = { type ->
-                                onAction(
-                                    when (type) {
-                                        AccountType.Bank -> HorizonAction.OpenBankAccounts
-                                        AccountType.CreditCard -> HorizonAction.OpenCreditCards
-                                    },
-                                )
-                            },
-                        )
-                    } else if (recordsDestination is HorizonDestination.Tabs) {
-                        HorizonTabs(recordsDestination.tab, !state.busy, width) { onAction(HorizonAction.SelectTab(it)) }
-                        HorizonTabContent(
-                            tab = recordsDestination.tab,
-                            state = state,
-                            onAction = onAction,
-                            width = width,
-                            currency = currency,
-                            canMutate = canMutate,
-                            active = active,
-                            reviewingDraft = draft != null,
-                            scrollStates = scrollStates,
-                        ) {
-                            review()
-                            resumeDraft()
-                            if (records && state.transactionDraft != null && state.reviewRequired) {
-                                HorizonCategoryRecords(state.overview) { onAction(HorizonAction.RetryOverview) }
+                                if (records && state.transactionDraft != null && state.reviewRequired) {
+                                    HorizonCategoryRecords(state.overview) { onAction(HorizonAction.RetryOverview) }
+                                }
                             }
                         }
                     }

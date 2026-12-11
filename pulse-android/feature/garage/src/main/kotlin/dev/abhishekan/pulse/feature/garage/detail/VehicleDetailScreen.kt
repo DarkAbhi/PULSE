@@ -4,19 +4,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -34,6 +30,7 @@ import dev.abhishekan.pulse.core.ui.asString
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseDialog
 import dev.abhishekan.pulse.core.ui.components.PulseTabs
+import dev.abhishekan.pulse.core.ui.components.rememberPulseTabPagerState
 import dev.abhishekan.pulse.core.ui.message
 import dev.abhishekan.pulse.core.ui.pagePadding
 import dev.abhishekan.pulse.core.ui.patterns.PulseErrorState
@@ -58,7 +55,6 @@ import dev.abhishekan.pulse.feature.garage.maintenance.reminders.MaintenanceSche
 import dev.abhishekan.pulse.feature.garage.maintenance.reminders.ReminderPage
 import dev.abhishekan.pulse.feature.garage.maintenance.reminders.editableSchedules
 import dev.abhishekan.pulse.feature.garage.shared.GarageSectionContent
-import kotlinx.coroutines.flow.first
 
 @Composable
 internal fun VehicleDetailScreen(
@@ -86,21 +82,16 @@ internal fun VehicleDetailScreen(
     val refresh = { if (canRefresh) tracker.request(onRefresh) }
     val refreshLabel = stringResource(R.string.pulse_garage_refresh_vehicle_history)
     val history = state.history.value
-    val dispatch by rememberUpdatedState(onAction)
     val selectedPage = state.tab.ordinal
-    val pager = remember { PagerState(currentPage = selectedPage) { GarageTab.entries.size } }
     val showPager = state.reminderPage == null && editor.draft == null
-    LaunchedEffect(pager, selectedPage, showPager, editor.busy, active) {
-        if (active && showPager) {
-            if (pager.currentPage != selectedPage || pager.currentPageOffsetFraction != 0f || pager.isScrollInProgress) {
-                pager.scrollToPage(selectedPage)
-            }
-            if (!editor.busy) {
-                val page = snapshotFlow { pager.settledPage }.first { it != selectedPage }
-                dispatch(VehicleDetailAction.SelectTab(GarageTab.entries[page]))
-            }
-        }
-    }
+    val pager =
+        rememberPulseTabPagerState(
+            selectedIndex = selectedPage,
+            pageCount = GarageTab.entries.size,
+            active = active && showPager,
+            swipeSelectionEnabled = !editor.busy,
+            onPageSettled = { onAction(VehicleDetailAction.SelectTab(GarageTab.entries[it])) },
+        )
     val schedules = remember(history) { history?.editableSchedules().orEmpty() }
     val reminder = schedules.firstOrNull { it.kind == state.reminderPage?.savedKey }
     val reminderEditor: (@Composable (Boolean, @Composable () -> Unit) -> Unit)? =

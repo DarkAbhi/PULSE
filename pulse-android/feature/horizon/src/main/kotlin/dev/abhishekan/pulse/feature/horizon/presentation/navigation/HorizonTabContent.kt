@@ -11,6 +11,8 @@ import dev.abhishekan.pulse.core.ui.pagePadding
 import dev.abhishekan.pulse.core.ui.patterns.PulseCenteredLoadingState
 import dev.abhishekan.pulse.core.ui.patterns.PulseLoadingState
 import dev.abhishekan.pulse.feature.horizon.R
+import dev.abhishekan.pulse.feature.horizon.presentation.accounts.AccountType
+import dev.abhishekan.pulse.feature.horizon.presentation.accounts.AccountsTabRoute
 import dev.abhishekan.pulse.feature.horizon.presentation.budgets.BudgetsTabScreen
 import dev.abhishekan.pulse.feature.horizon.presentation.budgets.BudgetsTabState
 import dev.abhishekan.pulse.feature.horizon.presentation.components.HorizonTabScroll
@@ -40,23 +42,44 @@ internal fun HorizonTabContent(
     active: Boolean,
     reviewingDraft: Boolean,
     scrollStates: SaveableStateHolder,
+    settled: Boolean,
     recovery: @Composable () -> Unit,
 ) {
+    // Pages next to the settled one are visible mid-swipe but must not accept input.
+    val interactive = !state.busy && settled
+    val canEdit = canMutate && settled
     val scrollKey = (if (reviewingDraft) "review-" else "root-") + tab.name
     val saving: @Composable () -> Unit = {
         if (state.busy) PulseLoadingState(stringResource(R.string.pulse_horizon_saving_your_change))
     }
-    if (tab == HorizonTab.Accounts) return
+    if (tab == HorizonTab.Accounts) {
+        scrollStates.SaveableStateProvider(scrollKey) {
+            AccountsTabRoute(
+                enabled = interactive,
+                width = width,
+                notice = recovery,
+                onOpen = { type ->
+                    onAction(
+                        when (type) {
+                            AccountType.Bank -> HorizonAction.OpenBankAccounts
+                            AccountType.CreditCard -> HorizonAction.OpenCreditCards
+                        },
+                    )
+                },
+            )
+        }
+        return
+    }
     if (tab == HorizonTab.Transactions) {
         RecentTransactionsTabScreen(
             state =
                 RecentTransactionsUiState(
                     section = state.transactionLists.recent,
-                    canOpenHistory = !state.busy && !reviewingDraft,
+                    canOpenHistory = interactive && !reviewingDraft,
                     showAdd = active && !state.busy && !reviewingDraft,
                     reserveAddSpace = !reviewingDraft,
                     showFullEmptyState = !reviewingDraft && !state.reviewRequired,
-                    canLog = canMutate,
+                    canLog = canEdit,
                 ),
             currency = currency,
             width = width,
@@ -89,26 +112,26 @@ internal fun HorizonTabContent(
             when (tab) {
                 HorizonTab.Accounts -> Unit
                 HorizonTab.Overview ->
-                    HorizonOverviewTabScreen(HorizonOverviewTabState(state.overview, canMutate)) { onAction(HorizonAction.Overview(it)) }
+                    HorizonOverviewTabScreen(HorizonOverviewTabState(state.overview, canEdit)) { onAction(HorizonAction.Overview(it)) }
                 HorizonTab.Transactions -> Unit
                 HorizonTab.Budgets ->
                     BudgetsTabScreen(
                         BudgetsTabState(
                             HorizonSection(state.overview.value?.budgets, state.overview.loading, state.overview.error),
                             currency,
-                            canMutate,
+                            canEdit,
                         ),
                     ) { onAction(HorizonAction.Budgets(it)) }
                 HorizonTab.Obligations ->
                     ObligationsTabScreen(
-                        ObligationsTabState(state.overview, canMutate, currency),
+                        ObligationsTabState(state.overview, canEdit, currency),
                     ) { onAction(HorizonAction.Obligations(it)) }
                 HorizonTab.Subscriptions ->
-                    SubscriptionsTabScreen(SubscriptionsTabState(state.overview, canMutate, currency, canViewPayments = !state.busy)) {
+                    SubscriptionsTabScreen(SubscriptionsTabState(state.overview, canEdit, currency, canViewPayments = interactive)) {
                         onAction(HorizonAction.Subscriptions(it))
                     }
                 HorizonTab.Purchases ->
-                    PlannedPurchasesTabScreen(PlannedPurchasesTabState(state.purchases, currency, canMutate)) {
+                    PlannedPurchasesTabScreen(PlannedPurchasesTabState(state.purchases, currency, canEdit)) {
                         onAction(HorizonAction.Purchases(it))
                     }
             }

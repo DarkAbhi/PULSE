@@ -47,13 +47,12 @@ import org.koin.androidx.compose.koinViewModel
 internal fun AccountsTabRoute(
     enabled: Boolean,
     width: PulseWindowSize,
-    header: @Composable () -> Unit,
     notice: @Composable () -> Unit,
     onOpen: (AccountType) -> Unit,
     vm: AccountsViewModel = koinViewModel(),
 ) {
     val state by vm.uiState.collectAsStateWithLifecycle()
-    AccountsTabScreen(state, enabled, width, header, notice, onOpen, vm::onAction)
+    AccountsTabScreen(state, enabled, width, notice, onOpen, vm::onAction)
 }
 
 @Composable
@@ -61,13 +60,11 @@ internal fun AccountsTabScreen(
     state: AccountsState,
     enabled: Boolean,
     width: PulseWindowSize,
-    header: @Composable () -> Unit,
     notice: @Composable () -> Unit,
     onOpen: (AccountType) -> Unit,
     onAction: (AccountsAction) -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(PulseTheme.colors.background)) {
-        header()
         HorizonTabScroll(width.pagePadding) {
             notice()
             AccountsTabContent(state, enabled, onOpen)

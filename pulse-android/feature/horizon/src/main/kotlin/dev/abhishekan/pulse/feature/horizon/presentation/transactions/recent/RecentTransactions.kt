@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -129,9 +130,11 @@ internal fun EmptyRecentTransactions(
                 ),
         ) {
             RecentTransactionsHeading(width)
+            // Flexible spacers centre the empty state when it fits and collapse to nothing when it
+            // does not, so the content keeps its natural height and scrolls instead of being clipped.
+            Spacer(Modifier.weight(1f))
             Box(
                 Modifier
-                    .weight(1f)
                     .fillMaxWidth()
                     .padding(vertical = 20.dp),
                 contentAlignment = Alignment.Center,
@@ -152,6 +155,7 @@ internal fun EmptyRecentTransactions(
                     }
                 }
             }
+            Spacer(Modifier.weight(1f))
         }
     }
 }

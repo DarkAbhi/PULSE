@@ -100,9 +100,6 @@ internal fun HorizonEditor(
                     ),
             )
         }
-        if (draft.kind == HorizonForm.Config) {
-            PulseText(stringResource(R.string.pulse_horizon_currency_profile))
-        }
         if (draft.kind == HorizonForm.Transaction) {
             Choice(
                 stringResource(

@@ -23,7 +23,7 @@ export async function QuestsScreen({ week }: { week?: string | string[] }) {
               <span className="grid size-[clamp(44px,5vw,56px)] shrink-0 place-items-center rounded-2xl bg-(image:--quest-gradient) text-white shadow-[0_14px_28px_-14px_#5b2ce0e6]">
                 <Gamepad2 className="size-3/5" aria-hidden="true" />
               </span>
-              Pulse Quest
+              Quests
             </h1>
             {overview && (
               <div className="flex flex-wrap items-center gap-2.5">

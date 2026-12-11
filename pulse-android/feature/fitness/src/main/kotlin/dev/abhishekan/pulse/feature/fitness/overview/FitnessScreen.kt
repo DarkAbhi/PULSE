@@ -121,7 +121,9 @@ fun FitnessScreen(
                         val workoutsByDate = remember(overview.workouts) { overview.workouts.groupBy { it.date } }
                         val details: @Composable (Modifier) -> Unit = { modifier ->
                             Column(modifier, verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
-                                FitnessSummary(overview, Modifier.fillMaxWidth(), wide)
+                                // Wide: summary sits above the selected day beside the calendar.
+                                // Mobile: the selected day's workouts come first, right under the calendar.
+                                if (wide) FitnessSummary(overview, Modifier.fillMaxWidth(), wide)
                                 SelectedDay(
                                     date = state.selected,
                                     visits = workoutsByDate[state.selected].orEmpty(),
@@ -135,6 +137,7 @@ fun FitnessScreen(
                                     busy = state.busy,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
+                                if (!wide) FitnessSummary(overview, Modifier.fillMaxWidth(), wide)
                             }
                         }
                         val pagePadding = Modifier.padding(horizontal = size.pagePadding)

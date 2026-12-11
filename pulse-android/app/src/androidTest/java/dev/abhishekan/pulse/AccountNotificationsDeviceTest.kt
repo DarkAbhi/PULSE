@@ -475,7 +475,7 @@ class AccountNotificationsDeviceTest {
     @Test fun profileCurrencyIsSearchableSavedAndRestored() {
         launch()
         openProfile()
-        tap("Choose currency")
+        tap("Currency")
         compose.onInput("Search currencies").performTextReplacement("INR")
         hideKeyboard()
         compose.onNodeWithText("INR — Indian Rupee").performClick()
@@ -492,7 +492,7 @@ class AccountNotificationsDeviceTest {
     @Test fun profileTimeZoneIsSearchableSavedAndRestored() {
         launch()
         openProfile()
-        tap("Change time zone")
+        tap("Time zone")
         compose.onInput("Search time zones").performTextReplacement("New_York")
         hideKeyboard()
         compose.onNodeWithText("America/New York").performClick()

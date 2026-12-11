@@ -186,11 +186,13 @@ private fun ProfileScreenContent(
                                 enabled = state.canMutate,
                             )
                         }
-                        ProfilePreferenceCard(ProfilePreference.TimeZone, state) {
-                            onShowDialog(ProfileDialog.Fixed.TimeZone)
-                        }
-                        ProfilePreferenceCard(ProfilePreference.Currency, state) {
-                            onShowDialog(ProfileDialog.Fixed.Currency)
+                        ProfilePreferencesCard(state) { preference ->
+                            onShowDialog(
+                                when (preference) {
+                                    ProfilePreference.TimeZone -> ProfileDialog.Fixed.TimeZone
+                                    ProfilePreference.Currency -> ProfileDialog.Fixed.Currency
+                                },
+                            )
                         }
                         PulseCard(Modifier.fillMaxWidth()) {
                             PulseText(stringResource(R.string.pulse_profile_appearance), style = PulseTextStyle.Title4)

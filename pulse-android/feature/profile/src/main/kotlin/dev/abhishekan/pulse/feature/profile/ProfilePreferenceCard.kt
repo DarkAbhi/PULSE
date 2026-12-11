@@ -1,29 +1,39 @@
 package dev.abhishekan.pulse.feature.profile
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.abhishekan.pulse.core.domain.model.Profile
 import dev.abhishekan.pulse.core.domain.model.UserCurrency
 import dev.abhishekan.pulse.core.domain.model.UserTimeZone
 import dev.abhishekan.pulse.core.ui.PulseTheme
+import dev.abhishekan.pulse.core.ui.PulseTokens
 import dev.abhishekan.pulse.core.ui.components.PulseBottomSheet
-import dev.abhishekan.pulse.core.ui.components.PulseButton
-import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseCard
+import dev.abhishekan.pulse.core.ui.components.PulseHorizontalDivider
 import dev.abhishekan.pulse.core.ui.components.PulseRadioButton
 import dev.abhishekan.pulse.core.ui.components.PulseSearchField
 import dev.abhishekan.pulse.core.ui.components.PulseText
@@ -72,31 +82,69 @@ internal enum class ProfilePreference(
         }
 }
 
+/** Time zone and currency as settings rows: label, current value, and a chevron that opens the picker. */
 @Composable
-internal fun ProfilePreferenceCard(
-    preference: ProfilePreference,
+internal fun ProfilePreferencesCard(
     state: ProfileUiState,
     modifier: Modifier = Modifier,
+    onSelect: (ProfilePreference) -> Unit,
+) {
+    PulseCard(modifier.fillMaxWidth(), contentPadding = PulseTokens.small) {
+        ProfilePreferenceRow(ProfilePreference.TimeZone, state) { onSelect(ProfilePreference.TimeZone) }
+        PulseHorizontalDivider(Modifier.padding(horizontal = PulseTokens.small))
+        ProfilePreferenceRow(ProfilePreference.Currency, state) { onSelect(ProfilePreference.Currency) }
+    }
+}
+
+@Composable
+private fun ProfilePreferenceRow(
+    preference: ProfilePreference,
+    state: ProfileUiState,
     onSelect: () -> Unit,
 ) {
-    PulseCard(modifier.fillMaxWidth()) {
-        PulseText(stringResource(preference.title), style = PulseTextStyle.Title4)
-        PulseText(preference.label(preference.value(state)))
-        if (preference == ProfilePreference.Currency) {
-            PulseText(stringResource(R.string.pulse_profile_currency_explanation))
+    val enabled = state.canEditPreferences
+    val error =
+        when (preference) {
+            ProfilePreference.Currency -> state.currencyError
+            ProfilePreference.TimeZone -> state.timeZoneError
         }
-        PulseButton(
-            stringResource(preference.selectLabel),
-            onSelect,
-            enabled = state.canEditPreferences,
-            style = PulseButtonStyle.Text,
-        )
-        val error =
-            when (preference) {
-                ProfilePreference.Currency -> state.currencyError
-                ProfilePreference.TimeZone -> state.timeZoneError
-            }
-        error?.let { PulseText(it, color = PulseTheme.colors.error) }
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = PulseTokens.target)
+                .clip(PulseTokens.controlShape)
+                .clickable(
+                    enabled = enabled,
+                    onClickLabel = stringResource(preference.selectLabel),
+                    role = Role.Button,
+                    onClick = onSelect,
+                ).padding(horizontal = PulseTokens.small, vertical = PulseTheme.spacing.compact),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(PulseTokens.small),
+        ) {
+            PulseText(stringResource(preference.title), style = PulseTextStyle.BodyBaseStrong)
+            PulseText(
+                preference.label(preference.value(state)),
+                Modifier.weight(1f),
+                color = PulseTheme.colors.textSecondary,
+                textAlign = TextAlign.End,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Icon(
+                painterResource(CoreUiR.drawable.pulse_chevron_right),
+                contentDescription = null,
+                tint = if (enabled) PulseTheme.colors.textSecondary else PulseTheme.colors.border,
+            )
+        }
+        error?.let {
+            PulseText(
+                it,
+                Modifier.padding(horizontal = PulseTokens.small),
+                color = PulseTheme.colors.error,
+            )
+        }
     }
 }
 
@@ -145,10 +193,9 @@ internal fun ProfilePreferenceSheet(
 
 @Preview(showBackground = true)
 @Composable
-private fun ProfilePreferenceCardPreview() {
+private fun ProfilePreferencesCardPreview() {
     PulseTheme {
-        ProfilePreferenceCard(
-            ProfilePreference.Currency,
+        ProfilePreferencesCard(
             ProfileUiState(profileLoad = ProfileLoad.Loaded(Profile(name = "Asha"))),
             onSelect = {},
         )

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -302,9 +301,6 @@ internal fun GalleryNavigation() {
     }
     Specimen("Bottom navigation · tap to select") { PulseBottomNavigationBar(items, selected, { selected = it }) }
     Specimen("Navigation rail · tap to select") { PulseNavigationRail(items, selected, { selected = it }, Modifier.heightIn(max = 360.dp)) }
-    Specimen("Docked navigation rail · landscape phone") {
-        PulseNavigationRail(items, selected, { selected = it }, Modifier.height(320.dp), docked = true)
-    }
 }
 
 @Composable

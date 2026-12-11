@@ -63,10 +63,18 @@ internal fun pulseNavigationSuiteType(adaptiveInfo: WindowAdaptiveInfo): Navigat
     }
 }
 
+/**
+ * A rail on a short window (a phone in landscape) docks to the full height so every destination fits;
+ * taller windows such as tablets keep the floating card.
+ */
+internal fun pulseDocksNavigationRail(adaptiveInfo: WindowAdaptiveInfo): Boolean =
+    !adaptiveInfo.windowSizeClass.isHeightAtLeastBreakpoint(WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND)
+
 @Composable
 internal fun SignedInScaffold(
     destination: AppDestination?,
     navigationType: NavigationSuiteType,
+    dockedRail: Boolean,
     snackbar: SnackbarHostState,
     selectDestination: (AppDestination) -> Unit,
     content: @Composable (Modifier) -> Unit,
@@ -104,11 +112,21 @@ internal fun SignedInScaffold(
         NavigationSuiteScaffoldLayout(
             navigationSuite = {
                 Box(Modifier.onSizeChanged { navigationSize = it }) {
-                    if (showRail) {
+                    val railInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical)
+                    if (showRail && dockedRail) {
+                        PulseNavigationRail(
+                            navigationItems,
+                            selectedIndex,
+                            onNavigationSelected,
+                            Modifier.fillMaxHeight(),
+                            docked = true,
+                            windowInsets = railInsets,
+                        )
+                    } else if (showRail) {
                         Box(
                             Modifier
                                 .fillMaxHeight()
-                                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+                                .windowInsetsPadding(railInsets)
                                 .padding(
                                     start = PulseTheme.spacing.cardPadding,
                                     end = PulseTheme.spacing.medium,

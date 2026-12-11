@@ -35,7 +35,8 @@ internal fun SignedInApp(
 ) {
     val nav = rememberNavController()
     val shell = rememberSaveable(saver = ShellState.Saver) { ShellState() }
-    val navigationType = pulseNavigationSuiteType(currentWindowAdaptiveInfo())
+    val adaptiveInfo = currentWindowAdaptiveInfo()
+    val navigationType = pulseNavigationSuiteType(adaptiveInfo)
     val usesNavigationRail = navigationType == NavigationSuiteType.NavigationRail
     val entry by nav.currentBackStackEntryAsState()
     val destination = AppDestination.fromRoute(entry?.destination?.route)
@@ -65,6 +66,7 @@ internal fun SignedInApp(
     SignedInScaffold(
         destination = destination,
         navigationType = navigationType,
+        dockedRail = pulseDocksNavigationRail(adaptiveInfo),
         snackbar = snackbar,
         selectDestination = selectDestination,
     ) { modifier ->

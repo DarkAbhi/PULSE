@@ -112,4 +112,35 @@ class FloatingNavigationRailDeviceTest {
         }
         assertEquals(rail, compose.onNodeWithTag("rail").fetchSemanticsNode().boundsInRoot)
     }
+
+    @Test fun dockedRailFillsShortViewportAndKeepsEveryDestinationReachable() {
+        val selected = mutableIntStateOf(0)
+        compose.setContent {
+            PulseTheme {
+                Box(Modifier.height(320.dp).testTag("viewport")) {
+                    PulseNavigationRail(
+                        labels.map { label ->
+                            PulseNavigationItem(label) { Icon(painterResource(UiR.drawable.pulse_home), null) }
+                        },
+                        selected.intValue,
+                        { selected.intValue = it },
+                        Modifier.testTag("rail"),
+                        docked = true,
+                    )
+                }
+            }
+        }
+        val viewport = compose.onNodeWithTag("viewport").fetchSemanticsNode().boundsInRoot
+        val rail = compose.onNodeWithTag("rail").fetchSemanticsNode().boundsInRoot
+        assertEquals(viewport.top, rail.top, 1f)
+        assertEquals(viewport.height, rail.height, 1f)
+        labels.reversed().forEach { label ->
+            compose
+                .onNode(hasText(label) and isSelectable())
+                .performScrollTo()
+                .assertIsDisplayed()
+                .performClick()
+                .assertIsSelected()
+        }
+    }
 }

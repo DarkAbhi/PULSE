@@ -6,30 +6,6 @@ import dev.abhishekan.pulse.core.domain.model.Profile
 import dev.abhishekan.pulse.core.ui.UiText
 import dev.abhishekan.pulse.core.ui.uiText
 
-internal enum class AccountEditor { Name, Password }
-
-internal enum class PasswordField { Current, Next, Confirmation }
-
-// Passwords must stay in memory and out of generated toString output.
-internal class PasswordFields(
-    val current: String = "",
-    val next: String = "",
-    val confirmation: String = "",
-) {
-    val isDirty: Boolean
-        get() = current.isNotEmpty() || next.isNotEmpty() || confirmation.isNotEmpty()
-
-    fun change(
-        field: PasswordField,
-        value: String,
-    ): PasswordFields =
-        when (field) {
-            PasswordField.Current -> PasswordFields(value, next, confirmation)
-            PasswordField.Next -> PasswordFields(current, value, confirmation)
-            PasswordField.Confirmation -> PasswordFields(current, next, value)
-        }
-}
-
 internal sealed interface ProfileLoad<out T> {
     val data: T?
 
@@ -49,10 +25,9 @@ internal sealed interface ProfileLoad<out T> {
 
 internal enum class ProfileMutation(
     val savedValue: String,
-    val editor: AccountEditor? = null,
 ) {
-    Name("Name", AccountEditor.Name),
-    Password("Password", AccountEditor.Password),
+    Name("Name"),
+    Password("Password"),
     Key("Key"),
     Revoke("revoke"),
     Currency("Currency"),
@@ -81,11 +56,7 @@ internal enum class ProfileMutation(
 internal data class ProfileUiState(
     val profileLoad: ProfileLoad<Profile> = ProfileLoad.Loading(),
     val keysLoad: ProfileLoad<List<APIKey>> = ProfileLoad.Loading(),
-    val editor: AccountEditor? = null,
-    val name: String = "",
-    val passwords: PasswordFields = PasswordFields(),
     val busy: Boolean = false,
-    val error: UiText? = null,
     val currencyError: UiText? = null,
     val timeZoneError: UiText? = null,
     val review: ProfileMutation? = null,
@@ -110,11 +81,4 @@ internal data class ProfileUiState(
 
     val canMutate get() = !busy && !uncertain
     val canEditPreferences get() = canMutate && !loading && profile != null
-    val editorDirty: Boolean
-        get() =
-            when (editor) {
-                AccountEditor.Name -> name != profile?.name.orEmpty()
-                AccountEditor.Password -> passwords.isDirty
-                null -> false
-            }
 }

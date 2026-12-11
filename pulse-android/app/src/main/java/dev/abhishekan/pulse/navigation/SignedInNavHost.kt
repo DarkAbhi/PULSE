@@ -27,10 +27,17 @@ import dev.abhishekan.pulse.feature.home.HomeRoute
 import dev.abhishekan.pulse.feature.horizon.HorizonRoute
 import dev.abhishekan.pulse.feature.mealplan.MealPlanRoute
 import dev.abhishekan.pulse.feature.notifications.NotificationsRoute
+import dev.abhishekan.pulse.feature.profile.ProfileChildResult
+import dev.abhishekan.pulse.feature.profile.ProfileChildResults
 import dev.abhishekan.pulse.feature.profile.ProfileRoute
 import dev.abhishekan.pulse.feature.profile.ProfileSetupPrompt
 import dev.abhishekan.pulse.feature.profile.apikey.CreateAPIKeyResult
 import dev.abhishekan.pulse.feature.profile.apikey.CreateAPIKeyRoute
+import dev.abhishekan.pulse.feature.profile.name.EditNameResult
+import dev.abhishekan.pulse.feature.profile.name.EditNameRoute
+import dev.abhishekan.pulse.feature.profile.name.EditNameViewModel
+import dev.abhishekan.pulse.feature.profile.password.ChangePasswordResult
+import dev.abhishekan.pulse.feature.profile.password.ChangePasswordRoute
 import dev.abhishekan.pulse.feature.quests.QuestRoute
 import dev.abhishekan.pulse.shell.OnboardingPrompt
 import dev.abhishekan.pulse.shell.ShellState
@@ -121,7 +128,11 @@ internal fun SignedInNavHost(
             if (shell.onboarding == OnboardingPrompt.Showing) {
                 ProfileSetupPrompt({
                     shell.dismissOnboarding()
-                    nav.navigateSingleTop("${AppDestination.Profile.path}?editName=true")
+                    if (nav.currentBackStackEntry == home) {
+                        // Open the editor over the profile so finishing or cancelling lands there.
+                        nav.navigateSingleTop("${AppDestination.Profile.path}?fromHome=true")
+                        nav.navigateSingleTop(AppDestination.EditName.withName(""))
+                    }
                 }, shell::dismissOnboarding)
             }
         }
@@ -144,19 +155,19 @@ internal fun SignedInNavHost(
             AppDestination.Profile.route,
             arguments =
                 listOf(
-                    navArgument("editName") {
-                        type = NavType.BoolType
-                        defaultValue = false
-                    },
                     navArgument("fromHome") {
                         type = NavType.BoolType
                         defaultValue = false
                     },
                 ),
         ) { profileEntry ->
-            val createKeyResult by profileEntry.savedStateHandle
-                .getStateFlow<String?>(CREATE_KEY_RESULT, null)
-                .collectAsStateWithLifecycle()
+            val results = profileEntry.savedStateHandle
+            val createKeyResult by results.getStateFlow<String?>(CREATE_KEY_RESULT, null).collectAsStateWithLifecycle()
+            val editNameResult by results.getStateFlow<String?>(EDIT_NAME_RESULT, null).collectAsStateWithLifecycle()
+            val passwordResult by results.getStateFlow<String?>(CHANGE_PASSWORD_RESULT, null).collectAsStateWithLifecycle()
+            val openFromProfile = { route: String ->
+                if (nav.currentBackStackEntry == profileEntry) nav.navigateSingleTop(route)
+            }
             ProfileRoute(
                 username,
                 currentAppearance.value.theme,
@@ -165,24 +176,52 @@ internal fun SignedInNavHost(
                 logoutRunning,
                 hasOtherDrafts,
                 { logout() },
-                profileEntry.arguments?.getBoolean("editName") == true,
-                onCreateKey = {
-                    if (nav.currentBackStackEntry == profileEntry) nav.navigateSingleTop(AppDestination.CreateAPIKey.path)
+                onEditName = { openFromProfile(AppDestination.EditName.withName(it)) },
+                onChangePassword = { openFromProfile(AppDestination.ChangePassword.path) },
+                onCreateKey = { openFromProfile(AppDestination.CreateAPIKey.path) },
+                results =
+                    ProfileChildResults(
+                        createKey = createKeyResult?.let(CreateAPIKeyResult::valueOf),
+                        editName = editNameResult?.let(EditNameResult::valueOf),
+                        changePassword = passwordResult?.let(ChangePasswordResult::valueOf),
+                    ),
+                onResultConsumed = { consumed ->
+                    results.remove<String>(
+                        when (consumed) {
+                            ProfileChildResult.CreateKey -> CREATE_KEY_RESULT
+                            ProfileChildResult.EditName -> EDIT_NAME_RESULT
+                            ProfileChildResult.ChangePassword -> CHANGE_PASSWORD_RESULT
+                        },
+                    )
                 },
-                createKeyResult = createKeyResult?.let(CreateAPIKeyResult::valueOf),
-                onCreateKeyResultConsumed = { profileEntry.savedStateHandle.remove<String>(CREATE_KEY_RESULT) },
                 backLabel = if (tablet) null else stringResource(R.string.pulse_app_back_to_home),
             ) { DebugGalleryAction { nav.navigateSingleTop(AppDestination.Gallery.path) } }
+        }
+        composable(
+            AppDestination.EditName.route,
+            arguments =
+                listOf(
+                    navArgument(EditNameViewModel.INITIAL_NAME) {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                ),
+        ) { editName ->
+            EditNameRoute(
+                onBack = { if (nav.currentBackStackEntry == editName) nav.popBackStack() },
+                onFinished = { result -> nav.finishWithResult(editName, EDIT_NAME_RESULT, result.name) },
+            )
+        }
+        composable(AppDestination.ChangePassword.route) { changePassword ->
+            ChangePasswordRoute(
+                onBack = { if (nav.currentBackStackEntry == changePassword) nav.popBackStack() },
+                onFinished = { result -> nav.finishWithResult(changePassword, CHANGE_PASSWORD_RESULT, result.name) },
+            )
         }
         composable(AppDestination.CreateAPIKey.route) { createKey ->
             CreateAPIKeyRoute(
                 onBack = { if (nav.currentBackStackEntry == createKey) nav.popBackStack() },
-                onFinished = { result ->
-                    if (nav.currentBackStackEntry == createKey) {
-                        nav.previousBackStackEntry?.savedStateHandle?.set(CREATE_KEY_RESULT, result.name)
-                        nav.popBackStack()
-                    }
-                },
+                onFinished = { result -> nav.finishWithResult(createKey, CREATE_KEY_RESULT, result.name) },
             )
         }
         composable(AppDestination.Notifications.route) { notifications ->
@@ -207,4 +246,17 @@ internal fun SignedInNavHost(
     }
 }
 
+/** Hands [value] to the screen underneath [entry] and pops it, if [entry] is still on top. */
+private fun NavHostController.finishWithResult(
+    entry: NavBackStackEntry,
+    key: String,
+    value: String,
+) {
+    if (currentBackStackEntry != entry) return
+    previousBackStackEntry?.savedStateHandle?.set(key, value)
+    popBackStack()
+}
+
 private const val CREATE_KEY_RESULT = "createApiKeyResult"
+private const val EDIT_NAME_RESULT = "editNameResult"
+private const val CHANGE_PASSWORD_RESULT = "changePasswordResult"

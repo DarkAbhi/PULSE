@@ -6,10 +6,8 @@ import dev.abhishekan.pulse.core.domain.model.Failure
 import dev.abhishekan.pulse.core.domain.model.Outcome
 import dev.abhishekan.pulse.core.domain.model.Profile
 import dev.abhishekan.pulse.core.domain.repository.ProfileRepository
-import dev.abhishekan.pulse.core.domain.usecase.ChangePassword
 import dev.abhishekan.pulse.core.domain.usecase.RevokeAPIKey
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileCurrency
-import dev.abhishekan.pulse.core.domain.usecase.SaveProfileName
 import dev.abhishekan.pulse.core.domain.usecase.SaveProfileTimeZone
 import dev.abhishekan.pulse.core.ui.uiText
 import kotlinx.coroutines.CompletableDeferred
@@ -117,39 +115,11 @@ class ProfileViewModelTest {
         saved: SavedStateHandle = SavedStateHandle(),
     ) = ProfileViewModel(
         repo,
-        SaveProfileName(repo),
-        ChangePassword(repo),
         RevokeAPIKey(repo),
         saved,
         SaveProfileCurrency(repo),
         SaveProfileTimeZone(repo),
     )
-
-    private fun enterPasswords(
-        vm: ProfileViewModel,
-        current: String,
-        next: String = "",
-        confirmation: String = "",
-    ) {
-        vm.onAction(ProfileAction.ChangePasswordField(PasswordField.Current, current))
-        vm.onAction(ProfileAction.ChangePasswordField(PasswordField.Next, next))
-        vm.onAction(ProfileAction.ChangePasswordField(PasswordField.Confirmation, confirmation))
-    }
-
-    @Test fun navigationRequestDoesNotReopenTheNameEditorAfterRecreation() =
-        runTest {
-            val repo = Repo()
-            val saved = SavedStateHandle()
-            val first = vm(repo, saved)
-            runCurrent()
-            first.onAction(ProfileAction.OpenInitialNameEditor)
-            assertEquals(AccountEditor.Name, first.uiState.value.editor)
-            first.onAction(ProfileAction.CloseEditor)
-            val recreated = vm(repo, saved)
-            runCurrent()
-            recreated.onAction(ProfileAction.OpenInitialNameEditor)
-            assertNull(recreated.uiState.value.editor)
-        }
 
     @Test fun currencySavePreservesProfileAndFailureKeepsPreference() =
         runTest {
@@ -267,44 +237,6 @@ class ProfileViewModelTest {
             assertEquals(0, repo.writes)
         }
 
-    @Test fun repeatedEditorOpenPreservesDraftAndSavedState() =
-        runTest {
-            val saved = SavedStateHandle()
-            val vm = vm(Repo(), saved)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Name))
-            vm.onAction(ProfileAction.ChangeName(" 😀 Draft "))
-            vm.onAction(ProfileAction.Edit(AccountEditor.Name))
-            assertEquals(" 😀 Draft ", vm.uiState.value.name)
-            assertEquals(" 😀 Draft ", saved.get<String>("name"))
-            vm.onAction(ProfileAction.CloseEditor)
-            vm.onAction(ProfileAction.Edit(AccountEditor.Password))
-            enterPasswords(vm, "current", "next password", "next password")
-            vm.onAction(ProfileAction.Edit(AccountEditor.Password))
-            assertEquals("next password", vm.uiState.value.passwords.next)
-        }
-
-    @Test fun nameValidationAndSavePreserveUnicodeAndTrimOnlyEdges() =
-        runTest {
-            val repo = Repo()
-            val vm = vm(repo)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Name))
-            vm.onAction(ProfileAction.ChangeName(" "))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertEquals(0, repo.writes)
-            vm.onAction(ProfileAction.ChangeName(" 😀 Asha "))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertEquals("😀 Asha", repo.received)
-            assertEquals(
-                "😀 Asha",
-                vm.uiState.value.profile
-                    ?.name,
-            )
-        }
-
     @Test fun failedProfileFetchIsNeverMissingProfileAndOtherSectionsStillLoad() =
         runTest {
             val repo = Repo().apply { loadFailure = Failure.Connection }
@@ -315,65 +247,6 @@ class ProfileViewModelTest {
             vm.onAction(ProfileAction.RefreshKeys)
             runCurrent()
             assertEquals(1, vm.uiState.value.keys.size)
-        }
-
-    @Test fun incorrectPasswordPreservesInputButSuccessAndDismissalClearIt() =
-        runTest {
-            val repo = Repo().apply { failure = Failure.InvalidCredentials }
-            val vm = vm(repo)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Password))
-            enterPasswords(vm, " old ", " new password ", " new password ")
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertEquals(" old | new password ", repo.received)
-            assertNotNull(vm.uiState.value.error)
-            repo.failure = null
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertEquals("", vm.uiState.value.passwords.current)
-            assertNull(vm.uiState.value.editor)
-            vm.onAction(ProfileAction.Edit(AccountEditor.Password))
-            enterPasswords(vm, "secret")
-            vm.onAction(ProfileAction.CloseEditor)
-            assertEquals("", vm.uiState.value.passwords.current)
-        }
-
-    @Test fun duplicateSubmissionsAreBlockedAndSecretsAreNeverSaved() =
-        runTest {
-            val repo = Repo().apply { gate = CompletableDeferred() }
-            val saved = SavedStateHandle()
-            val vm = vm(repo, saved)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Password))
-            enterPasswords(vm, "current-secret", "next-secret", "next-secret")
-            vm.onAction(ProfileAction.SaveEditor)
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            assertEquals(1, repo.writes)
-            assertFalse(saved.keys().any { saved.get<Any?>(it).toString().contains("secret") })
-            repo.gate!!.complete(Unit)
-            runCurrent()
-            assertEquals("", vm.uiState.value.passwords.next)
-        }
-
-    @Test fun olderProfileReadCannotOverwriteASavedName() =
-        runTest {
-            val repo = Repo().apply { profileReadGate = CompletableDeferred() }
-            val vm = vm(repo)
-            runCurrent()
-            vm.onAction(ProfileAction.Edit(AccountEditor.Name))
-            vm.onAction(ProfileAction.ChangeName("Updated"))
-            vm.onAction(ProfileAction.SaveEditor)
-            runCurrent()
-            repo.profileReadGate!!.complete(Unit)
-            runCurrent()
-            assertEquals(
-                "Updated",
-                vm.uiState.value.profile
-                    ?.name,
-            )
-            assertFalse(vm.uiState.value.loading)
         }
 
     @Test fun repeatedIdenticalSuccessMessagesAreDeliveredAsSeparateEvents() =
@@ -403,8 +276,6 @@ class ProfileViewModelTest {
             assertTrue(saved.get<Boolean>("tokenNeedsReview") == true)
             assertEquals(reads + 1, repo.keyReads)
             assertFalse(vm.uiState.value.canMutate)
-            vm.onAction(ProfileAction.Edit(AccountEditor.Name))
-            assertNull(vm.uiState.value.editor)
             vm.onAction(ProfileAction.AcknowledgeReview)
             assertFalse(vm.uiState.value.uncertain)
             assertNull(saved.get<Boolean>("tokenNeedsReview"))
@@ -415,7 +286,6 @@ class ProfileViewModelTest {
             val saved = SavedStateHandle(mapOf("tokenNeedsReview" to true))
             val vm = vm(Repo(), saved)
             runCurrent()
-            assertEquals("", vm.uiState.value.passwords.current)
             assertTrue(vm.uiState.value.uncertain)
             assertTrue(vm.uiState.value.reviewed)
         }
@@ -436,6 +306,58 @@ class ProfileViewModelTest {
                     .map { it.name },
             )
             assertFalse(vm.uiState.value.keysLoading)
+            assertFalse(vm.uiState.value.uncertain)
+        }
+
+    @Test fun savedNameRefreshesTheProfileAndAnnouncesIt() =
+        runTest {
+            val repo = Repo()
+            val vm = vm(repo)
+            runCurrent()
+            repo.value = Profile("Updated")
+            vm.onAction(ProfileAction.NameEditFinished(needsReview = false))
+            runCurrent()
+            assertEquals(
+                "Updated",
+                vm.uiState.value.profile
+                    ?.name,
+            )
+            assertFalse(vm.uiState.value.uncertain)
+            assertEquals(ProfileEvent(uiText(R.string.pulse_profile_saved)), vm.events.first())
+        }
+
+    @Test fun uncertainNameBlocksMutationsUntilTheRefreshedProfileIsReviewed() =
+        runTest {
+            val repo = Repo()
+            val saved = SavedStateHandle()
+            val vm = vm(repo, saved)
+            runCurrent()
+            vm.onAction(ProfileAction.NameEditFinished(needsReview = true))
+            assertEquals(ProfileMutation.Name, vm.uiState.value.review)
+            assertEquals("Name", saved.get<String>("pending"))
+            assertFalse(vm.uiState.value.canMutate)
+            runCurrent()
+            assertTrue(vm.uiState.value.reviewed)
+            vm.onAction(ProfileAction.AcknowledgeReview)
+            assertFalse(vm.uiState.value.uncertain)
+            assertNull(saved.get<String>("pending"))
+        }
+
+    @Test fun changedPasswordIsAnnouncedAndUncertainPasswordNeedsAcknowledging() =
+        runTest {
+            val saved = SavedStateHandle()
+            val vm = vm(Repo(), saved)
+            runCurrent()
+            vm.onAction(ProfileAction.PasswordChangeFinished(needsReview = false))
+            runCurrent()
+            assertEquals(ProfileEvent(uiText(R.string.pulse_profile_password_changed)), vm.events.first())
+            assertFalse(vm.uiState.value.uncertain)
+
+            vm.onAction(ProfileAction.PasswordChangeFinished(needsReview = true))
+            assertTrue(vm.uiState.value.passwordUncertain)
+            assertTrue(vm.uiState.value.reviewed)
+            assertEquals("Password", saved.get<String>("pending"))
+            vm.onAction(ProfileAction.AcknowledgeReview)
             assertFalse(vm.uiState.value.uncertain)
         }
 }

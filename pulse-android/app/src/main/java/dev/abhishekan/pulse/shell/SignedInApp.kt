@@ -38,7 +38,7 @@ internal fun SignedInApp(
     val entry by nav.currentBackStackEntryAsState()
     val destination = AppDestination.fromRoute(entry?.destination?.route)
     val selectDestination: (AppDestination) -> Unit = { target ->
-        if (DraftSource.Profile in unsavedChanges && destination == AppDestination.Profile && target != AppDestination.Profile) {
+        if (DraftSource.Profile in unsavedChanges && destination == AppDestination.ChangePassword && target != AppDestination.Profile) {
             shell.requestLeave(target)
         } else {
             nav.navigateToTab(target)

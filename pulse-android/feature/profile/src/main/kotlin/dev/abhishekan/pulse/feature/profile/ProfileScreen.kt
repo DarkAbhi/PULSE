@@ -19,7 +19,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -49,8 +48,6 @@ import dev.abhishekan.pulse.core.ui.message
 import dev.abhishekan.pulse.core.ui.pagePadding
 import dev.abhishekan.pulse.core.ui.patterns.PulseCenteredLoadingState
 import dev.abhishekan.pulse.core.ui.patterns.PulseErrorState
-import dev.abhishekan.pulse.core.ui.patterns.PulseFormAction
-import dev.abhishekan.pulse.core.ui.patterns.PulseFormActions
 import dev.abhishekan.pulse.core.ui.patterns.PulseFormLayout
 import dev.abhishekan.pulse.core.ui.rememberPullRefreshTracker
 import java.time.ZoneId
@@ -68,26 +65,20 @@ internal fun ProfileScreen(
     onTheme: (ThemePreference) -> Unit,
     onLogout: () -> Unit,
     onAction: (ProfileAction) -> Unit,
+    onEditName: (String) -> Unit,
+    onChangePassword: () -> Unit,
     onCreateKey: () -> Unit,
     dashboardSettings: @Composable () -> Unit = {},
     debugContent: @Composable () -> Unit,
 ) {
     var dialog by rememberSaveable(stateSaver = ProfileDialogSaver) { mutableStateOf<ProfileDialog?>(null) }
-    val cancel = {
-        if (state.editorDirty) {
-            dialog = ProfileDialog.Fixed.Discard
-        } else {
-            onAction(ProfileAction.CloseEditor)
-        }
-    }
-    BackHandler(state.editor != null || state.busy) {
-        if (!state.busy) cancel()
-    }
+    // Swallow back while a mutation is in flight so its result is not lost.
+    BackHandler(state.busy) {}
 
     val refreshing = state.loading || state.keysLoading
     val tracker = rememberPullRefreshTracker(refreshing)
     val pullRefreshing = tracker.requested && refreshing
-    val canRefresh = !refreshing && !tracker.requested && !state.busy && state.editor == null && !loggingOut
+    val canRefresh = !refreshing && !tracker.requested && !state.busy && !loggingOut
     val refresh = {
         if (canRefresh) tracker.request { onAction(ProfileAction.Refresh) }
     }
@@ -102,9 +93,10 @@ internal fun ProfileScreen(
         canRefresh = canRefresh,
         onTheme = onTheme,
         onAction = onAction,
+        onEditName = onEditName,
+        onChangePassword = onChangePassword,
         onCreateKey = onCreateKey,
         onRefresh = refresh,
-        cancel = cancel,
         onShowDialog = { dialog = it },
         dashboardSettings = dashboardSettings,
         debugContent = debugContent,
@@ -131,9 +123,10 @@ private fun ProfileScreenContent(
     canRefresh: Boolean,
     onTheme: (ThemePreference) -> Unit,
     onAction: (ProfileAction) -> Unit,
+    onEditName: (String) -> Unit,
+    onChangePassword: () -> Unit,
     onCreateKey: () -> Unit,
     onRefresh: () -> Unit,
-    cancel: () -> Unit,
     onShowDialog: (ProfileDialog) -> Unit,
     dashboardSettings: @Composable () -> Unit = {},
     debugContent: @Composable () -> Unit,
@@ -162,7 +155,6 @@ private fun ProfileScreenContent(
             if (state.loading &&
                 state.profile == null &&
                 !state.keysLoaded &&
-                state.editor == null &&
                 !state.uncertain &&
                 !pullRefreshing
             ) {
@@ -172,119 +164,92 @@ private fun ProfileScreenContent(
             PulseFormLayout(
                 modifier = Modifier.widthIn(max = PulseTokens.contentWidth),
                 scrollContentModifier = Modifier.padding(size.pagePadding),
-                footer = {
-                    state.editor?.let {
-                        PulseFormActions(
-                            primary =
-                                PulseFormAction(
-                                    stringResource(CoreUiR.string.pulse_ui_save),
-                                    { onAction(ProfileAction.SaveEditor) },
-                                    enabled = state.canMutate,
-                                    loading = state.busy,
-                                ),
-                            secondary = PulseFormAction(stringResource(CoreUiR.string.pulse_ui_cancel), cancel, enabled = !state.busy),
-                            modifier =
-                                Modifier
-                                    .align(Alignment.Start)
-                                    .padding(horizontal = size.pagePadding)
-                                    .widthIn(max = PulseTokens.readingWidth),
-                        )
-                    }
-                },
+                footer = {},
             ) {
                 ProfileReviewCard(state, onAction)
-                if (state.editor != null) {
-                    AccountForm(state, onAction)
-                    if (state.editor == AccountEditor.Name) {
-                        PulseButton(stringResource(R.string.pulse_profile_logout), {
-                            onShowDialog(ProfileDialog.Fixed.Logout)
-                        }, enabled = !state.busy && !loggingOut, style = PulseButtonStyle.Text)
-                    }
-                } else {
-                    val identity: @Composable () -> Unit = {
-                        Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
-                            PulseCard(Modifier.fillMaxWidth(), highlighted = true) {
-                                PulseText(state.profile?.name ?: username, Modifier.semantics { heading() }, PulseTextStyle.Title2)
-                                PulseText(stringResource(R.string.pulse_profile_username, username))
-                                if (state.loading && state.profile == null && !pullRefreshing) {
-                                    PulseCenteredLoadingState(
-                                        stringResource(R.string.pulse_profile_profile_loading),
+                val identity: @Composable () -> Unit = {
+                    Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
+                        PulseCard(Modifier.fillMaxWidth(), highlighted = true) {
+                            PulseText(state.profile?.name ?: username, Modifier.semantics { heading() }, PulseTextStyle.Title2)
+                            PulseText(stringResource(R.string.pulse_profile_username, username))
+                            if (state.loading && state.profile == null && !pullRefreshing) {
+                                PulseCenteredLoadingState(
+                                    stringResource(R.string.pulse_profile_profile_loading),
+                                    Modifier.fillMaxWidth(),
+                                )
+                            }
+                            state.profileError?.let { PulseErrorState(it.message, { onAction(ProfileAction.RefreshProfile) }) }
+                            if (state.profile?.hasProfile == false) PulseText(stringResource(R.string.pulse_profile_profile_fallback))
+                            PulseButton(
+                                stringResource(R.string.pulse_profile_edit_name),
+                                { onEditName(state.profile?.name.orEmpty()) },
+                                enabled = state.canMutate,
+                            )
+                        }
+                        ProfilePreferenceCard(ProfilePreference.TimeZone, state) {
+                            onShowDialog(ProfileDialog.Fixed.TimeZone)
+                        }
+                        ProfilePreferenceCard(ProfilePreference.Currency, state) {
+                            onShowDialog(ProfileDialog.Fixed.Currency)
+                        }
+                        PulseCard(Modifier.fillMaxWidth()) {
+                            PulseText(stringResource(R.string.pulse_profile_appearance), style = PulseTextStyle.Title4)
+                            Column(Modifier.selectableGroup()) {
+                                ThemePreference.entries.forEach { choice ->
+                                    PulseRadioButton(
+                                        theme == choice,
+                                        { onTheme(choice) },
+                                        choice.label,
                                         Modifier.fillMaxWidth(),
                                     )
                                 }
-                                state.profileError?.let { PulseErrorState(it.message, { onAction(ProfileAction.RefreshProfile) }) }
-                                if (state.profile?.hasProfile == false) PulseText(stringResource(R.string.pulse_profile_profile_fallback))
-                                PulseButton(
-                                    stringResource(R.string.pulse_profile_edit_name),
-                                    { onAction(ProfileAction.Edit(AccountEditor.Name)) },
-                                    enabled = state.canMutate,
-                                )
                             }
-                            ProfilePreferenceCard(ProfilePreference.TimeZone, state) {
-                                onShowDialog(ProfileDialog.Fixed.TimeZone)
-                            }
-                            ProfilePreferenceCard(ProfilePreference.Currency, state) {
-                                onShowDialog(ProfileDialog.Fixed.Currency)
-                            }
-                            PulseCard(Modifier.fillMaxWidth()) {
-                                PulseText(stringResource(R.string.pulse_profile_appearance), style = PulseTextStyle.Title4)
-                                Column(Modifier.selectableGroup()) {
-                                    ThemePreference.entries.forEach { choice ->
-                                        PulseRadioButton(
-                                            theme == choice,
-                                            { onTheme(choice) },
-                                            choice.label,
-                                            Modifier.fillMaxWidth(),
-                                        )
-                                    }
-                                }
-                                appearanceError?.let { PulseText(it, color = PulseTheme.colors.error) }
-                            }
-                            dashboardSettings()
+                            appearanceError?.let { PulseText(it, color = PulseTheme.colors.error) }
                         }
+                        dashboardSettings()
                     }
-                    val account: @Composable () -> Unit = {
-                        Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
-                            PulseCard(Modifier.fillMaxWidth()) {
-                                PulseText(
-                                    stringResource(R.string.pulse_profile_account),
-                                    Modifier.semantics { heading() },
-                                    PulseTextStyle.Title4,
-                                )
-                                PulseButton(
-                                    stringResource(R.string.pulse_profile_password),
-                                    { onAction(ProfileAction.Edit(AccountEditor.Password)) },
-                                    enabled = state.canMutate,
-                                    style = PulseButtonStyle.Text,
-                                )
-                            }
-                            APIKeysCard(state, timeZone, pullRefreshing, onAction, onCreateKey) { onShowDialog(ProfileDialog.Revoke(it)) }
-                            PulseCard(Modifier.fillMaxWidth()) {
-                                PulseText(stringResource(R.string.pulse_profile_about), style = PulseTextStyle.Title4)
-                                Image(
-                                    painterResource(CoreUiR.drawable.pulse_logo),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(80.dp),
-                                )
-                                PulseText(stringResource(R.string.pulse_profile_brand), style = PulseTextStyle.Title2)
-                                PulseText(stringResource(R.string.pulse_profile_tagline), style = PulseTextStyle.Title4)
-                            }
-                            PulseButton(stringResource(R.string.pulse_profile_logout), {
-                                onShowDialog(ProfileDialog.Fixed.Logout)
-                            }, Modifier.fillMaxWidth(), enabled = !state.busy && !loggingOut, loading = loggingOut)
-                            debugContent()
+                }
+                val account: @Composable () -> Unit = {
+                    Column(verticalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
+                        PulseCard(Modifier.fillMaxWidth()) {
+                            PulseText(
+                                stringResource(R.string.pulse_profile_account),
+                                Modifier.semantics { heading() },
+                                PulseTextStyle.Title4,
+                            )
+                            PulseButton(
+                                stringResource(R.string.pulse_profile_password),
+                                onChangePassword,
+                                enabled = state.canMutate,
+                                style = PulseButtonStyle.Text,
+                            )
                         }
+                        APIKeysCard(state, timeZone, pullRefreshing, onAction, onCreateKey) { onShowDialog(ProfileDialog.Revoke(it)) }
+                        PulseCard(Modifier.fillMaxWidth()) {
+                            PulseText(stringResource(R.string.pulse_profile_about), style = PulseTextStyle.Title4)
+                            Image(
+                                painterResource(CoreUiR.drawable.pulse_logo),
+                                contentDescription = null,
+                                modifier = Modifier.size(80.dp),
+                            )
+                            PulseText(stringResource(R.string.pulse_profile_brand), style = PulseTextStyle.Title2)
+                            PulseText(stringResource(R.string.pulse_profile_tagline), style = PulseTextStyle.Title4)
+                        }
+                        PulseButton(stringResource(R.string.pulse_profile_logout), {
+                            onShowDialog(ProfileDialog.Fixed.Logout)
+                        }, Modifier.fillMaxWidth(), enabled = !state.busy && !loggingOut, loading = loggingOut)
+                        debugContent()
                     }
-                    if (size == PulseWindowSize.Compact ||
-                        LocalDensity.current.fontScale > 1.3f
-                    ) {
-                        identity()
-                        account()
-                    } else {
-                        Row(horizontalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
-                            Box(Modifier.weight(1f)) { identity() }
-                            Box(Modifier.weight(1f)) { account() }
-                        }
+                }
+                if (size == PulseWindowSize.Compact ||
+                    LocalDensity.current.fontScale > 1.3f
+                ) {
+                    identity()
+                    account()
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(PulseTokens.cardPadding)) {
+                        Box(Modifier.weight(1f)) { identity() }
+                        Box(Modifier.weight(1f)) { account() }
                     }
                 }
             }
@@ -311,9 +276,10 @@ private fun ProfileScreenContentPreview() {
             canRefresh = true,
             onTheme = {},
             onAction = {},
+            onEditName = {},
+            onChangePassword = {},
             onCreateKey = {},
             onRefresh = {},
-            cancel = {},
             onShowDialog = {},
             debugContent = {},
         )

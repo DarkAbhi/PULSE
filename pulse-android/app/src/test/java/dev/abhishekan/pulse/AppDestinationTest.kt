@@ -9,12 +9,18 @@ import org.junit.Test
 
 class AppDestinationTest {
     @Test fun onlyRootScreensUseTabTransitions() {
-        AppDestination.tabs.forEach { assertTrue(isTabRoot(it, editName = false)) }
-        assertFalse(isTabRoot(AppDestination.Profile, editName = true))
-        assertFalse(isTabRoot(AppDestination.Profile, editName = false, fromHome = true))
-        assertFalse(isTabRoot(AppDestination.Vehicle, editName = false))
-        assertFalse(isTabRoot(AppDestination.WorkoutExercise, editName = false))
-        assertFalse(isTabRoot(AppDestination.Notifications, editName = false))
+        AppDestination.tabs.forEach { assertTrue(isTabRoot(it)) }
+        assertFalse(isTabRoot(AppDestination.Profile, fromHome = true))
+        assertFalse(isTabRoot(AppDestination.EditName))
+        assertFalse(isTabRoot(AppDestination.ChangePassword))
+        assertFalse(isTabRoot(AppDestination.Vehicle))
+        assertFalse(isTabRoot(AppDestination.WorkoutExercise))
+        assertFalse(isTabRoot(AppDestination.Notifications))
+    }
+
+    @Test fun accountEditorsBelongToTheProfileTab() {
+        assertEquals(AppDestination.Profile, AppDestination.EditName.tab)
+        assertEquals(AppDestination.Profile, AppDestination.ChangePassword.tab)
     }
 
     @Test fun exerciseEditorBelongsToTheWorkoutAndFitnessTab() {

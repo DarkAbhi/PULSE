@@ -14,15 +14,13 @@ internal fun isTabTransition(
 private fun NavBackStackEntry.isTabRoot(): Boolean =
     isTabRoot(
         AppDestination.fromRoute(destination.route),
-        editName = arguments?.getBoolean("editName") == true,
         fromHome = arguments?.getBoolean("fromHome") == true,
     )
 
 internal fun isTabRoot(
     destination: AppDestination?,
-    editName: Boolean,
     fromHome: Boolean = false,
-): Boolean = destination in AppDestination.tabs && !(destination == AppDestination.Profile && (editName || fromHome))
+): Boolean = destination in AppDestination.tabs && !(destination == AppDestination.Profile && fromHome)
 
 internal fun NavController.navigateToTab(destination: AppDestination) =
     navigate(destination.path) {

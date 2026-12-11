@@ -11,7 +11,7 @@ import dev.abhishekan.pulse.core.ui.components.PulseDialog
 import dev.abhishekan.pulse.core.ui.R as CoreUiR
 
 internal sealed interface ProfileDialog {
-    enum class Fixed : ProfileDialog { Discard, Logout, Currency, TimeZone }
+    enum class Fixed : ProfileDialog { Logout, Currency, TimeZone }
 
     data class Revoke(
         val key: APIKey,
@@ -34,26 +34,13 @@ internal fun ProfileDialogs(
     onAction: (ProfileAction) -> Unit,
 ) {
     when (dialog) {
-        ProfileDialog.Fixed.Discard ->
-            PulseDialog(
-                stringResource(R.string.pulse_profile_discard_title),
-                stringResource(R.string.pulse_profile_discard_body),
-                stringResource(R.string.pulse_profile_discard),
-                {
-                    onDismiss()
-                    onAction(ProfileAction.CloseEditor)
-                },
-                onDismiss,
-            )
         ProfileDialog.Fixed.Logout -> {
-            val hasEdits = otherEdits || state.editorDirty
             PulseDialog(
-                stringResource(if (hasEdits) CoreUiR.string.pulse_ui_logout_edits_title else R.string.pulse_profile_logout_title),
-                stringResource(if (hasEdits) R.string.pulse_profile_logout_edits else R.string.pulse_profile_logout_body),
+                stringResource(if (otherEdits) CoreUiR.string.pulse_ui_logout_edits_title else R.string.pulse_profile_logout_title),
+                stringResource(if (otherEdits) R.string.pulse_profile_logout_edits else R.string.pulse_profile_logout_body),
                 stringResource(R.string.pulse_profile_logout),
                 {
                     onDismiss()
-                    onAction(ProfileAction.ClearSecrets)
                     onLogout()
                 },
                 onDismiss,

@@ -9,25 +9,6 @@ internal sealed interface ProfileAction {
 
     data object RefreshReview : ProfileAction
 
-    data object OpenInitialNameEditor : ProfileAction
-
-    data class Edit(
-        val editor: AccountEditor,
-    ) : ProfileAction
-
-    data class ChangeName(
-        val value: String,
-    ) : ProfileAction
-
-    class ChangePasswordField(
-        val field: PasswordField,
-        val value: String,
-    ) : ProfileAction
-
-    data object SaveEditor : ProfileAction
-
-    data object CloseEditor : ProfileAction
-
     data class SaveCurrency(
         val value: String,
     ) : ProfileAction
@@ -42,9 +23,15 @@ internal sealed interface ProfileAction {
 
     data object AcknowledgeReview : ProfileAction
 
-    data object ClearSecrets : ProfileAction
-
     data class KeyCreationFinished(
+        val needsReview: Boolean,
+    ) : ProfileAction
+
+    data class NameEditFinished(
+        val needsReview: Boolean,
+    ) : ProfileAction
+
+    data class PasswordChangeFinished(
         val needsReview: Boolean,
     ) : ProfileAction
 }

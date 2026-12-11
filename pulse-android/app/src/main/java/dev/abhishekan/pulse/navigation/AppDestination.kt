@@ -1,5 +1,6 @@
 package dev.abhishekan.pulse.navigation
 
+import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import dev.abhishekan.pulse.R
@@ -15,7 +16,9 @@ internal enum class AppDestination(
     Horizon("horizon", R.string.pulse_app_horizon, UiR.drawable.pulse_horizon),
     Garage("garage", R.string.pulse_app_garage, UiR.drawable.pulse_garage),
     MealPlan("mealplan", R.string.pulse_app_meals, UiR.drawable.pulse_meals),
-    Profile("you?editName={editName}&fromHome={fromHome}", R.string.pulse_app_you, UiR.drawable.pulse_person),
+    Profile("you?fromHome={fromHome}", R.string.pulse_app_you, UiR.drawable.pulse_person),
+    EditName("you/name?name={name}"),
+    ChangePassword("you/password"),
     CreateAPIKey("you/api-keys/new"),
     Workout("workout/{id}"),
     WorkoutExercise("workout/{id}/exercise"),
@@ -30,12 +33,14 @@ internal enum class AppDestination(
         when (this) {
             Workout, WorkoutExercise -> Fitness
             Vehicle -> Garage
-            CreateAPIKey -> Profile
+            EditName, ChangePassword, CreateAPIKey -> Profile
             Notifications, Quests -> Home
             else -> this
         }
 
     fun withId(id: Long) = route.replace("{id}", id.toString())
+
+    fun withName(name: String) = route.replace("{name}", Uri.encode(name))
 
     companion object {
         val tabs = entries.filter { it.icon != null }

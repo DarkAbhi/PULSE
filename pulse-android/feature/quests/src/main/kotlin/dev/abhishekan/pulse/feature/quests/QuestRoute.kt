@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,8 +37,6 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -93,7 +90,7 @@ fun QuestRoute(
     }
 
     PulseScreenScaffold(
-        title = "",
+        title = stringResource(R.string.pulse_quests_title),
         backLabel = stringResource(R.string.pulse_quests_back),
         onBack = onBack,
     ) {
@@ -138,66 +135,45 @@ fun QuestRoute(
     }
 }
 
-/** Web header: the gradient gamepad mark and title, then lifetime XP, hearts and goal settings. */
+/** Lifetime XP, hearts and goal settings; the page title lives in the top app bar. */
 @Composable
 private fun QuestHeader(
     data: QuestOverview?,
     busy: Boolean,
     onGoals: () -> Unit,
 ) {
-    FlowRow(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            val mark = RoundedCornerShape(16.dp)
-            Box(
-                Modifier
-                    .size(48.dp)
-                    .shadow(8.dp, mark, ambientColor = PulseBrandColors.purple, spotColor = PulseBrandColors.purple)
-                    .background(QuestGradient, mark),
-                contentAlignment = Alignment.Center,
-            ) { QuestIcon(R.drawable.quest_gamepad, Color.White, size = 28.dp) }
-            PulseText(
-                stringResource(R.string.pulse_quests_title),
-                Modifier.semantics { heading() },
-                style = PulseTextStyle.Title2,
+    if (data != null) {
+        val number = rememberQuestNumberFormat()
+        val palette = questColors
+        FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            QuestRewardPill(
+                R.drawable.quest_zap,
+                palette.gold,
+                stringResource(R.string.pulse_quests_xp_label),
+                number.format(data.progress.lifetimeXp),
+                stringResource(R.string.pulse_quests_lifetime_xp, number.format(data.progress.lifetimeXp)),
             )
-        }
-        if (data != null) {
-            val number = rememberQuestNumberFormat()
-            val palette = questColors
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                itemVerticalAlignment = Alignment.CenterVertically,
-            ) {
-                QuestRewardPill(
-                    R.drawable.quest_zap,
-                    palette.gold,
-                    stringResource(R.string.pulse_quests_xp_label),
-                    number.format(data.progress.lifetimeXp),
-                    stringResource(R.string.pulse_quests_lifetime_xp, number.format(data.progress.lifetimeXp)),
-                )
-                QuestRewardPill(
-                    R.drawable.quest_heart,
-                    palette.pink,
-                    stringResource(R.string.pulse_quests_hearts_label),
-                    number.format(data.progress.hearts),
-                    stringResource(R.string.pulse_quests_lifetime_hearts, number.format(data.progress.hearts)),
-                )
-                if (data.settings.configured) {
-                    Box(Modifier.size(PulseTokens.target).questShadow(CircleShape).background(PulseTheme.colors.surface, CircleShape)) {
-                        PulseButton(
-                            stringResource(R.string.pulse_quests_edit_goals),
-                            onGoals,
-                            enabled = !busy,
-                            style = PulseButtonStyle.Icon,
-                            icon = { QuestIcon(R.drawable.quest_settings, PulseTheme.colors.textPrimary) },
-                        )
-                    }
+            QuestRewardPill(
+                R.drawable.quest_heart,
+                palette.pink,
+                stringResource(R.string.pulse_quests_hearts_label),
+                number.format(data.progress.hearts),
+                stringResource(R.string.pulse_quests_lifetime_hearts, number.format(data.progress.hearts)),
+            )
+            if (data.settings.configured) {
+                Box(Modifier.size(PulseTokens.target).questShadow(CircleShape).background(PulseTheme.colors.surface, CircleShape)) {
+                    PulseButton(
+                        stringResource(R.string.pulse_quests_edit_goals),
+                        onGoals,
+                        enabled = !busy,
+                        style = PulseButtonStyle.Icon,
+                        icon = { QuestIcon(R.drawable.quest_settings, PulseTheme.colors.textPrimary) },
+                    )
                 }
             }
         }

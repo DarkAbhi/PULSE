@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Page -->
-    <string name="pulse_quests_title">Pulse Quest</string>
+    <string name="pulse_quests_title">Quests</string>
     <string name="pulse_quests_back">Back to Dashboard</string>
     <string name="pulse_quests_loading">Loading quests…</string>
     <string name="pulse_quests_xp_label">XP</string>

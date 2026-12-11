@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page -->
+    <string name="pulse_quests_title">Quests</string>
+    <string name="pulse_quests_back">Back to Dashboard</string>
+    <string name="pulse_quests_loading">Loading quests…</string>
+    <string name="pulse_quests_xp_label">XP</string>
+    <string name="pulse_quests_hearts_label">Hearts</string>
+    <string name="pulse_quests_lifetime_xp">%1$s XP</string>
+    <string name="pulse_quests_lifetime_hearts">%1$s hearts</string>
+    <string name="pulse_quests_edit_goals">Edit quest goals</string>
+    <string name="pulse_quests_set_goals">Set quest goals</string>
+    <string name="pulse_quests_settings_effective">These goals take effect %1$s.</string>
+
+    <!-- Streak -->
+    <string name="pulse_quests_streak">Current streak</string>
+    <plurals name="pulse_quests_days">
+        <item quantity="one">%1$s day</item>
+        <item quantity="other">%1$s days</item>
+    </plurals>
+    <string name="pulse_quests_streak_description">Finish all quests on a scheduled day.</string>
+
+    <!-- Week -->
+    <string name="pulse_quests_week">This week</string>
+    <string name="pulse_quests_week_range">%1$s – %2$s</string>
+    <string name="pulse_quests_previous_week">Previous week</string>
+    <string name="pulse_quests_next_week">Next week</string>
+    <string name="pulse_quests_day_status">%1$s. %2$s.</string>
+    <string name="pulse_quests_day_status_count">%1$s. %2$s. %3$d of %4$d complete.</string>
+    <string name="pulse_quests_day_complete">All quests complete</string>
+    <string name="pulse_quests_day_pending">Quests in progress</string>
+    <string name="pulse_quests_day_missed">Quest day missed</string>
+    <string name="pulse_quests_day_rest">No quests scheduled</string>
+    <string name="pulse_quests_day_future">Upcoming</string>
+    <string name="pulse_quests_day_unavailable">Before quest setup</string>
+    <string name="pulse_quests_today">Today</string>
+
+    <!-- Today's XP -->
+    <string name="pulse_quests_today_xp">Today’s XP</string>
+    <string name="pulse_quests_level">Level %1$d</string>
+    <string name="pulse_quests_level_short">Lv</string>
+    <string name="pulse_quests_xp_target">/ %1$s XP</string>
+    <string name="pulse_quests_xp_progress">%1$s of %2$s XP</string>
+
+    <!-- Today's quests -->
+    <string name="pulse_quests_daily">Today’s quests</string>
+    <string name="pulse_quests_daily_subtitle">Quests reset at midnight in your time zone.</string>
+    <string name="pulse_quests_completion">%1$d / %2$d completed</string>
+    <string name="pulse_quests_no_daily">No quests scheduled today.</string>
+    <string name="pulse_quests_setup_message">Set your goals to start earning XP and hearts from the activity you track in Pulse.</string>
+    <string name="pulse_quests_add_workout_days">Add workout days</string>
+    <string name="pulse_quests_add_workout_days_message">%1$s to schedule the Gym workout quest.</string>
+    <string name="pulse_quests_workout">Gym workout</string>
+    <string name="pulse_quests_steps">Daily step goal</string>
+    <string name="pulse_quests_activity_rings">Close activity rings</string>
+    <string name="pulse_quests_sleep">Sleep goal</string>
+    <string name="pulse_quests_meals">Daily meal goal</string>
+    <string name="pulse_quests_workout_done">Workout completed.</string>
+    <string name="pulse_quests_workout_todo">Log an exercise set or sync a strength workout.</string>
+    <string name="pulse_quests_steps_progress">%1$s / %2$s steps</string>
+    <string name="pulse_quests_rings_progress">%1$d / 3 rings closed · Move, Exercise, and Stand</string>
+    <string name="pulse_quests_sleep_progress">%1$s of %2$s asleep</string>
+    <plurals name="pulse_quests_meals_progress">
+        <item quantity="one">%1$d / %2$d planned meal marked eaten</item>
+        <item quantity="other">%1$d / %2$d planned meals marked eaten</item>
+    </plurals>
+    <string name="pulse_quests_hours">%1$d hr</string>
+    <string name="pulse_quests_hours_minutes">%1$d hr %2$d min</string>
+    <string name="pulse_quests_xp">%1$d XP</string>
+    <plurals name="pulse_quests_hearts">
+        <item quantity="one">%1$d heart</item>
+        <item quantity="other">%1$d hearts</item>
+    </plurals>
+    <string name="pulse_quests_completed">Completed</string>
+    <string name="pulse_quests_in_progress">In progress</string>
+
+    <!-- Streak medals -->
+    <string name="pulse_quests_medals">Streak medals</string>
+    <plurals name="pulse_quests_best_streak">
+        <item quantity="one">Best streak of %1$d day · Next medal at %2$d days</item>
+        <item quantity="other">Best streak of %1$d days · Next medal at %2$d days</item>
+    </plurals>
+    <string name="pulse_quests_all_medals">All streak medals earned</string>
+    <plurals name="pulse_quests_medal">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="pulse_quests_medal_next">Next</string>
+    <string name="pulse_quests_medal_earned">%1$s, milestone earned</string>
+    <string name="pulse_quests_medal_locked">%1$s, milestone locked</string>
+
+    <!-- Your progress -->
+    <string name="pulse_quests_week_progress">Your progress</string>
+    <string name="pulse_quests_selected_week">Selected week</string>
+    <string name="pulse_quests_xp_earned">XP earned</string>
+    <string name="pulse_quests_hearts_earned">Hearts earned</string>
+    <string name="pulse_quests_days_active">Days active</string>
+    <string name="pulse_quests_current_level">Current level</string>
+    <string name="pulse_quests_week_active">%1$d / 7</string>
+    <string name="pulse_quests_level_value">Lv %1$s</string>
+
+    <!-- Quest goals -->
+    <string name="pulse_quests_goals">Quest goals</string>
+    <string name="pulse_quests_goals_configured">Changes apply today and update today’s XP and hearts.</string>
+    <string name="pulse_quests_goals_new">Choose the quests you want to start today.</string>
+    <string name="pulse_quests_goal_workout">Gym workout</string>
+    <string name="pulse_quests_goal_workout_ready">Uses your scheduled workout days.</string>
+    <string name="pulse_quests_goal_workout_missing">Add workout days to activate this quest.</string>
+    <string name="pulse_quests_goal_workout_link">Workout schedule</string>
+    <string name="pulse_quests_goal_rings">Close activity rings</string>
+    <string name="pulse_quests_goal_rings_description">Move, Exercise, and Stand.</string>
+    <string name="pulse_quests_goal_meals">Daily meal goal</string>
+    <string name="pulse_quests_goal_meals_description">On days with meals in your %1$s, mark each one as eaten to complete this quest.</string>
+    <string name="pulse_quests_goal_meals_link">meal plan</string>
+    <string name="pulse_quests_goal_blank_hint">Leave a target blank to turn off that quest.</string>
+    <string name="pulse_quests_goal_steps">Daily steps</string>
+    <string name="pulse_quests_goal_sleep">Sleep (hours)</string>
+    <string name="pulse_quests_goal_sleep_placeholder">8 or 7:30</string>
+    <string name="pulse_quests_goal_on">Quest on</string>
+    <string name="pulse_quests_goal_off">Quest off</string>
+    <string name="pulse_quests_step_error">Enter a whole number from 1 to 100,000.</string>
+    <string name="pulse_quests_sleep_hint">Enter hours or hours:minutes, for example 8 or 7:30.</string>
+    <string name="pulse_quests_sleep_error">Use hours or hours:minutes, from 0:01 to 24:00.</string>
+    <string name="pulse_quests_save_goals">Save goals</string>
+</resources>

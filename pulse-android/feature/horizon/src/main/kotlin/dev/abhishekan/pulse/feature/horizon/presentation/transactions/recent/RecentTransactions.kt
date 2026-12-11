@@ -30,6 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.abhishekan.pulse.core.ui.LocalPulseContentPadding
 import dev.abhishekan.pulse.core.ui.PulseTheme
@@ -109,25 +110,29 @@ internal fun RecentTransactionAdd(
 @Composable
 internal fun EmptyRecentTransactions(
     width: PulseWindowSize,
+    bottomSpacing: Dp,
     modifier: Modifier = Modifier,
 ) {
     val wide = width != PulseWindowSize.Compact
-    Column(
-        modifier
-            .fillMaxWidth()
-            .padding(horizontal = width.horizonGutter)
-            .padding(
-                top = if (wide) 28.dp else 24.dp,
-                bottom = LocalPulseContentPadding.current.calculateBottomPadding(),
-            ),
-    ) {
-        RecentTransactionsHeading(width)
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+    // One scroll for the heading and the empty state, with the add-button space reserved
+    // inside it, so the content scrolls behind the floating add button instead of stopping above it.
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+                .padding(horizontal = width.horizonGutter)
+                .padding(
+                    top = if (wide) 28.dp else 24.dp,
+                    bottom = LocalPulseContentPadding.current.calculateBottomPadding() + bottomSpacing,
+                ),
+        ) {
+            RecentTransactionsHeading(width)
             Box(
                 Modifier
+                    .weight(1f)
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(min = maxHeight)
                     .padding(vertical = 20.dp),
                 contentAlignment = Alignment.Center,
             ) {

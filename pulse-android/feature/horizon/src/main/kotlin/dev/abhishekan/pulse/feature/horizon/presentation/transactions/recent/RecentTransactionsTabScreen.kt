@@ -70,7 +70,7 @@ internal fun RecentTransactionsTabScreen(
     Box(Modifier.fillMaxSize()) {
         if (state.showFullEmptyState && section.error == null && section.value?.items?.isEmpty() == true) {
             scrollStates.SaveableStateProvider("empty-transactions") {
-                EmptyRecentTransactions(width, Modifier.fillMaxSize().padding(bottom = addSpacing))
+                EmptyRecentTransactions(width, addSpacing, Modifier.fillMaxSize())
             }
         } else {
             scrollStates.SaveableStateProvider(scrollKey) {

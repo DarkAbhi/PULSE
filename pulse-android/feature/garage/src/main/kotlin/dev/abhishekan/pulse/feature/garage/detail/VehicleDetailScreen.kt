@@ -161,6 +161,7 @@ internal fun VehicleDetailScreen(
                     onSelect = { onAction(VehicleDetailAction.SelectTab(GarageTab.entries[it])) },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !editor.busy,
+                    pagerState = pager.takeIf { showPager },
                 )
             }
         },

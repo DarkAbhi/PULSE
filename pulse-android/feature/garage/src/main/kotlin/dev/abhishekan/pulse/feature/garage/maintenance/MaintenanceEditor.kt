@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -292,40 +292,24 @@ private fun MaintenanceCategorySheet(
     select: (String) -> Unit,
     dismiss: () -> Unit,
 ) {
-    val colors = PulseTheme.colors
     PulseBottomSheet(
         title = stringResource(R.string.pulse_garage_care_choose_category),
         onDismissRequest = dismiss,
     ) {
-        Column(
+        LazyColumn(
             Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .selectableGroup()
+                .padding(horizontal = PulseTheme.spacing.medium)
+                .padding(bottom = PulseTheme.spacing.medium),
         ) {
-            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                garageCategories.forEach { category ->
-                    val active = selected == category
-                    Surface(
-                        Modifier.fillMaxWidth(),
-                        shape = PulseTokens.controlShape,
-                        color = if (active) colors.primarySoft else colors.surfaceMuted,
-                        border =
-                            BorderStroke(
-                                1.dp,
-                                if (active) colors.action else colors.border,
-                            ),
-                    ) {
-                        PulseRadioButton(
-                            selected = active,
-                            onClick = { select(category) },
-                            label = garageOption(category),
-                            modifier = Modifier.fillMaxWidth().padding(16.dp).testTag("maintenance-category-$category"),
-                        )
-                    }
-                }
+            items(garageCategories, key = { it }) { category ->
+                PulseRadioButton(
+                    selected = selected == category,
+                    onClick = { select(category) },
+                    label = garageOption(category),
+                    modifier = Modifier.fillMaxWidth().testTag("maintenance-category-$category"),
+                )
             }
         }
     }

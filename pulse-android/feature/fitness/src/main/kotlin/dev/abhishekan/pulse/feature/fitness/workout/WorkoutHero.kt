@@ -16,9 +16,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -39,8 +37,10 @@ import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.asString
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonVariant
+import dev.abhishekan.pulse.core.ui.components.PulseHorizontalDivider
 import dev.abhishekan.pulse.core.ui.components.PulseText
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
+import dev.abhishekan.pulse.core.ui.components.PulseVerticalDivider
 import dev.abhishekan.pulse.feature.fitness.R
 import dev.abhishekan.pulse.feature.fitness.shared.label
 import java.time.ZoneId
@@ -184,10 +184,10 @@ private fun WorkoutHeroMetrics(
             .border(1.dp, divider, shape),
     ) {
         metrics.chunked(if (wide) 4 else 2).forEachIndexed { rowIndex, row ->
-            if (rowIndex > 0) HorizontalDivider(color = divider)
+            if (rowIndex > 0) PulseHorizontalDivider(color = divider)
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                 row.forEachIndexed { index, metric ->
-                    if (index > 0) VerticalDivider(color = divider)
+                    if (index > 0) PulseVerticalDivider(color = divider)
                     Column(
                         Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(PulseSpacing.tiny),

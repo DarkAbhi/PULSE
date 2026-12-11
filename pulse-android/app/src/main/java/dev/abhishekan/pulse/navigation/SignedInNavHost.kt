@@ -47,7 +47,7 @@ internal fun SignedInNavHost(
     nav: NavHostController,
     username: String,
     shell: ShellState,
-    isTablet: Boolean,
+    usesNavigationRail: Boolean,
     appearance: AppearanceUiState,
     onTheme: (ThemePreference) -> Unit,
     loggingOut: Boolean,
@@ -58,7 +58,8 @@ internal fun SignedInNavHost(
     modifier: Modifier = Modifier,
 ) {
     // Keep route registration stable while destination content reads the latest shell inputs.
-    val tablet by rememberUpdatedState(isTablet)
+    // The rail lists Profile as a tab, so Profile needs no Home shortcut or back label there.
+    val profileIsTab by rememberUpdatedState(usesNavigationRail)
     val currentAppearance = rememberUpdatedState(appearance)
     val updateTheme by rememberUpdatedState(onTheme)
     val logoutRunning by rememberUpdatedState(loggingOut)
@@ -114,7 +115,7 @@ internal fun SignedInNavHost(
                 onMealPlan = { selectTab(AppDestination.MealPlan) },
                 onQuests = { if (nav.currentBackStackEntry == home) nav.navigateSingleTop(AppDestination.Quests.path) },
                 onProfile =
-                    if (tablet) {
+                    if (profileIsTab) {
                         null
                     } else {
                         {
@@ -194,7 +195,7 @@ internal fun SignedInNavHost(
                         },
                     )
                 },
-                backLabel = if (tablet) null else stringResource(R.string.pulse_app_back_to_home),
+                backLabel = if (profileIsTab) null else stringResource(R.string.pulse_app_back_to_home),
             ) { DebugGalleryAction { nav.navigateSingleTop(AppDestination.Gallery.path) } }
         }
         composable(

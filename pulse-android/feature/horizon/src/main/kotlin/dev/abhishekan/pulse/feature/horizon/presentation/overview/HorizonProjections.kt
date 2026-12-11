@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,6 +25,7 @@ import dev.abhishekan.pulse.core.ui.PulseBrandColors
 import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.components.PulseCard
 import dev.abhishekan.pulse.core.ui.components.PulseCardPadding
+import dev.abhishekan.pulse.core.ui.components.PulseHorizontalDivider
 import dev.abhishekan.pulse.core.ui.components.PulseText
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.feature.horizon.R
@@ -88,7 +88,7 @@ internal fun ProjectionCard(data: HorizonOverview) {
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                HorizontalDivider(color = colors.divider)
+                PulseHorizontalDivider()
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(
                         painterResource(R.drawable.pulse_horizon_projection_info),

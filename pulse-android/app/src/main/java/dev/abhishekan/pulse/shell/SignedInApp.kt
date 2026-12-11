@@ -1,12 +1,13 @@
 package dev.abhishekan.pulse.shell
 
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -34,7 +35,8 @@ internal fun SignedInApp(
 ) {
     val nav = rememberNavController()
     val shell = rememberSaveable(saver = ShellState.Saver) { ShellState() }
-    val isTablet = LocalConfiguration.current.smallestScreenWidthDp >= 600
+    val navigationType = pulseNavigationSuiteType(currentWindowAdaptiveInfo())
+    val usesNavigationRail = navigationType == NavigationSuiteType.NavigationRail
     val entry by nav.currentBackStackEntryAsState()
     val destination = AppDestination.fromRoute(entry?.destination?.route)
     val selectDestination: (AppDestination) -> Unit = { target ->
@@ -62,7 +64,7 @@ internal fun SignedInApp(
 
     SignedInScaffold(
         destination = destination,
-        isTablet = isTablet,
+        navigationType = navigationType,
         snackbar = snackbar,
         selectDestination = selectDestination,
     ) { modifier ->
@@ -70,7 +72,7 @@ internal fun SignedInApp(
             nav = nav,
             username = username,
             shell = shell,
-            isTablet = isTablet,
+            usesNavigationRail = usesNavigationRail,
             appearance = appearance,
             onTheme = onTheme,
             loggingOut = operation.running,

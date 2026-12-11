@@ -14,10 +14,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.platform.app.InstrumentationRegistry
 
+/** Mirrors the app's rule: the rail follows the current window width, not the device. */
 internal fun usesNavigationRail(): Boolean =
     InstrumentationRegistry
         .getInstrumentation()
-        .targetContext.resources.configuration.smallestScreenWidthDp >= 600
+        .targetContext.resources.configuration.screenWidthDp >= 600
 
 /**
  * A text input titled [label]. Pulse fields show their title above the input and expose it to

@@ -3,6 +3,7 @@ package dev.abhishekan.pulse.core.ui.components
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ProgressIndicatorDefaults
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -19,6 +20,15 @@ fun PulseHorizontalDivider(
     color: Color = PulseTheme.colors.divider,
 ) {
     HorizontalDivider(modifier = modifier, thickness = thickness, color = color)
+}
+
+@Composable
+fun PulseVerticalDivider(
+    modifier: Modifier = Modifier,
+    thickness: Dp = 1.dp,
+    color: Color = PulseTheme.colors.divider,
+) {
+    VerticalDivider(modifier = modifier, thickness = thickness, color = color)
 }
 
 @Composable

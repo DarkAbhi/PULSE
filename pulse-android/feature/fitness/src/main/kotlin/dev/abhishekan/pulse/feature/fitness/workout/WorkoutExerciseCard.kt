@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,8 +33,10 @@ import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseButtonStyle
 import dev.abhishekan.pulse.core.ui.components.PulseCard
+import dev.abhishekan.pulse.core.ui.components.PulseHorizontalDivider
 import dev.abhishekan.pulse.core.ui.components.PulseText
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
+import dev.abhishekan.pulse.core.ui.components.PulseVerticalDivider
 import dev.abhishekan.pulse.feature.fitness.R
 import dev.abhishekan.pulse.feature.fitness.workout.editor.ExerciseInstructions
 
@@ -86,7 +86,7 @@ internal fun WorkoutExerciseCard(
             )
             ExerciseSets(exercise)
             Column(verticalArrangement = Arrangement.spacedBy(PulseSpacing.small)) {
-                HorizontalDivider(color = colors.border)
+                PulseHorizontalDivider(color = colors.border)
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(PulseSpacing.small, Alignment.End),
@@ -128,14 +128,14 @@ private fun ExerciseFacts(facts: List<ExerciseFact>) {
         if (maxWidth >= 360.dp) {
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                 facts.forEachIndexed { index, fact ->
-                    if (index > 0) VerticalDivider(color = colors.border)
+                    if (index > 0) PulseVerticalDivider(color = colors.border)
                     ExerciseFactCell(fact, Modifier.weight(1f))
                 }
             }
         } else {
             Column(Modifier.fillMaxWidth()) {
                 facts.forEachIndexed { index, fact ->
-                    if (index > 0) HorizontalDivider(color = colors.border)
+                    if (index > 0) PulseHorizontalDivider(color = colors.border)
                     ExerciseFactCell(fact, Modifier.fillMaxWidth())
                 }
             }
@@ -186,7 +186,7 @@ private fun ExerciseSets(exercise: WorkoutExercise) {
             WorkoutColumnLabel(R.string.pulse_fitness_workout_weight, Modifier.weight(1f), TextAlign.End)
         }
         sets.forEach { set ->
-            HorizontalDivider(color = PulseTheme.colors.border)
+            PulseHorizontalDivider(color = PulseTheme.colors.border)
             SetTableRow {
                 Box(Modifier.width(44.dp)) { WorkoutChip(set.number.toString()) }
                 PulseText(

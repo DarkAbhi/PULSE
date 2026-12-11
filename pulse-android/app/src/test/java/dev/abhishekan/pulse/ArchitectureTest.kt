@@ -83,6 +83,11 @@ class ArchitectureTest {
                 "pulltorefresh.PullToRefreshDefaults",
                 "pulltorefresh.pullToRefresh",
                 "pulltorefresh.rememberPullToRefreshState",
+                // Window-adaptive placement only; the rail and bar themselves are Pulse components.
+                "adaptive.WindowAdaptiveInfo",
+                "adaptive.currentWindowAdaptiveInfo",
+                "adaptive.navigationsuite.NavigationSuiteScaffoldLayout",
+                "adaptive.navigationsuite.NavigationSuiteType",
             )
         val materialReference = Regex("androidx\\.compose\\.(material3?|foundation\\.text)\\.([A-Za-z0-9_.*]+)")
         allowed.keys.filter { it == "app" || it.startsWith("feature/") }.forEach { module ->

@@ -2,6 +2,7 @@ package dev.abhishekan.pulse.feature.fitness.overview
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -294,7 +294,7 @@ private fun ScheduleDayTile(
             ).then(if (isToday) Modifier.border(2.5.dp, colors.today, shape) else Modifier)
             .clickable(
                 interactionSource = interaction,
-                indication = ripple(),
+                indication = LocalIndication.current,
                 enabled = enabled,
                 onClickLabel = editLabel,
                 role = Role.Button,

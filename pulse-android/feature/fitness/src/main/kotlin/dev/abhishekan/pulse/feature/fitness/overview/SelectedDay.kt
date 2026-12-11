@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,6 +27,7 @@ import dev.abhishekan.pulse.core.ui.PulseTheme
 import dev.abhishekan.pulse.core.ui.components.PulseButton
 import dev.abhishekan.pulse.core.ui.components.PulseCard
 import dev.abhishekan.pulse.core.ui.components.PulseCardPadding
+import dev.abhishekan.pulse.core.ui.components.PulseHorizontalDivider
 import dev.abhishekan.pulse.core.ui.components.PulseText
 import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.feature.fitness.R
@@ -63,7 +63,7 @@ internal fun SelectedDay(
             }
         }
         visits.forEachIndexed { index, visit ->
-            if (index > 0) HorizontalDivider(color = theme.divider)
+            if (index > 0) PulseHorizontalDivider(color = theme.divider)
             val label =
                 visit.classification.type?.let { type ->
                     listOf(type.label(), visit.classification.focus).filter(String::isNotBlank).joinToString(" · ")
@@ -110,7 +110,7 @@ internal fun SelectedDay(
             }
         }
         plan?.classification?.type?.let { type ->
-            HorizontalDivider(color = theme.divider)
+            PulseHorizontalDivider(color = theme.divider)
             val label = listOf(type.label(), plan.classification.focus).filter(String::isNotBlank).joinToString(" · ")
             PulseText(
                 stringResource(R.string.pulse_fitness_calendar_scheduled, label),

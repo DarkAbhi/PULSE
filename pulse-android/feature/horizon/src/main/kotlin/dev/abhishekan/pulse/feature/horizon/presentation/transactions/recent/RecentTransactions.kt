@@ -2,10 +2,8 @@ package dev.abhishekan.pulse.feature.horizon.presentation.transactions.recent
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -114,7 +111,6 @@ internal fun EmptyRecentTransactions(
     bottomSpacing: Dp,
     modifier: Modifier = Modifier,
 ) {
-    val wide = width != PulseWindowSize.Compact
     // One scroll for the heading and the empty state, with the add-button space reserved
     // inside it, so the content scrolls behind the floating add button instead of stopping above it.
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -125,7 +121,7 @@ internal fun EmptyRecentTransactions(
                 .heightIn(min = maxHeight)
                 .padding(horizontal = width.horizonGutter)
                 .padding(
-                    top = if (wide) 28.dp else 24.dp,
+                    top = 24.dp,
                     bottom = LocalPulseContentPadding.current.calculateBottomPadding() + bottomSpacing,
                 ),
         ) {
@@ -133,27 +129,15 @@ internal fun EmptyRecentTransactions(
             // Flexible spacers centre the empty state when it fits and collapse to nothing when it
             // does not, so the content keeps its natural height and scrolls instead of being clipped.
             Spacer(Modifier.weight(1f))
-            Box(
+            // One column at every size, matching the phone portrait layout.
+            Column(
                 Modifier
                     .fillMaxWidth()
                     .padding(vertical = 20.dp),
-                contentAlignment = Alignment.Center,
+                verticalArrangement = Arrangement.spacedBy(28.dp),
             ) {
-                if (wide) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(if (width == PulseWindowSize.Expanded) 56.dp else 32.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        TransactionGhostRows(Modifier.weight(1f).padding(bottom = 80.dp), wide = true)
-                        FirstTransactionPrompt(Modifier.weight(1f), wide = true)
-                    }
-                } else {
-                    Column(verticalArrangement = Arrangement.spacedBy(28.dp)) {
-                        TransactionGhostRows(Modifier.fillMaxWidth(), wide = false)
-                        FirstTransactionPrompt(Modifier.fillMaxWidth(), wide = false)
-                    }
-                }
+                TransactionGhostRows(Modifier.fillMaxWidth())
+                FirstTransactionPrompt(Modifier.fillMaxWidth())
             }
             Spacer(Modifier.weight(1f))
         }
@@ -161,27 +145,19 @@ internal fun EmptyRecentTransactions(
 }
 
 @Composable
-private fun FirstTransactionPrompt(
-    modifier: Modifier,
-    wide: Boolean,
-) {
+private fun FirstTransactionPrompt(modifier: Modifier) {
     val colors = PulseTheme.colors
     val typography = PulseTheme.typography
     Column(modifier) {
         PulseText(
             stringResource(R.string.pulse_horizon_nothing_logged_yet),
             Modifier.semantics { heading() },
-            style =
-                if (wide) {
-                    typography.title2
-                } else {
-                    typography.title3
-                },
+            style = typography.title3,
             color = colors.textPrimary,
         )
         PulseText(
             stringResource(R.string.pulse_horizon_log_first_transaction),
-            Modifier.padding(top = if (wide) 20.dp else 14.dp),
+            Modifier.padding(top = 14.dp),
             style = typography.bodyBase,
             color = colors.textSecondary,
         )
@@ -189,12 +165,9 @@ private fun FirstTransactionPrompt(
 }
 
 @Composable
-private fun TransactionGhostRows(
-    modifier: Modifier,
-    wide: Boolean,
-) {
+private fun TransactionGhostRows(modifier: Modifier) {
     val colors = PulseTheme.colors
-    val gap = if (wide) 12.dp else 10.dp
+    val gap = 10.dp
     val rowHeight = 74.dp
     // The drawing has no text, actions, or accessibility semantics.
     Canvas(modifier.height(rowHeight * 3 + gap * 2)) {
@@ -210,7 +183,7 @@ private fun TransactionGhostRows(
         val amountLeft = size.width - iconLeft - amountWidth
         val textLeft = iconLeft + iconRadius * 2 + 12.dp.toPx()
         val textWidth = (amountLeft - textLeft).coerceAtLeast(0f)
-        val levels = if (wide) listOf(1f, 0.62f, 0.30f) else listOf(1f, 0.52f, 0.10f)
+        val levels = listOf(1f, 0.52f, 0.10f)
         levels.forEachIndexed { index, alpha ->
             val top = index * (height + gap.toPx())
             val center = top + height / 2

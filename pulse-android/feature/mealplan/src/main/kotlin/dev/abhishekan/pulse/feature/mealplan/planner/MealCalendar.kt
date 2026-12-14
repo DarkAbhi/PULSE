@@ -1,6 +1,9 @@
 package dev.abhishekan.pulse.feature.mealplan.planner
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -32,8 +35,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
@@ -45,6 +54,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.abhishekan.pulse.core.domain.model.MealTime
 import dev.abhishekan.pulse.core.domain.model.PlannedMeal
@@ -59,10 +69,16 @@ import dev.abhishekan.pulse.core.ui.components.PulseTextStyle
 import dev.abhishekan.pulse.core.ui.pulseWindowSize
 import dev.abhishekan.pulse.feature.mealplan.R
 import dev.abhishekan.pulse.feature.mealplan.shared.mealDate
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
+
+// The edge heading toward the new day leads and the other trails, so the pill stretches as it travels.
+private val pillLead = spring<Float>(dampingRatio = 0.8f, stiffness = Spring.StiffnessMedium)
+private val pillTrail = spring<Float>(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)
 
 private enum class CalendarMealSlot(
     val tint: Color,
@@ -234,13 +250,67 @@ internal fun MealCalendar(
                 userScrollEnabled = enabled,
             ) { page ->
                 val pageWeek = firstMealWeek.plusWeeks(page.toLong())
+                val selectedIndex =
+                    ChronoUnit.DAYS
+                        .between(pageWeek, selected)
+                        .toInt()
+                        .takeIf { it in 0..6 }
+                // Edges are in day-index units. A week that gains the selection starts with the pill in place;
+                // a change of day within the week slides it.
+                val pillStart = remember(selectedIndex != null) { Animatable((selectedIndex ?: 0).toFloat()) }
+                val pillEnd = remember(selectedIndex != null) { Animatable((selectedIndex ?: 0).toFloat()) }
+                LaunchedEffect(pillStart, selectedIndex) {
+                    val target = selectedIndex?.toFloat() ?: return@LaunchedEffect
+                    val forward = target >= pillStart.value
+                    coroutineScope {
+                        launch { pillStart.animateTo(target, if (forward) pillTrail else pillLead) }
+                        launch { pillEnd.animateTo(target, if (forward) pillLead else pillTrail) }
+                    }
+                }
+                val dayShape = if (compact) 12.dp else 20.dp
                 Row(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().drawBehind {
+                        val cell = dayWidth.roundToPx().toFloat()
+                        val stride = cell + daySpacing.roundToPx()
+                        val first = (size.width - (7 * cell + 6 * daySpacing.roundToPx())) / 2
+                        val radius = CornerRadius(dayShape.toPx())
+                        val stroke = 1.dp.toPx()
+
+                        fun x(
+                            index: Float,
+                            width: Float,
+                        ) = if (layoutDirection == LayoutDirection.Rtl) {
+                            size.width - first - index * stride - width
+                        } else {
+                            first + index * stride
+                        }
+                        repeat(7) { index ->
+                            val topLeft = Offset(x(index.toFloat(), cell), 0f)
+                            drawRoundRect(colors.surface, topLeft, Size(cell, size.height), radius)
+                            drawRoundRect(
+                                colors.border,
+                                topLeft + Offset(stroke / 2, stroke / 2),
+                                Size(cell - stroke, size.height - stroke),
+                                CornerRadius(radius.x - stroke / 2),
+                                Stroke(stroke),
+                            )
+                        }
+                        if (selectedIndex != null) {
+                            val start = minOf(pillStart.value, pillEnd.value)
+                            val width = (maxOf(pillStart.value, pillEnd.value) - start) * stride + cell
+                            drawRoundRect(colors.primary, Offset(x(start, width), 0f), Size(width, size.height), radius)
+                        }
+                    },
                     horizontalArrangement = Arrangement.spacedBy(daySpacing, Alignment.CenterHorizontally),
                 ) {
                     repeat(7) { offset ->
                         val day = pageWeek.plusDays(offset.toLong())
                         val active = day == selected
+                        val activeness by animateFloatAsState(
+                            if (active) 1f else 0f,
+                            spring(stiffness = Spring.StiffnessMediumLow),
+                            label = "meal day selection",
+                        )
                         val dayMeals = mealsByDay[day].orEmpty()
                         val plannedSlots = dayMeals.map { slotsByTime[it.timeId] ?: CalendarMealSlot.Custom }.toSet()
                         val dateDescription =
@@ -268,10 +338,10 @@ internal fun MealCalendar(
                                     contentDescription = description
                                 },
                             enabled = enabled && page == weekPage,
-                            shape = RoundedCornerShape(if (compact) 12.dp else 20.dp),
-                            color = if (active) colors.primary else colors.surface,
-                            contentColor = if (active) colors.onPrimary else colors.textPrimary,
-                            border = BorderStroke(1.dp, if (active) colors.primary else colors.border),
+                            // The row draws the day backgrounds and the sliding selection pill behind these cells.
+                            shape = RoundedCornerShape(dayShape),
+                            color = Color.Transparent,
+                            contentColor = lerp(colors.textPrimary, colors.onPrimary, activeness),
                         ) {
                             Column(
                                 Modifier.padding(vertical = if (compact) 8.dp else 12.dp),
@@ -291,8 +361,9 @@ internal fun MealCalendar(
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                                     calendarSlots.forEach { slot ->
-                                        val tint = if (active) colors.onPrimary else slot.tint
-                                        val dotColor = tint.copy(alpha = if (slot in plannedSlots) 1f else 0.22f)
+                                        val alpha = if (slot in plannedSlots) 1f else 0.22f
+                                        val dotColor =
+                                            lerp(slot.tint.copy(alpha = alpha), colors.onPrimary.copy(alpha = alpha), activeness)
                                         Box(Modifier.size(3.dp).background(dotColor, CircleShape))
                                     }
                                 }

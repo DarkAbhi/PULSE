@@ -1,0 +1,29 @@
+<!-- Level badge hexagon from the web Quest page (quest-panels.tsx TodayXP). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:pathData="M50,4L90,27L90,73L50,96L10,73L10,27Z"
+        android:strokeWidth="3"
+        android:strokeColor="#8CFFFFFF"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="10"
+                android:startY="4"
+                android:endX="90"
+                android:endY="96"
+                android:startColor="#FF3A2CD9"
+                android:endColor="#FFC026D3" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M50,16L80,33L80,67L50,84L20,67L20,33Z"
+        android:strokeWidth="2"
+        android:strokeColor="#47FFFFFF"
+        android:strokeLineJoin="round" />
+</vector>

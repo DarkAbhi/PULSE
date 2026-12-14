@@ -1,0 +1,41 @@
+<!-- Streak medal illustration from the web Quest page (quest-panels.tsx StreakCard). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="120dp"
+    android:height="140dp"
+    android:viewportWidth="120"
+    android:viewportHeight="140">
+    <path android:fillColor="#FFC026D3" android:pathData="M42,96l-8,32 26,-13 26,13 -8,-32z" />
+    <path android:fillColor="#FF9B1FB0" android:pathData="M60,115l26,13 -8,-32 -18,8z" />
+    <path
+        android:pathData="M60,6L106,32L106,84L60,110L14,84L14,32Z"
+        android:strokeWidth="3"
+        android:strokeColor="#B3FFFFFF"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="14"
+                android:startY="6"
+                android:endX="106"
+                android:endY="110"
+                android:startColor="#FFFFF3B0"
+                android:endColor="#FFF7B500" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M60,22L92,40L92,76L60,94L28,76L28,40Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="60"
+                android:startY="22"
+                android:endX="60"
+                android:endY="94"
+                android:startColor="#FFFFB02E"
+                android:endColor="#FFE8590C" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M60,38l7,14.5 16,2.2 -11.6,11.2 2.8,15.8L60,74l-14.2,7.7 2.8,-15.8L37,54.7l16,-2.2z" />
+</vector>
